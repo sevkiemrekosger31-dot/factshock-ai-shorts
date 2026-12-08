@@ -126,3 +126,227 @@ REVISION: {revision}'''
     raw=re.sub(r'^```(?:json)?\s*|\s*```$','',response.output_text.strip())
     data=json.loads(raw)
     if not isinstance(data, dict):
+        raise ValueError('Story JSON is not an object')
+    for key in ('script','title','description'):
+        if not isinstance(data.get(key),str) or not data[key].strip():
+            raise ValueError('Missing story field '+key)
+    if not isinstance(data.get('visual_prompts'),list) or len(data['visual_prompts'])!=SCENES or not all(isinstance(x,str) and x.strip() for x in data['visual_prompts']):
+        raise ValueError('Invalid visual_prompts')
+    if not isinstance(data.get('hashtags'),list):
+        data['hashtags']=['#DidYouKnow','#AmazingFacts','#Shorts']
+    return data
+
+
+def voice(script):
+    p=OUT/'voice.mp3'
+    # gpt-4o-mini-tts supports delivery instructions, unlike legacy tts-1.
+    kwargs=dict(model=TTS_MODEL,voice=VOICE,input=script,response_format='mp3')
+    if TTS_MODEL=='gpt-4o-mini-tts':
+        kwargs['instructions']='Speak in natural American English, clear, curious and expressive, like a confident documentary storyteller. Medium-brisk pace. Brief natural pauses. Never sound robotic or shout.'
+    with CLIENT.audio.speech.with_streaming_response.create(**kwargs) as response:
+        response.stream_to_file(p)
+    return duration(p)
+
+
+def generate_story_and_voice(fact):
+    last=''
+    for attempt in range(5):
+        try:
+            item=story(fact,last)
+            length=voice(item['script'])
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            print(f'Story validation failed on attempt {attempt+1}: {exc}',flush=True)
+            last='Previous response was invalid JSON or missing fields. Return a complete valid JSON object.'
+            time.sleep(min(attempt+1, 4))
+            continue
+        print(f'Attempt {attempt+1}: {length:.2f} seconds',flush=True)
+        if 45 <= length <= 55:
+            return item,length
+        word_count=len(item['script'].split())
+        target=max(85,min(165,round(word_count*50/length)))
+        last=f'Previous voice was {length:.1f}s for {word_count} words. Rewrite to about {target} words for 50 seconds. Keep all facts and visual prompts aligned.'
+    raise RuntimeError('Narration failed 45-55 second requirement; no upload will occur.')
+
+
+def ass_time(value):
+    ticks=max(0,round(float(value)*100))
+    h,r=divmod(ticks,360000)
+    m,r=divmod(r,6000)
+    s,cs=divmod(r,100)
+    return f'{h}:{m:02}:{s:02}.{cs:02}'
+
+
+def caption_groups(words):
+    # Group words at punctuation and pauses.
+    groups = []
+    current = []
+    for item in words:
+        if current:
+            text = ' '.join(x[2] for x in current + [item])
+            gap = item[0] - current[-1][1]
+            if (len(current) >= 4 or len(text) > 29 or
+                    item[1] - current[0][0] > 2.1 or gap > 0.38):
+                groups.append(current)
+                current = []
+        current.append(item)
+        if re.search(r'[.!?;:]$', item[2]) or (re.search(r',$', item[2]) and len(current) >= 2):
+            groups.append(current)
+            current = []
+    if current:
+        groups.append(current)
+    return groups
+
+
+def make_captions():
+    with (OUT/'voice.mp3').open('rb') as f:
+        transcript = CLIENT.audio.transcriptions.create(
+            model='whisper-1', file=f, response_format='verbose_json',
+            timestamp_granularities=['word'])
+    raw = getattr(transcript, 'words', None) or []
+    if not raw:
+        raise RuntimeError('No word timestamps; stopping before upload')
+    parsed = []
+    for w in raw:
+        start = float(w['start'] if isinstance(w, dict) else w.start)
+        end = float(w['end'] if isinstance(w, dict) else w.end)
+        content = str(w['word'] if isinstance(w, dict) else w.word).strip()
+        if content and end > start:
+            if len(content) > 28:
+                raise RuntimeError('Caption contains a word too long for safe rendering')
+            parsed.append((start, end, content))
+    # Whisper word timestamps sometimes omit punctuation; recover it from the
+    # full transcript when its word sequence aligns exactly.
+    full_text = getattr(transcript, 'text', '') or ''
+    tokens = re.findall(r"[\w]+(?:['’][\w]+)*[.,!?;:]*", full_text, re.UNICODE)
+    norm = lambda x: re.sub(r'[^\w]', '', x, flags=re.UNICODE).lower()
+    if len(tokens) == len(parsed) and all(norm(a[2]) == norm(b) for a,b in zip(parsed,tokens)):
+        parsed = [(a,b,tok) for (a,b,_),tok in zip(parsed,tokens)]
+    if not parsed:
+        raise RuntimeError('Empty caption transcript')
+    # Wide margins and a higher bottom safe area for YouTube UI.
+    header = r'''[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,58,&H0000FFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,1,2,150,150,450,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+'''
+    lines = []
+    for group in caption_groups(parsed):
+        start, end = group[0][0], group[-1][1]
+        text = ' '.join(x[2] for x in group)
+        if len(text) > 35:
+            raise RuntimeError('Subtitle exceeds safe width')
+        # ASS karaoke uses measured word timings and includes inter-word pauses.
+        pieces = []
+        for i, (ws, we, word) in enumerate(group):
+            safe = word.replace('\\', '').replace('{', '').replace('}', '')
+            # ASS \k progresses through a single continuous timeline: include pauses
+            # in the preceding word duration rather than inserting invisible karaoke tags.
+            next_start = group[i+1][0] if i+1 < len(group) else we
+            ticks = max(1, round((max(we, next_start) - ws) * 100))
+            pieces.append(r'{\k' + str(ticks) + '}' + safe + (' ' if i < len(group)-1 else ''))
+        caption = ''.join(pieces)
+        lines.append(f'Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{caption}')
+    (OUT/'subtitles.ass').write_text(header + '\n'.join(lines) + '\n', encoding='utf-8')
+    (OUT/'caption_qc.json').write_text(json.dumps({
+        'words': len(parsed), 'groups': len(lines),
+        'max_group_chars': max(len(' '.join(w[2] for w in g)) for g in caption_groups(parsed)),
+        'safe_margins_px': {'left': 150, 'right': 150, 'bottom': 450}
+    }, indent=2), encoding='utf-8')
+
+
+def make_images(prompts):
+    for i,prompt in enumerate(prompts,1):
+        print(f'Image {i}/{SCENES}',flush=True)
+        result=CLIENT.images.generate(model=IMAGE_MODEL,prompt=prompt,size='1024x1536',quality='medium',n=1)
+        encoded=result.data[0].b64_json
+        if not encoded:
+            raise RuntimeError('Image API returned no data')
+        (OUT/f'scene_{i:02}.png').write_bytes(base64.b64decode(encoded))
+
+
+def make_video(audio_length):
+    # Fixed output resolution; upscale source before zoompan to reduce rounding jitter.
+    for i in range(1,SCENES*2+1):
+        frames=math.ceil(audio_length*FPS/(SCENES*2))+2
+        # Alternate slow zoom-in and zoom-out for a less repetitive slideshow.
+        if i%2:
+            z='min(zoom+0.00035,1.10)'
+        else:
+            z='if(eq(on,0),1.10,max(zoom-0.00035,1.0))'
+        vf=(f'scale=2400:4268:force_original_aspect_ratio=increase,crop=2400:4268,'
+            f'zoompan=z=\'{z}\':x=\'(iw-iw/zoom)/2\':y=\'(ih-ih/zoom)/2\':'
+            f'd={frames}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p')
+        run(['ffmpeg','-hide_banner','-loglevel','error','-y','-loop','1','-framerate',str(FPS),'-i',str(OUT/f'scene_{((i-1)//2)+1:02}.png'),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-preset','veryfast','-crf','25','-pix_fmt','yuv420p',str(OUT/f'clip_{i:02}.mp4')])
+    with (OUT/'clips.txt').open('w',encoding='utf-8') as f:
+        for i in range(1,SCENES*2+1):
+            f.write(f"file 'clip_{i:02}.mp4'\n")
+    run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(OUT/'clips.txt'),'-c','copy',str(OUT/'joined.mp4')])
+    # Optional royalty-cleared user-supplied soundtrack. Never download random copyrighted music.
+    music=Path('assets/background.mp3')
+    filters='[0:v]ass=output/subtitles.ass[v]'
+    args=['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(OUT/'joined.mp4'),'-i',str(OUT/'voice.mp3')]
+    if music.is_file():
+        args+=['-stream_loop','-1','-i',str(music)]
+        filters+=';[2:a]volume=0.10[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]'
+        audio_map='[a]'
+    else:
+        audio_map='1:a:0'
+    args+=['-filter_complex',filters,'-map','[v]','-map',audio_map,'-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')]
+    run(args)
+
+
+def quality_check(final_length):
+    # Hard-fail objective checks.
+    if not 45 <= final_length <= 55:
+        raise RuntimeError(f'Video length invalid: {final_length:.2f}')
+    probe = json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-show_streams', '-of', 'json',
+        str(OUT/'short.mp4')], text=True))
+    video = next((x for x in probe['streams'] if x['codec_type'] == 'video'), None)
+    audio = next((x for x in probe['streams'] if x['codec_type'] == 'audio'), None)
+    if not video or (video['width'], video['height']) != (1080, 1920):
+        raise RuntimeError('Invalid Shorts video resolution')
+    if not audio:
+        raise RuntimeError('Missing audio track')
+    if (OUT/'short.mp4').stat().st_size < 100_000:
+        raise RuntimeError('Video file unexpectedly small')
+    qc = {'passed': True, 'duration_seconds': round(final_length, 2),
+          'resolution': '1080x1920', 'audio_present': True,
+          'visual_review_required': True}
+    (OUT/'quality_report.json').write_text(json.dumps(qc, indent=2), encoding='utf-8')
+
+
+def main():
+    history=load_history()
+    fact=choose_fact(history)
+    print('Selected:',fact['topic'],flush=True)
+    item,audio_length=generate_story_and_voice(fact)
+    (OUT/'script.txt').write_text(item['script'],encoding='utf-8')
+    (OUT/'fact_check.json').write_text(json.dumps(fact,indent=2,ensure_ascii=False),encoding='utf-8')
+    tags=[x for x in item['hashtags'] if isinstance(x,str) and x.startswith('#')][:5]
+    clean=lambda value: re.sub(r'[<>]', '', str(value)).strip()
+    meta={'title':clean(item['title'])[:95],'description':clean(item['description'])+'\n\n'+' '.join(tags)+'\n\nSource: '+fact['source'],'tags':['FactShock AI','Did You Know','Amazing Facts','Interesting Facts','American Trivia',fact['category']]}
+    (OUT/'youtube_metadata.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
+    make_captions()
+    make_images(item['visual_prompts'])
+    make_video(audio_length)
+    final_length=duration(OUT/'short.mp4')
+    quality_check(final_length)
+
+    # History is committed only after a successful upload, in the workflow.
+    history.append(fact['id'])
+    history = history[-200:]
+    (OUT/'next_fact_history.json').write_text(json.dumps(history,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(f'FACTSHOCK VIDEO READY: {final_length:.2f}s',flush=True)
+
+if __name__=='__main__':
+    main()
