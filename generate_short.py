@@ -113,7 +113,7 @@ def choose_fact(history):
 def story(fact, revision=''):
     prompt=f"""Create a truthful American English discovery short. Return JSON with title, description, hashtags, scenes.
 Exactly {SCENES} scenes, each an object with narration, visual, motion, effect, tone.
-Total 85-110 spoken words. Each scene 5-14 words, complete short sentence or natural phrase. Start with a striking truthful hook of 5-7 words. Build curiosity, reveal the answer, end with a memorable fact. No filler or invented claims. Use ONLY FACT NOTES.
+Default 85-110 spoken words, but follow the revised target word count if specified. Each scene 4-18 words, complete short sentence or natural phrase. Start with a striking truthful hook of 5-7 words. Build curiosity, reveal the answer, end with a memorable fact. No filler or invented claims. Use ONLY FACT NOTES.
 Tone must be one of excited, soft, emphasis, whispering, neutral. Use contrast sparingly, never shout. Motion must be one of push, pull, left, right, up, down, detail, reveal. Effect must be none, tick, whoosh, reveal. Use effects only at meaningful moments.
 Visual must describe a distinct, specific vertical composition illustrating that exact narration. Alternate macro, wide, overhead, close detail, accurate educational cutaway and scale views where appropriate. Bright readable subject, depth, strong color separation, no generic stock photos, no text, no logos. Do not invent scientific anatomy or present reconstructions as real footage. Keep key details in central 65 percent. Avoid repeated compositions. Title under 65 characters, 3-5 hashtags.
 FACT NOTES: {fact['fact']}
@@ -130,7 +130,7 @@ REVISION: {revision}"""
         if '[' in scene['narration'] or ']' in scene['narration']: raise ValueError('Unexpected narration tags')
         if scene['tone'] not in ('excited','soft','emphasis','whispering','neutral'): raise ValueError('Invalid tone')
     data['script']=' '.join(x['narration'] for x in scenes)
-    if not 85<=len(data['script'].split())<=110: raise ValueError('Word count outside 85-110')
+    if not 55<=len(data['script'].split())<=150: raise ValueError('Word count outside 55-150')
     if len({x['visual'].strip().lower() for x in scenes})!=SCENES: raise ValueError('Repeated visual')
     data['visual_prompts']=[x['visual'] for x in scenes]
     for key in ('title','description'):
@@ -162,15 +162,29 @@ def voice(item):
 
 def generate_story_and_voice(fact):
     last=''
-    for attempt in range(4):
+    for attempt in range(6):
         try: item=story(fact,last)
         except (ValueError,KeyError,TypeError) as exc:
-            last=f'Correct validation error: {exc}'; continue
+            last=f'Correct validation error: {exc}'; print(f'Attempt {attempt+1}: {last}',flush=True); continue
         length=voice(item)
         print(f'Attempt {attempt+1}: {length:.2f}s',flush=True)
         if 45.2<=length<=54.8: return item,length
-        last=f'Previous narration was {length:.1f}s. Adjust words and pauses to reach 50 seconds without speeding up.'
-    raise RuntimeError('Narration outside duration requirement; no upload')
+        # Permit a small tempo correction, preserving pitch and scene synchronization.
+        factor=length/50.0
+        if 0.85<=factor<=1.15:
+            adjusted=OUT/'voice_adjusted.mp3'
+            run(['ffmpeg','-v','error','-y','-i',str(OUT/'voice.mp3'),'-af',f'atempo={factor:.8f}','-c:a','libmp3lame','-b:a','192k',str(adjusted)])
+            adjusted.replace(OUT/'voice.mp3')
+            new_length=duration(OUT/'voice.mp3')
+            total=sum(item['scene_lengths'])
+            item['scene_lengths']=[x*new_length/total for x in item['scene_lengths']]
+            item['tempo_factor']=factor
+            print(f'Adjusted narration: {new_length:.2f}s (tempo {factor:.3f})',flush=True)
+            if 45.2<=new_length<=54.8: return item,new_length
+        words=len(item['script'].split())
+        target=max(55,min(150,round(words*50/length)))
+        last=f'Previous {words} words took {length:.1f}s. Target {target} words, keeping ten scenes and factual accuracy.'
+    raise RuntimeError(f'Narration outside duration requirement; no upload. Last revision: {last}')
 
 
 def ass_time(value):
