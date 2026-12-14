@@ -20,7 +20,10 @@ OUT.mkdir(exist_ok=True)
 HISTORY = Path('fact_history.json')
 CLIENT = OpenAI(api_key=os.environ['OPENAI_API_KEY'], timeout=180, max_retries=2)
 MODEL = os.getenv('OPENAI_MODEL', 'gpt-4.1-mini')
-IMAGE_MODEL = os.getenv('IMAGE_MODEL', 'gpt-image-1-mini')
+IMAGE_MODEL = os.getenv('IMAGE_MODEL', 'gpt-image-2.6-flare')
+if IMAGE_MODEL == 'gpt-image-1-mini':
+    IMAGE_MODEL = 'gpt-image-2.6-flare'
+print(f'Image model: {IMAGE_MODEL}', flush=True)
 FISH_MODEL = os.getenv('FISH_MODEL', 's3-pro-free')
 FPS = 25
 SCENES = 10
