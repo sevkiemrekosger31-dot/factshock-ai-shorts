@@ -1,3 +1,6 @@
+import requests
+import wave
+import array
 import base64
 import json
 import math
@@ -17,14 +20,10 @@ OUT.mkdir(exist_ok=True)
 HISTORY = Path('fact_history.json')
 CLIENT = OpenAI(api_key=os.environ['OPENAI_API_KEY'], timeout=180, max_retries=2)
 MODEL = os.getenv('OPENAI_MODEL', 'gpt-4.1-mini')
-IMAGE_MODEL = os.getenv('IMAGE_MODEL', 'gpt-image-2.6-flare')
-# Migrate legacy workflow settings automatically.
-if IMAGE_MODEL == 'gpt-image-1-mini':
-    IMAGE_MODEL = 'gpt-image-2.6-flare'
-TTS_MODEL = os.getenv('TTS_MODEL', 'gpt-4o-mini-tts')
-VOICE = os.getenv('TTS_VOICE', 'onyx')
+IMAGE_MODEL = os.getenv('IMAGE_MODEL', 'gpt-image-1-mini')
+FISH_MODEL = os.getenv('FISH_MODEL', 's3-pro-free')
 FPS = 25
-SCENES = 6  # Six paid images, twelve shorter visual cuts
+SCENES = 10
 
 # Each fact is deliberately bounded to a verifiable statement; the model must not add unsupported claims.
 FACTS = [
@@ -112,60 +111,66 @@ def choose_fact(history):
 
 
 def story(fact, revision=''):
-    prompt=f'''Write an American-English, accurate, compelling "Did You Know?" vertical short.
-Return ONLY valid JSON with keys: script, title, description, hashtags, visual_prompts.
-Use ONLY the factual statements in FACT NOTES; never invent numbers, historical details, comparisons, quotes, causation, or scientific claims. You may add rhetorical questions, suspense and vivid NONFACTUAL imagery, but no unsupported facts. Avoid clickbait that misrepresents the fact.
-Narration: approximately 110-130 spoken words, natural conversational US English, 45-55 seconds at a normal lively delivery; an irresistible truthful hook in the first sentence, a specific question, escalating reveal, satisfying factual answer, and a memorable final line. Every sentence must contribute new information or suspense. No filler, false claims, or generic introductions. No repeated 'Did you know' openings, no unnecessary subscribe requests.
-Title under 65 characters, accurate and intriguing. Description two engaging sentences. hashtags array of 3-5 relevant hashtags. visual_prompts exactly {SCENES} distinct strings for photorealistic vertical 9:16 documentary scenes, strong foreground subject, depth and contrast, no captions/text/logos/watermarks, visually connected to story in order. Alternate wide establishing shots, macro details, explanatory scenes, and dramatic reveal. Keep central subject inside middle 70 percent of frame for mobile cropping. Do not show imaginary historical scenes as documentary photographs; use cinematic reconstructions where necessary. For scientific visuals request accurate educational visualizations.
-TOPIC: {fact['topic']}
+    prompt=f"""Create a truthful American English discovery short. Return JSON with title, description, hashtags, scenes.
+Exactly {SCENES} scenes, each an object with narration, visual, motion, effect, tone.
+Total 85-110 spoken words. Each scene 5-14 words, complete short sentence or natural phrase. Start with a striking truthful hook of 5-7 words. Build curiosity, reveal the answer, end with a memorable fact. No filler or invented claims. Use ONLY FACT NOTES.
+Tone must be one of excited, soft, emphasis, whispering, neutral. Use contrast sparingly, never shout. Motion must be one of push, pull, left, right, up, down, detail, reveal. Effect must be none, tick, whoosh, reveal. Use effects only at meaningful moments.
+Visual must describe a distinct, specific vertical composition illustrating that exact narration. Alternate macro, wide, overhead, close detail, accurate educational cutaway and scale views where appropriate. Bright readable subject, depth, strong color separation, no generic stock photos, no text, no logos. Do not invent scientific anatomy or present reconstructions as real footage. Keep key details in central 65 percent. Avoid repeated compositions. Title under 65 characters, 3-5 hashtags.
 FACT NOTES: {fact['fact']}
+TOPIC: {fact['topic']}
 SOURCE: {fact['source']}
-REVISION: {revision}'''
-    response=CLIENT.responses.create(model=MODEL,input=prompt,
-        text={'format': {'type': 'json_object'}})
-    raw=re.sub(r'^```(?:json)?\s*|\s*```$','',response.output_text.strip())
-    data=json.loads(raw)
-    if not isinstance(data, dict):
-        raise ValueError('Story JSON is not an object')
-    for key in ('script','title','description'):
-        if not isinstance(data.get(key),str) or not data[key].strip():
-            raise ValueError('Missing story field '+key)
-    if not isinstance(data.get('visual_prompts'),list) or len(data['visual_prompts'])!=SCENES or not all(isinstance(x,str) and x.strip() for x in data['visual_prompts']):
-        raise ValueError('Invalid visual_prompts')
-    if not isinstance(data.get('hashtags'),list):
-        data['hashtags']=['#DidYouKnow','#AmazingFacts','#Shorts']
+REVISION: {revision}"""
+    response=CLIENT.responses.create(model=MODEL,input=prompt,text={'format':{'type':'json_object'}})
+    data=json.loads(response.output_text)
+    scenes=data['scenes']
+    if len(scenes)!=SCENES: raise ValueError('Expected ten scenes')
+    for scene in scenes:
+        for key in ('narration','visual','motion','effect','tone'):
+            if not isinstance(scene.get(key),str) or not scene[key].strip(): raise ValueError('Invalid scene '+key)
+        if '[' in scene['narration'] or ']' in scene['narration']: raise ValueError('Unexpected narration tags')
+        if scene['tone'] not in ('excited','soft','emphasis','whispering','neutral'): raise ValueError('Invalid tone')
+    data['script']=' '.join(x['narration'] for x in scenes)
+    if not 85<=len(data['script'].split())<=110: raise ValueError('Word count outside 85-110')
+    if len({x['visual'].strip().lower() for x in scenes})!=SCENES: raise ValueError('Repeated visual')
+    data['visual_prompts']=[x['visual'] for x in scenes]
+    for key in ('title','description'):
+        if not isinstance(data.get(key),str) or not data[key].strip(): raise ValueError('Missing '+key)
+    if not isinstance(data.get('hashtags'),list): data['hashtags']=['#Facts','#Shorts']
     return data
 
 
-def voice(script):
-    p=OUT/'voice.mp3'
-    # gpt-4o-mini-tts supports delivery instructions, unlike legacy tts-1.
-    kwargs=dict(model=TTS_MODEL,voice=VOICE,input=script,response_format='mp3')
-    if TTS_MODEL=='gpt-4o-mini-tts':
-        kwargs['instructions']='Speak in natural American English, clear, curious and expressive, like a confident documentary storyteller. Medium-brisk pace. Brief natural pauses. Never sound robotic or shout.'
-    with CLIENT.audio.speech.with_streaming_response.create(**kwargs) as response:
-        response.stream_to_file(p)
-    return duration(p)
+def voice(item):
+    key=os.environ['FISH_API_KEY']
+    reference=os.environ['FISH_VOICE_ID']
+    if FISH_MODEL!='s3-pro-free': raise RuntimeError('Paid model disabled in this configuration')
+    lengths=[]
+    for i,scene in enumerate(item['scenes']):
+        tone=scene['tone']
+        spoken=scene['narration']
+        if tone!='neutral': spoken=f'[{tone}] {spoken}'
+        response=requests.post('https://api.fish.audio/v1/tts',headers={'Authorization':f'Bearer {key}','Content-Type':'application/json','model':FISH_MODEL},json={'text':spoken,'reference_id':reference,'format':'mp3','mp3_bitrate':192,'normalize':True,'prosody':{'speed':0.95,'volume':0}},timeout=120)
+        if not response.ok: raise RuntimeError(f'Fish Audio {response.status_code}: {response.text[:300]}')
+        raw=OUT/f'voice_{i:02}.mp3'; raw.write_bytes(response.content)
+        wav=OUT/f'voice_{i:02}.wav'
+        run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','apad=pad_dur=0.16','-ar','44100','-ac','1',str(wav)])
+        lengths.append(duration(wav))
+    (OUT/'voice_list.txt').write_text(''.join(f"file 'voice_{i:02}.wav'\n" for i in range(SCENES)))
+    run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(OUT/'voice_list.txt'),'-c:a','libmp3lame','-b:a','192k',str(OUT/'voice.mp3')])
+    item['scene_lengths']=lengths
+    return duration(OUT/'voice.mp3')
 
 
 def generate_story_and_voice(fact):
     last=''
-    for attempt in range(5):
-        try:
-            item=story(fact,last)
-            length=voice(item['script'])
-        except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
-            print(f'Story validation failed on attempt {attempt+1}: {exc}',flush=True)
-            last='Previous response was invalid JSON or missing fields. Return a complete valid JSON object.'
-            time.sleep(min(attempt+1, 4))
-            continue
-        print(f'Attempt {attempt+1}: {length:.2f} seconds',flush=True)
-        if 45 <= length <= 55:
-            return item,length
-        word_count=len(item['script'].split())
-        target=max(85,min(165,round(word_count*50/length)))
-        last=f'Previous voice was {length:.1f}s for {word_count} words. Rewrite to about {target} words for 50 seconds. Keep all facts and visual prompts aligned.'
-    raise RuntimeError('Narration failed 45-55 second requirement; no upload will occur.')
+    for attempt in range(4):
+        try: item=story(fact,last)
+        except (ValueError,KeyError,TypeError) as exc:
+            last=f'Correct validation error: {exc}'; continue
+        length=voice(item)
+        print(f'Attempt {attempt+1}: {length:.2f}s',flush=True)
+        if 45.2<=length<=54.8: return item,length
+        last=f'Previous narration was {length:.1f}s. Adjust words and pauses to reach 50 seconds without speeding up.'
+    raise RuntimeError('Narration outside duration requirement; no upload')
 
 
 def ass_time(value):
@@ -273,35 +278,53 @@ def make_images(prompts):
         (OUT/f'scene_{i:02}.png').write_bytes(base64.b64decode(encoded))
 
 
-def make_video(audio_length):
-    # Fixed output resolution; upscale source before zoompan to reduce rounding jitter.
-    for i in range(1,SCENES*2+1):
-        frames=math.ceil(audio_length*FPS/(SCENES*2))+2
-        # Alternate slow zoom-in and zoom-out for a less repetitive slideshow.
-        if i%2:
-            z='min(zoom+0.00035,1.10)'
-        else:
-            z='if(eq(on,0),1.10,max(zoom-0.00035,1.0))'
-        vf=(f'scale=2400:4268:force_original_aspect_ratio=increase,crop=2400:4268,'
-            f'zoompan=z=\'{z}\':x=\'(iw-iw/zoom)/2\':y=\'(ih-ih/zoom)/2\':'
-            f'd={frames}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p')
-        run(['ffmpeg','-hide_banner','-loglevel','error','-y','-loop','1','-framerate',str(FPS),'-i',str(OUT/f'scene_{((i-1)//2)+1:02}.png'),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-preset','veryfast','-crf','25','-pix_fmt','yuv420p',str(OUT/f'clip_{i:02}.mp4')])
-    with (OUT/'clips.txt').open('w',encoding='utf-8') as f:
-        for i in range(1,SCENES*2+1):
-            f.write(f"file 'clip_{i:02}.mp4'\n")
-    run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(OUT/'clips.txt'),'-c','copy',str(OUT/'joined.mp4')])
-    # Optional royalty-cleared user-supplied soundtrack. Never download random copyrighted music.
+def make_video(audio_length,item):
+    motions={
+        'push':('1.02+0.14*P','0.5','0.5'), 'pull':('1.18-0.14*P','0.5','0.5'),
+        'left':('1.16','0.85-0.7*P','0.5'), 'right':('1.16','0.15+0.7*P','0.5'),
+        'up':('1.16','0.5','0.85-0.7*P'), 'down':('1.16','0.5','0.15+0.7*P'),
+        'detail':('1.18+0.12*P','0.5','0.45'), 'reveal':('1.28-0.24*P','0.5','0.5')}
+    clips=[]; elapsed=0; frame_end=0; events=[]
+    for i,(scene,length) in enumerate(zip(item['scenes'],item['scene_lengths'])):
+        events.append((elapsed,scene['effect']))
+        elapsed+=length
+        end=math.ceil(elapsed*FPS) if i<SCENES-1 else math.ceil(audio_length*FPS)
+        total=max(1,end-frame_end); frame_end=end
+        cuts=max(2,math.ceil(total/(FPS*3)))
+        for j in range(cuts):
+            frames=round(total*(j+1)/cuts)-round(total*j/cuts)
+            if frames<1: continue
+            motion=scene['motion'] if j==0 else ['detail','pull','right','up'][i%4]
+            z,x,y=motions.get(motion,motions['push'])
+            progress=f'(on/{max(1,frames-1)})'
+            z,x,y=[v.replace('P',progress) for v in (z,x,y)]
+            vf=f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='{z}':x='(iw-iw/zoom)*({x})':y='(ih-ih/zoom)*({y})':d={frames}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p"
+            clip=OUT/f'clip_{len(clips):02}.mp4'
+            run(['ffmpeg','-v','error','-y','-i',str(OUT/f'scene_{i+1:02}.png'),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-preset','veryfast','-crf','24',str(clip)])
+            clips.append(clip)
+    (OUT/'clips.txt').write_text(''.join(f"file '{c.name}'\n" for c in clips))
+    run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(OUT/'clips.txt'),'-c','copy',str(OUT/'joined.mp4')])
+    # Original synthesized effects, no external music license required.
+    rate=22050; samples=array.array('h',[0])*math.ceil(audio_length*rate)
+    for start,effect in events:
+        if effect not in ('tick','whoosh','reveal'): continue
+        dur=0.16 if effect=='tick' else 0.40
+        for k in range(int(rate*dur)):
+            t=k/rate; idx=int(start*rate)+k
+            if idx>=len(samples): break
+            freq={'tick':1000,'whoosh':300,'reveal':620}[effect]
+            amp=650*math.sin(math.pi*t/dur)**2
+            samples[idx]=int(amp*math.sin(2*math.pi*(freq*t+180*t*t)))
+    with wave.open(str(OUT/'effects.wav'),'wb') as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(rate); f.writeframes(samples.tobytes())
+    args=['ffmpeg','-v','error','-y','-i',str(OUT/'joined.mp4'),'-i',str(OUT/'voice.mp3'),'-i',str(OUT/'effects.wav')]
+    filters='[0:v]ass=output/subtitles.ass[v];[1:a][2:a]amix=inputs=2:duration=first:normalize=0[m]'
     music=Path('assets/background.mp3')
-    filters='[0:v]ass=output/subtitles.ass[v]'
-    args=['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(OUT/'joined.mp4'),'-i',str(OUT/'voice.mp3')]
     if music.is_file():
         args+=['-stream_loop','-1','-i',str(music)]
-        filters+=';[2:a]volume=0.10[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]'
-        audio_map='[a]'
-    else:
-        audio_map='1:a:0'
-    args+=['-filter_complex',filters,'-map','[v]','-map',audio_map,'-c:v','libx264','-preset','veryfast','-crf','24','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')]
-    run(args)
+        filters+=';[3:a]volume=0.07[bg];[m][bg]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]'
+    else: filters+=';[m]alimiter=limit=0.95[a]'
+    run(args+['-filter_complex',filters,'-map','[v]','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','24','-c:a','aac','-b:a','160k','-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')])
 
 
 def quality_check(final_length):
@@ -338,7 +361,8 @@ def main():
     (OUT/'youtube_metadata.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
     make_captions()
     make_images(item['visual_prompts'])
-    make_video(audio_length)
+    make_video(audio_length,item)
+    (OUT/'scene_plan.json').write_text(json.dumps(item,indent=2),encoding='utf-8')
     final_length=duration(OUT/'short.mp4')
     quality_check(final_length)
 
