@@ -1,3 +1,4 @@
+
 name: FactShock AI - 2 Daily Shorts
 
 on:
@@ -21,9 +22,9 @@ concurrency:
 
 jobs:
   create-and-upload:
-    # Scheduled uploads are ON; manual runs default to preview only.
     runs-on: ubuntu-latest
     timeout-minutes: 90
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,14 +45,28 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install 'openai>=1.75,<3' google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+          python -m pip install 'openai>=1.75,<3' requests google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+
+      - name: Validate Fish Audio configuration
+        env:
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_VOICE_ID: ${{ vars.FISH_VOICE_ID }}
+        run: |
+          test -n "$FISH_API_KEY" || { echo "Missing FISH_API_KEY"; exit 1; }
+          test -n "$FISH_VOICE_ID" || { echo "Missing FISH_VOICE_ID"; exit 1; }
+          echo "Fish Audio configuration ready"
+
+      - name: Syntax check
+        run: python -m py_compile generate_short.py upload_youtube.py
 
       - name: Generate video
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
           IMAGE_MODEL: gpt-image-1-mini
-          TTS_MODEL: gpt-4o-mini-tts
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          FISH_VOICE_ID: ${{ vars.FISH_VOICE_ID }}
+          FISH_MODEL: s3-pro-free
         run: python generate_short.py
 
       - name: Validate video and metadata
@@ -63,6 +78,8 @@ jobs:
           test -s output/fact_check.json
           test -s output/next_fact_history.json
           test -s output/quality_report.json
+          test -s output/scene_plan.json
+
           python - <<'PY'
           import json, subprocess
           from pathlib import Path
@@ -81,12 +98,14 @@ jobs:
           name: factshock-preview-${{ github.run_id }}
           path: |
             output/short.mp4
+            output/voice.mp3
             output/script.txt
             output/youtube_metadata.json
             output/fact_check.json
             output/subtitles.ass
             output/caption_qc.json
             output/quality_report.json
+            output/scene_plan.json
           retention-days: 7
 
       - name: Upload to YouTube
@@ -105,39 +124,55 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+
             python - <<'PYHISTORY'
           import json
           from pathlib import Path
+
           path=Path('fact_history.json')
           previous=json.loads(path.read_text()) if path.exists() else []
+
           if isinstance(previous,dict):
               previous=previous.get('used_topics',previous.get('history',previous.get('used',[])))
+
           if not isinstance(previous,list):
               raise RuntimeError('Unknown history schema; refusing overwrite')
+
           pending=json.loads(Path('output/next_fact_history.json').read_text())
+
           if not isinstance(pending,list) or not pending:
               raise RuntimeError('Missing new topic')
+
           current_id=pending[-1]
+
           previous=[str(x.get('id',x.get('topic',''))) if isinstance(x,dict) else str(x) for x in previous]
           previous.append(current_id)
+
           path.write_text(json.dumps(previous[-200:],ensure_ascii=False,indent=2)+'\n')
           PYHISTORY
+
             git add fact_history.json
+
             if git diff --cached --quiet; then
               echo 'No history changes needed'
               exit 0
             fi
+
             git commit -m 'Record published FactShock topic'
+
             if git push origin HEAD:main; then
               echo 'Published topic saved'
               exit 0
             fi
+
             echo "History push attempt $attempt failed; retrying"
             sleep $((attempt * 3))
           done
+
           echo 'WARNING: YouTube upload succeeded but history could not be saved.' >&2
           exit 1
 
