@@ -13,7 +13,7 @@ import shutil
 import time
 from pathlib import Path
 
-from openai import OpenAI
+from openai import OpenAI, BadRequestError
 
 OUT = Path('output')
 OUT.mkdir(exist_ok=True)
@@ -118,7 +118,7 @@ def story(fact, revision=''):
 Exactly {SCENES} scenes, each an object with narration, visual, motion, effect, tone.
 Default 85-110 spoken words, but follow the revised target word count if specified. Each scene 4-18 words, complete short sentence or natural phrase. Start with a striking truthful hook of 5-7 words. Build curiosity, reveal the answer, end with a memorable fact. No filler or invented claims. Use ONLY FACT NOTES.
 Tone must be one of excited, soft, emphasis, whispering, neutral. Use contrast sparingly, never shout. Motion must be one of push, pull, left, right, up, down, detail, reveal. Effect must be none, tick, whoosh, reveal. Use effects only at meaningful moments.
-Visual must describe a distinct, specific vertical composition illustrating that exact narration. Alternate macro, wide, overhead, close detail, accurate educational cutaway and scale views where appropriate. Bright readable subject, depth, strong color separation, no generic stock photos, no text, no logos. Do not invent scientific anatomy or present reconstructions as real footage. Keep key details in central 65 percent. Avoid repeated compositions. Title under 65 characters, 3-5 hashtags.
+Visuals must be suitable for a general audience: use peaceful wildlife observation, intact specimens, habitats, or non-graphic scientific diagrams rather than depicting injury, attacks, or suffering. Visual must describe a distinct, specific vertical composition illustrating that exact narration. Alternate macro, wide, overhead, close detail, accurate educational cutaway and scale views where appropriate. Bright readable subject, depth, strong color separation, no generic stock photos, no text, no logos. Do not invent scientific anatomy or present reconstructions as real footage. Keep key details in central 65 percent. Avoid repeated compositions. Title under 65 characters, 3-5 hashtags.
 FACT NOTES: {fact['fact']}
 TOPIC: {fact['topic']}
 SOURCE: {fact['source']}
@@ -285,14 +285,57 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }, indent=2), encoding='utf-8')
 
 
-def make_images(prompts):
-    for i,prompt in enumerate(prompts,1):
-        print(f'Image {i}/{SCENES}',flush=True)
-        result=CLIENT.images.generate(model=IMAGE_MODEL,prompt=prompt,size='1024x1536',quality='medium',n=1)
-        encoded=result.data[0].b64_json
+def make_images(prompts, fact):
+    def generate(prompt):
+        result = CLIENT.images.generate(model=IMAGE_MODEL, prompt=prompt,
+                                        size='1024x1536', quality='medium', n=1)
+        encoded = result.data[0].b64_json
         if not encoded:
             raise RuntimeError('Image API returned no data')
-        (OUT/f'scene_{i:02}.png').write_bytes(base64.b64decode(encoded))
+        return base64.b64decode(encoded, validate=True)
+
+    def blocked(exc):
+        body = getattr(exc, 'body', None)
+        if isinstance(body, dict):
+            body = body.get('error', body)
+            if isinstance(body, dict) and body.get('code') == 'moderation_blocked':
+                return True
+        return getattr(exc, 'code', None) == 'moderation_blocked'
+
+    pending = []
+    report = []
+    for i, prompt in enumerate(prompts, 1):
+        print(f'Image {i}/{SCENES}', flush=True)
+        target = OUT / f'scene_{i:02}.png'
+        try:
+            target.write_bytes(generate(prompt))
+            report.append({'scene': i, 'status': 'original'})
+        except BadRequestError as exc:
+            if not blocked(exc):
+                raise
+            print(f'Scene {i}: moderation block; using a peaceful educational alternative', flush=True)
+            alternative = (
+                f'Vertical natural history or science museum documentary illustration about {fact["topic"]}. '
+                'Show only a peaceful static subject in its natural setting or an intact specimen, '
+                'with no action, injury, suffering or conflict. Accurate educational composition, '
+                'cinematic lighting, central subject, no text or logos.'
+            )
+            try:
+                target.write_bytes(generate(alternative))
+                report.append({'scene': i, 'status': 'educational_alternative'})
+            except BadRequestError as fallback_exc:
+                if not blocked(fallback_exc):
+                    raise
+                pending.append(i)
+                print(f'Scene {i}: alternative blocked; deferring to approved same-topic image', flush=True)
+    available = [entry['scene'] for entry in report]
+    if pending and not available:
+        raise RuntimeError('No approved topic images available; stopping before upload')
+    for i in pending:
+        nearest = min(available, key=lambda j: abs(j-i))
+        shutil.copyfile(OUT / f'scene_{nearest:02}.png', OUT / f'scene_{i:02}.png')
+        report.append({'scene': i, 'status': 'reused_approved_image', 'source_scene': nearest})
+    (OUT / 'image_report.json').write_text(json.dumps(sorted(report, key=lambda x: x['scene']), indent=2), encoding='utf-8')
 
 
 def make_video(audio_length,item):
@@ -377,7 +420,7 @@ def main():
     meta={'title':clean(item['title'])[:95],'description':clean(item['description'])+'\n\n'+' '.join(tags)+'\n\nSource: '+fact['source'],'tags':['FactShock AI','Did You Know','Amazing Facts','Interesting Facts','American Trivia',fact['category']]}
     (OUT/'youtube_metadata.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
     make_captions()
-    make_images(item['visual_prompts'])
+    make_images(item['visual_prompts'], fact)
     make_video(audio_length,item)
     (OUT/'scene_plan.json').write_text(json.dumps(item,indent=2),encoding='utf-8')
     final_length=duration(OUT/'short.mp4')
