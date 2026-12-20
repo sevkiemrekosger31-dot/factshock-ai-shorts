@@ -4,7 +4,7 @@ on:
   # Explicit opt-in for a preflight render. Never publish from a push.
   push:
     branches: [main]
-    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', '.github/workflows/factshock.yml']
+    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
       publish:
@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: factshock-video-production
@@ -62,18 +63,46 @@ jobs:
 
       - name: Validate scripts and production rules
         run: |
-          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py
+          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py
           python -m unittest -v test_factshock
+
+      - name: Identify the next episode
+        id: plan
+        run: |
+          python - <<'PY'
+          import os
+          from generate_short import load_history
+          from episodes import choose_fact
+          history = load_history()
+          pilot = choose_fact(history)['id'] == 'liberty-repair' and 'liberty-repair' not in history
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('pilot=' + str(pilot).lower(), file=output)
+          PY
 
       - name: Look for the validated render of this exact episode
         id: render
         uses: actions/cache/restore@v4
         with:
           path: output
-          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
+          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
+
+      - name: Recover reviewed pilot narration and source footage
+        if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true'
+        id: material
+        continue-on-error: true
+        uses: actions/download-artifact@v5
+        with:
+          name: factshock-preview-50627337383
+          path: bell-material
+          run-id: 50627337383
+          github-token: ${{ github.token }}
+
+      - name: Edit the verified Liberty Bell episode
+        if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true' && steps.material.outcome == 'success'
+        run: python bell_cut.py
 
       - name: Generate video
-        if: steps.render.outputs.cache-hit != 'true'
+        if: steps.render.outputs.cache-hit != 'true' && (steps.plan.outputs.pilot != 'true' || (steps.material.outcome == 'failure' && github.event_name == 'schedule'))
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini

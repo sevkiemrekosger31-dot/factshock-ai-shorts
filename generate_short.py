@@ -167,6 +167,7 @@ def make_images(prompts, fact):
 
 def make_video(audio_length,item):
     motions={
+        'plate':('1.00+0.045*P','0.5','0.5'),
         'push':('1.02+0.14*P','0.5','0.5'), 'pull':('1.18-0.14*P','0.5','0.5'),
         'left':('1.16','0.85-0.7*P','0.5'), 'right':('1.16','0.15+0.7*P','0.5'),
         'up':('1.16','0.5','0.85-0.7*P'), 'down':('1.16','0.5','0.15+0.7*P'),
@@ -177,7 +178,7 @@ def make_video(audio_length,item):
         elapsed+=length
         end=math.ceil(elapsed*FPS) if i<SCENES-1 else math.ceil(audio_length*FPS)
         total=max(1,end-frame_end); frame_end=end
-        cuts=max(1,math.ceil(total/(FPS*3.9)))
+        cuts=1 if scene['motion']=='plate' else max(1,math.ceil(total/(FPS*3.9)))
         for j in range(cuts):
             frames=round(total*(j+1)/cuts)-round(total*j/cuts)
             if frames<1: continue
