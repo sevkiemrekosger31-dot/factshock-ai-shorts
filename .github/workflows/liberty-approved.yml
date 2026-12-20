@@ -1,0 +1,76 @@
+name: Publish the approved Liberty Bell cut once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/liberty-approved.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: factshock-video-production
+  cancel-in-progress: false
+jobs:
+  publish-approved:
+    if: github.event.before == 'e75179bbffdd8f0c64f3f62e9cfe0ff9b3d7afba' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Confirm the approved episode is still next
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object fact_history.json)" = b8fad08512b7a5d56252412b70edb39f5f2793b6
+          test "$(git hash-object upload_youtube.py)" = c1afd755ae93541fca4cb05c079e9c0cd41bd31a
+          python - <<'PY'
+          import json
+          from episodes import choose_fact
+          h=json.load(open('fact_history.json'))
+          assert 'liberty-repair' not in h and choose_fact(h)['id']=='liberty-repair'
+          PY
+      - uses: actions/download-artifact@v5
+        with:
+          name: factshock-preview-50628820383
+          path: output
+          run-id: 50628820383
+          github-token: ${{ github.token }}
+      - name: Verify reviewed video and publishing details
+        run: |
+          set -eu
+          echo 'c5efd44c0179e9c0e160afd3393aa098bcf61e6ed1186bb8243da915c445c6d9  output/short.mp4' | sha256sum -c -
+          echo '73d88e55b178b27dd28b9ad060dcaffefe7d658f7438d9ebd24df3a004e10b40  output/youtube_metadata.json' | sha256sum -c -
+          python -m pip install --quiet google-api-python-client google-auth google-auth-httplib2
+      - name: Publish approved video to FactShock
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: public
+        run: |
+          python - <<'PY'
+          import upload_youtube as yt
+          status=yt.response.get('status',{})
+          print('YouTube status:', status.get('uploadStatus'), status.get('privacyStatus'))
+          PY
+      - name: Record publication immediately
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('fact_history.json')
+          h=json.loads(path.read_text())
+          assert 'liberty-repair' not in h
+          path.write_text(json.dumps((h+['liberty-repair'])[-200:],indent=2)+'\n')
+          PY
+          git add fact_history.json
+          git commit -m 'Record published Liberty Bell episode'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
