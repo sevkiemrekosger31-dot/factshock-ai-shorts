@@ -60,16 +60,7 @@ request = youtube.videos().insert(
             "categoryId": "28",
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en-US",
-            "tags": [
-                "FactShock",
-                "Science Facts",
-                "Mind Blowing Facts",
-                "Artificial Intelligence",
-                "Space",
-                "Technology",
-                "Did You Know",
-                "YouTube Shorts"
-            ]
+            "tags": data.get("tags") or ["FactShock", "Science Facts", "YouTube Shorts"]
         },
         "status": {
             "privacyStatus": privacy,

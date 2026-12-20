@@ -1,7 +1,10 @@
-
 name: FactShock AI - 2 Daily Shorts
 
 on:
+  # Explicit opt-in for a preflight render. Never publish from a push.
+  push:
+    branches: [main]
+    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
       publish:
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   create-and-upload:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -56,14 +60,24 @@ jobs:
           test -n "$FISH_VOICE_ID" || { echo "Missing FISH_VOICE_ID"; exit 1; }
           echo "Fish Audio configuration ready"
 
-      - name: Syntax check
-        run: python -m py_compile generate_short.py upload_youtube.py
+      - name: Validate scripts and production rules
+        run: |
+          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py
+          python -m unittest -v test_factshock
+
+      - name: Look for the validated render of this exact episode
+        id: render
+        uses: actions/cache/restore@v4
+        with:
+          path: output
+          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
 
       - name: Generate video
+        if: steps.render.outputs.cache-hit != 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
-          IMAGE_MODEL: gpt-image-1-mini
+          IMAGE_MODEL: gpt-image-2.6-flare
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
           FISH_VOICE_ID: ${{ vars.FISH_VOICE_ID }}
           FISH_MODEL: s3-pro-free
@@ -79,18 +93,53 @@ jobs:
           test -s output/next_fact_history.json
           test -s output/quality_report.json
           test -s output/scene_plan.json
+          test -s output/subtitles.ass
+          test -s output/caption_qc.json
+          test -s output/image_report.json
 
           python - <<'PY'
           import json, subprocess
           from pathlib import Path
           d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1','output/short.mp4'],text=True))
-          assert 45 <= d <= 55, f'Bad duration: {d:.2f}s'
+          assert 30 <= d <= 40, f'Bad duration: {d:.2f}s'
           m=json.loads(Path('output/youtube_metadata.json').read_text())
           assert m['title'] and m['description']
           q=json.loads(Path('output/quality_report.json').read_text())
           assert q['passed'] and q['audio_present']
+          from episodes import choose_fact
+          from generate_short import load_history, quality_check
+          quality_check(d)
+          history = load_history()
+          expected = choose_fact(history)['id']
+          assert json.loads(Path('output/next_fact_history.json').read_text()) == (history + [expected])[-200:]
+          assert json.loads(Path('output/fact_check.json').read_text())['id'] == expected
+          from captions import validate
+          script = Path('output/script.txt').read_text()
+          validate(Path('output/subtitles.ass'), script)
+          captions = json.loads(Path('output/caption_qc.json').read_text())
+          assert captions['script_complete'] and captions['words'] == len(script.split())
+          plan = json.loads(Path('output/scene_plan.json').read_text())
+          assert plan['topic_id'] == expected and plan['script'] == script
+          assert abs(sum(plan['scene_lengths']) - d) < .15
+          images = json.loads(Path('output/image_report.json').read_text())
+          assert images['distinct'] >= 3
           print(f'Validated: {d:.2f}s')
           PY
+
+      - name: Keep only deliverables for the next scheduled run
+        if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
+        run: |
+          mkdir -p ready
+          cp output/{short.mp4,voice.mp3,script.txt,youtube_metadata.json,fact_check.json,next_fact_history.json,subtitles.ass,caption_qc.json,quality_report.json,image_report.json,scene_plan.json} ready/
+          mv output scratch-render
+          mv ready output
+
+      - name: Reuse this preview when its topic is due
+        if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
+        uses: actions/cache/save@v4
+        with:
+          path: output
+          key: ${{ steps.render.outputs.cache-primary-key }}
 
       - name: Save preview
         uses: actions/upload-artifact@v4
@@ -105,6 +154,7 @@ jobs:
             output/subtitles.ass
             output/caption_qc.json
             output/quality_report.json
+            output/image_report.json
             output/scene_plan.json
           retention-days: 7
 
