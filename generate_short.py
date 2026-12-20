@@ -13,6 +13,7 @@ from openai import OpenAI, BadRequestError
 from captions import validate, write_captions
 from episodes import SCENES, choose_fact, pilot, prepare, prompt
 from soundtrack import score
+from visual_check import review, edit_map
 
 OUT = Path('output')
 HISTORY = Path('fact_history.json')
@@ -110,7 +111,11 @@ def make_images(prompts, fact):
     calls = 0
     report = []
     # Render anchor shots first, then reframe a related shot if funds are tight.
-    order = [1, 5, 8, 2, 7, 3, 6, 4, 9]
+    first = fact['id'] == 'liberty-repair'
+    order = [1, 2, 3, 6, 7, 5, 8, 4, 9] if first else [1, 2, 5, 8, 3, 6, 7, 4, 9]
+    subject = ("Philadelphia Liberty Bell, USA. Plain historic American bronze bell, flared rim, "
+               "two narrow horizontal bands, dark timber yoke. Keep surfaces plain without figure reliefs. "
+               if first else f"Episode context only: {fact['fact'][:220]}. ")
     style = ('Cinematic vertical documentary still. Distinct silhouette, rich realistic texture, '
              'strong depth and natural directional light. One composition, subject centered '
              'in middle 65 percent. No panels, labels, captions, logos, borders or maps. '
@@ -122,7 +127,7 @@ def make_images(prompts, fact):
             break
         try:
             calls += 1
-            result = CLIENT.images.generate(model=IMAGE_MODEL, prompt=style + prompts[index-1][:440],
+            result = CLIENT.images.generate(model=IMAGE_MODEL, prompt=style + subject + 'This shot: ' + prompts[index-1][:440],
                                             size='1024x1536', quality='low', n=1)
         except BadRequestError as exc:
             body = getattr(exc, 'body', None) or {}
@@ -145,13 +150,16 @@ def make_images(prompts, fact):
         print(f'Image {index} ready. Estimated image spend USD {spend:.4f}', flush=True)
     if len(available) < 3:
         raise RuntimeError('Insufficient distinct approved images for this episode')
+    accepted, reasons = review(CLIENT, MODEL, OUT, available, prompts, fact)
+    chosen = edit_map(accepted, SCENES, first)
     for index in range(1, SCENES+1):
-        if index in available:
+        if index in accepted:
             continue
-        nearest = min(available, key=lambda j: (abs(j-index), j > index))
+        nearest = chosen[index]
         shutil.copyfile(OUT / f'scene_{nearest:02}.png', OUT / f'scene_{index:02}.png')
         report.append({'scene': index, 'source_scene': nearest})
-    summary = {'model': IMAGE_MODEL, 'calls': calls, 'distinct': len(available),
+    summary = {'model': IMAGE_MODEL, 'calls': calls, 'distinct': len(accepted), 'reviewed': True,
+               'approved_scenes': accepted, 'edit_map': chosen, 'review_notes': reasons,
                'estimated_images_usd': round(spend, 5), 'shots': report}
     (OUT/'image_report.json').write_text(json.dumps(summary, indent=2))
     return summary

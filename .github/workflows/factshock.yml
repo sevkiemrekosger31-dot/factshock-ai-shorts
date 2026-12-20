@@ -4,7 +4,7 @@ on:
   # Explicit opt-in for a preflight render. Never publish from a push.
   push:
     branches: [main]
-    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', '.github/workflows/factshock.yml']
+    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
       publish:
@@ -62,7 +62,7 @@ jobs:
 
       - name: Validate scripts and production rules
         run: |
-          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py
+          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py
           python -m unittest -v test_factshock
 
       - name: Look for the validated render of this exact episode
@@ -70,7 +70,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: output
-          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
+          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
 
       - name: Generate video
         if: steps.render.outputs.cache-hit != 'true'
@@ -122,7 +122,8 @@ jobs:
           assert plan['topic_id'] == expected and plan['script'] == script
           assert abs(sum(plan['scene_lengths']) - d) < .15
           images = json.loads(Path('output/image_report.json').read_text())
-          assert images['distinct'] >= 3
+          assert images['reviewed'] and images['distinct'] >= 3
+          assert set(images['edit_map'].values()) <= set(images['approved_scenes'])
           print(f'Validated: {d:.2f}s')
           PY
 

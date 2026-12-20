@@ -7,6 +7,7 @@ from unittest.mock import patch, Mock
 import base64
 
 import captions
+from visual_check import edit_map
 from episodes import TOPICS, choose_fact, prepare, pilot, SCENES
 
 
@@ -62,6 +63,13 @@ class ProductionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare(data, TOPICS[0])
 
+    def test_approved_shots_only(self):
+        from itertools import combinations
+        for selected in combinations(range(1,10), 3):
+            shots = list(edit_map(selected, 9).values())
+            self.assertLessEqual(set(shots), set(selected))
+            self.assertTrue(all(a != b for a,b in zip(shots, shots[1:])))
+
     def test_single_take_and_image_spend(self):
         import generate_short as g
         with TemporaryDirectory() as tmp, patch.object(g, 'OUT', Path(tmp)), \
@@ -78,7 +86,9 @@ class ProductionTests(unittest.TestCase):
             result.usage.output_tokens = 825
             result.usage.input_tokens = 200
             result.data = [Mock(b64_json=base64.b64encode(b'image'))]
-            summary = g.make_images(item['visual_prompts'], TOPICS[0])
+            with patch.object(g, 'review', return_value=([1, 2, 6, 7], {'3': 'off topic'})):
+                summary = g.make_images(item['visual_prompts'], TOPICS[0])
+            self.assertNotIn(3, summary['edit_map'].values())
             self.assertLessEqual(summary['estimated_images_usd'], g.IMAGE_ALLOWANCE)
             self.assertEqual(summary['calls'], 5)
             self.assertEqual(len(list(Path(tmp).glob('scene_*.png'))), 9)
