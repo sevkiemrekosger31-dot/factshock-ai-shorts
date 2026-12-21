@@ -7,14 +7,20 @@ on:
     paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
+      recover_slot:
+        description: "Optional missed window YYYY-MM-DD-HH (UTC). Uses normal release log."
+        type: string
+        required: false
+        default: ''
       publish:
         description: 'Publish this video to YouTube?'
         required: true
         type: boolean
         default: false
   schedule:
-    - cron: '0 15 * * *'
-    - cron: '0 23 * * *'
+    # Two daily starts, off the hour. Late runs must still own their UTC window.
+    - cron: '13 15 * * *'
+    - cron: '13 23 * * *'
 
 permissions:
   contents: write
@@ -25,8 +31,80 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  create-and-upload:
+  window:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.when.outputs.proceed }}
+      slot: ${{ steps.when.outputs.slot }}
+    steps:
+      - name: Check the original release window before any production calls
+        id: when
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RECOVER: ${{ inputs.recover_slot }}
+          CONFIRMED: ${{ inputs.publish == true }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          env = os.environ
+          tz = ZoneInfo('UTC')
+          triggers = {'13 15 * * *': 15, '13 23 * * *': 23, '0 15 * * *': 15, '0 23 * * *': 23}
+          def current(t):
+              local = t.astimezone(tz)
+              hours = sorted(set(triggers.values()))
+              if local.hour < hours[0]:
+                  local -= timedelta(days=1)
+                  hour = hours[-1]
+              else:
+                  hour = max(h for h in hours if h <= local.hour)
+              return f"{local:%Y-%m-%d}-{hour:02d}"
+
+          def report(run, key='', reason=''):
+              with open(env['GITHUB_OUTPUT'], 'a') as f:
+                  print('proceed=' + str(run).lower(), 'slot=' + key, sep='\n', file=f)
+              msg = ('Continue' if run else 'Skip') + ' ' + key + ' ' + reason
+              print(msg)
+              with open(env['GITHUB_STEP_SUMMARY'], 'a') as f:
+                  print(msg, file=f)
+              raise SystemExit(0)
+
+          event, requested = env['GITHUB_EVENT_NAME'], env.get('RECOVER', '')
+          if event != 'schedule' and not requested:
+              report(True, reason='Existing non-scheduled mode')
+          raw = subprocess.check_output(['gh', 'api', 'repos/' + env['GITHUB_REPOSITORY']
+                  + '/actions/runs/' + env['GITHUB_RUN_ID'], '--jq', '.created_at'], text=True)
+          key = current(datetime.fromisoformat(raw.strip().replace('Z', '+00:00')))
+          if key != current(datetime.now(tz)):
+              report(False, key, 'Expired run')
+          if event == 'schedule':
+              if triggers.get(env['SCHEDULE']) != int(key[-2:]):
+                  report(False, key, 'Outside the intended window')
+          elif event != 'workflow_dispatch' or requested != key or env['CONFIRMED'] != 'true':
+              report(False, key, 'Recovery needs the current date, hour and publication confirmation')
+          # Includes manual recovery. A prior production attempt blocks even if
+          # it failed after contacting YouTube. Never pay twice on an uncertain result.
+          import json
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', 'repos/' + env['GITHUB_REPOSITORY'] + '/actions/' + path]))
+          here = api('runs/' + env['GITHUB_RUN_ID'])
+          for prior in api('runs?per_page=40')['workflow_runs']:
+              if (prior['workflow_id'] != here['workflow_id'] or prior['head_branch'] != 'main'
+                  or prior['run_number'] >= here['run_number'] or prior['event'] not in ('schedule', 'workflow_dispatch')
+                  or current(datetime.fromisoformat(prior['created_at'].replace('Z','+00:00'))) != key):
+                  continue
+              jobs = api(f"runs/{prior['id']}/jobs")['jobs']
+              if any(j['name']=='create-and-upload' and j['conclusion']!='skipped' for j in jobs):
+                  report(False, key, 'Prior production run ' + str(prior['id']))
+          report(True, key)
+          PY
+  create-and-upload:
+    needs: window
+    if: needs.window.outputs.proceed == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -109,8 +187,37 @@ jobs:
         if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true' && steps.material.outcome == 'success'
         run: python bell_cut.py
 
+      - name: Recover already reviewed Yosemite production media
+        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot == '2026-12-21-15'
+        uses: actions/download-artifact@v5
+        with:
+          name: episode-material
+          run-id: 50772283657
+          github-token: ${{ github.token }}
+          path: output
+
+      - name: Edit the missed episode from existing audio and illustrations without API calls
+        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot == '2026-12-21-15'
+        run: |
+          python - <<'PY'
+          import json
+          from generate_short import OUT, load_history, choose_fact, make_video, duration, quality_check
+          history = load_history()
+          fact = choose_fact(history)
+          assert fact['id'] == 'yosemite-firefall' and fact['id'] not in history
+          assert json.loads((OUT/'fact_check.json').read_text()) == fact
+          item = json.loads((OUT/'scene_plan.json').read_text())
+          assert item['topic_id'] == fact['id']
+          meta = json.loads((OUT/'youtube_metadata.json').read_text())
+          meta['description'] += '\nIncludes AI illustrations and motion graphics.'
+          (OUT/'youtube_metadata.json').write_text(json.dumps(meta, indent=2))
+          make_video(duration(OUT/'voice.mp3'), item)
+          quality_check(duration(OUT/'short.mp4'))
+          (OUT/'next_fact_history.json').write_text(json.dumps((history+[fact['id']])[-200:]))
+          PY
+
       - name: Generate video
-        if: steps.render.outputs.cache-hit != 'true' && (steps.plan.outputs.pilot != 'true' || (steps.material.outcome == 'failure' && github.event_name == 'schedule'))
+        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot != '2026-12-21-15' && (steps.plan.outputs.pilot != 'true' || (steps.material.outcome == 'failure' && github.event_name == 'schedule'))
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
