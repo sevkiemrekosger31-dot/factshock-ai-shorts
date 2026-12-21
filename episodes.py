@@ -62,7 +62,8 @@ Aim for {target} words total including the questions. Write numbers as spoken wo
 {opening}
 First frame shows the strange detail immediately. Scene two identifies it in context.
 Then give one clue at a time. Show what changes, the mechanism behind it, then the consequence.
-Deliver a concrete answer before the end. Finish with a fresh, specific viewer question connected to the opening.
+Beats 1 and 2 must hook with an observation, then an unexpected change. Never restate the opener. Beat 3 invites a specific prediction. Beats 4 and 5 show the crucial mechanism. Beat 6 changes exactly one condition. Beat 7 shows its consequence. Beat 8 reveals the answer with one concrete observation. Beat 9 asks which visible clue gave it away, or makes the first shot worth watching again. Avoid broad questions about other planets, animals, etc. Every beat must add information, not paraphrase a previous beat.
+The full-screen illustrations will be shots 1, 2, 4, 6 and 8. Specify five unmistakably different compositions for those, each with a different action or scale. The other beats compare these shots in motion. Keep the subject scientifically credible. Never omit a measurement unit. No imperative inviting unsafe experiments.
 No channel intros, calls to like or subscribe, generic superlatives, rhetorical filler, or repeated facts.
 Keep each beat short, about 6 to 11 words after the opener. No direction tags. Use punctuation for breathing.
 Each visual is a self-contained English image prompt of at most 45 words. Name the subject in each one.

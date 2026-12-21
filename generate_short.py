@@ -66,11 +66,14 @@ def voice(item):
 
 def generate_story_and_voice(fact, revisit=False):
     revision = ''
-    target = 76
+    target = 75
     narrations = 0
     for attempt in range(6):
         try:
-            if fact['id'] == 'liberty-repair' and not revisit and not attempt:
+            if fact['id'] == 'yosemite-firefall' and not revisit and not attempt:
+                from firefall import yosemite
+                data = yosemite()
+            elif fact['id'] == 'liberty-repair' and not revisit and not attempt:
                 data = pilot()
             else:
                 context = 'Use a new point of view and new evidence framing for this revisit.' if revisit else ''
@@ -112,7 +115,7 @@ def make_images(prompts, fact):
     report = []
     # Render anchor shots first, then reframe a related shot if funds are tight.
     first = fact['id'] == 'liberty-repair'
-    order = [1, 2, 3, 6, 7, 5, 8, 4, 9] if first else [1, 2, 5, 8, 3, 6, 7, 4, 9]
+    order = [1, 2, 3, 6, 7, 5, 8, 4, 9] if first else [1, 2, 4, 6, 8, 5, 7, 3, 9]
     subject = ("Philadelphia Liberty Bell, USA. Plain historic American bronze bell, flared rim, "
                "two narrow horizontal bands, dark timber yoke. Keep surfaces plain without figure reliefs. "
                if first else f"Episode context only: {fact['fact'][:220]}. ")
@@ -120,10 +123,12 @@ def make_images(prompts, fact):
              'strong depth and natural directional light. One composition, subject centered '
              'in middle 65 percent. No panels, labels, captions, logos, borders or maps. '
              'Peaceful, non-graphic, accurate. ')
+    if fact['id']=='yosemite-firefall':
+        subject = 'Real California mountain landscape, Yosemite National Park in winter. Any orange is backlit WATER only, never lava, no actual fire, no volcano. '
     available = []
     for index in order:
         forecast = max([r['estimate_usd'] for r in report] or [.015])
-        if calls and spend + forecast > IMAGE_ALLOWANCE:
+        if len(available) >= 5 or (calls and spend + forecast > IMAGE_ALLOWANCE):
             break
         try:
             calls += 1
@@ -249,8 +254,10 @@ def main():
     (OUT/'youtube_metadata.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding='utf-8')
     make_captions(item, audio_length)
     make_images(item['visual_prompts'], fact)
-    make_video(audio_length,item)
     (OUT/'scene_plan.json').write_text(json.dumps(item,indent=2),encoding='utf-8')
+    if os.getenv('PREPARE_ONLY') == '1':
+        return
+    make_video(audio_length,item)
     final_length=duration(OUT/'short.mp4')
     quality_check(final_length)
 
