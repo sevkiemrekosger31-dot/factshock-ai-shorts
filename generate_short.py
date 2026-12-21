@@ -113,7 +113,7 @@ def make_images(prompts, fact):
     spend = 0.
     calls = 0
     report = []
-    # Render anchor shots first, then reframe a related shot if funds are tight.
+    # Three comparison cuts and a diagram are animated locally.
     first = fact['id'] == 'liberty-repair'
     order = [1, 2, 3, 6, 7, 5, 8, 4, 9] if first else [1, 2, 4, 6, 8, 5, 7, 3, 9]
     subject = ("Philadelphia Liberty Bell, USA. Plain historic American bronze bell, flared rim, "
@@ -171,42 +171,43 @@ def make_images(prompts, fact):
 
 
 def make_video(audio_length,item):
-    motions={
-        'plate':('1.00+0.045*P','0.5','0.5'),
-        'push':('1.02+0.14*P','0.5','0.5'), 'pull':('1.18-0.14*P','0.5','0.5'),
-        'left':('1.16','0.85-0.7*P','0.5'), 'right':('1.16','0.15+0.7*P','0.5'),
-        'up':('1.16','0.5','0.85-0.7*P'), 'down':('1.16','0.5','0.15+0.7*P'),
-        'detail':('1.18+0.12*P','0.5','0.45'), 'reveal':('1.28-0.24*P','0.5','0.5')}
-    clips=[]; elapsed=0; frame_end=0; events=[]
-    for i,(scene,length) in enumerate(zip(item['scenes'],item['scene_lengths'])):
+    elapsed=0.
+    events=[]
+    ends=[]
+    for scene,length in zip(item['scenes'],item['scene_lengths']):
+        if not math.isfinite(length) or length<=0: raise ValueError('Invalid shot duration')
         events.append((elapsed,scene['effect']))
         elapsed+=length
-        end=math.ceil(elapsed*FPS) if i<SCENES-1 else math.ceil(audio_length*FPS)
-        total=max(1,end-frame_end); frame_end=end
-        cuts=1 if scene['motion']=='plate' else max(1,math.ceil(total/(FPS*3.9)))
-        for j in range(cuts):
-            frames=round(total*(j+1)/cuts)-round(total*j/cuts)
-            if frames<1: continue
-            motion=scene['motion'] if j==0 else ('reveal' if scene['motion']=='detail' else 'detail')
-            z,x,y=motions.get(motion,motions['push'])
-            progress=f'(on/{max(1,frames-1)})'
-            z,x,y=[v.replace('P',progress) for v in (z,x,y)]
-            vf=f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='{z}':x='(iw-iw/zoom)*({x})':y='(ih-ih/zoom)*({y})':d={frames}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p"
-            clip=OUT/f'clip_{len(clips):02}.mp4'
-            run(['ffmpeg','-v','error','-y','-i',str(OUT/f'scene_{i+1:02}.png'),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-preset','veryfast','-crf','24',str(clip)])
-            clips.append(clip)
-    (OUT/'clips.txt').write_text(''.join(f"file '{c.name}'\n" for c in clips))
-    run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(OUT/'clips.txt'),'-c','copy',str(OUT/'joined.mp4')])
+        ends.append(round(elapsed*FPS))
+    if len(ends)!=9 or abs(elapsed-audio_length)>.12: raise ValueError('Invalid cut list')
+    ends[-1]=math.ceil(audio_length*FPS)
+    images=json.loads((OUT/'image_report.json').read_text())
+    sources=[images['edit_map'][str(n)] for n in range(1,10)]
+    if not set(sources)<=set(images['approved_scenes']): raise ValueError('Unreviewed image')
+    plan=dict(topic=item['topic_id'],ends=ends,sources=sources,fps=FPS,
+              plates=[scene.get('motion')=='plate' for scene in item['scenes']],
+              archival=bool(item.get('shot_plan')))
+    (OUT/'motion.json').write_text(json.dumps(plan,indent=2))
     score(OUT/'score.wav', audio_length, item, events)
     filters = ('[0:v]ass=output/subtitles.ass[v];'
                '[1:a]highpass=f=65,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,asplit=2[read][key];'
                '[2:a]aresample=48000[bed];'
                '[bed][key]sidechaincompress=threshold=0.07:ratio=3:attack=15:release=260[ducked];'
                '[read][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92:level=0[a]')
-    run(['ffmpeg','-v','error','-y','-i',str(OUT/'joined.mp4'),'-i',str(OUT/'voice.mp3'),
-         '-i',str(OUT/'score.wav'),'-filter_complex',filters,'-map','[v]','-map','[a]',
-         '-c:v','libx264','-preset','veryfast','-crf','20','-c:a','aac','-b:a','160k',
-         '-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')])
+    command=['ffmpeg','-v','error','-y','-nostdin','-f','rawvideo','-pix_fmt','rgba',
+             '-s','1080x1920','-r',str(FPS),'-i','pipe:0','-i',str(OUT/'voice.mp3'),
+             '-i',str(OUT/'score.wav'),'-filter_complex',filters,'-map','[v]','-map','[a]',
+             '-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-preset','veryfast','-crf','18',
+             '-c:a','aac','-b:a','160k','-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')]
+    with subprocess.Popen(['node','motion.cjs'],stdout=subprocess.PIPE) as video:
+        try:
+            subprocess.run(command,stdin=video.stdout,check=True)
+        finally:
+            video.stdout.close()
+        if video.wait(): raise RuntimeError('Frame generation failed')
+    n=int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+            '-show_entries','stream=nb_frames','-of','csv=p=0',str(OUT/'short.mp4')]))
+    if abs(n-ends[-1])>1: raise RuntimeError('Incomplete visual sequence')
 
 
 def quality_check(final_length):
@@ -247,7 +248,7 @@ def main():
     clean=lambda value: re.sub(r'[<>]', '', str(value)).strip()
     meta = {
         'title': clean(item['title'])[:95],
-        'description': clean(item['description']) + '\n\n' + ' '.join(tags) + '\n\nSource: ' + fact['source'],
+        'description': clean(item['description']) + '\n\n' + ' '.join(tags) + '\n\nIncludes AI illustrations and motion graphics.\nSource: ' + fact['source'],
         'tags': ['FactShock AI', 'Science Facts', fact['category'], fact['id'].replace('-', ' ')] +
                 [tag[1:] for tag in tags],
     }
@@ -255,8 +256,6 @@ def main():
     make_captions(item, audio_length)
     make_images(item['visual_prompts'], fact)
     (OUT/'scene_plan.json').write_text(json.dumps(item,indent=2),encoding='utf-8')
-    if os.getenv('PREPARE_ONLY') == '1':
-        return
     make_video(audio_length,item)
     final_length=duration(OUT/'short.mp4')
     quality_check(final_length)

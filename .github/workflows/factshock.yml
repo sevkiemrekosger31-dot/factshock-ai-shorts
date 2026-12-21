@@ -4,7 +4,7 @@ on:
   # Explicit opt-in for a preflight render. Never publish from a push.
   push:
     branches: [main]
-    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', '.github/workflows/factshock.yml']
+    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
       publish:
@@ -52,6 +52,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install 'openai>=1.75,<3' requests google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned canvas renderer
+        run: npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @napi-rs/canvas@0.1.100
+
       - name: Validate Fish Audio configuration
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
@@ -64,7 +70,9 @@ jobs:
       - name: Validate scripts and production rules
         run: |
           python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py
-          python -m unittest -v test_factshock
+          node --check motion.cjs
+          node --check explain.cjs
+          python -m unittest -v test_factshock test_motion
 
       - name: Identify the next episode
         id: plan
@@ -84,7 +92,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: output
-          key: factshock-v2-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'generate_short.py', '.github/workflows/factshock.yml') }}
+          key: factshock-v3-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', 'generate_short.py', '.github/workflows/factshock.yml') }}
 
       - name: Recover reviewed pilot narration and source footage
         if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true'
@@ -160,7 +168,7 @@ jobs:
         if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
         run: |
           mkdir -p ready
-          cp output/{short.mp4,voice.mp3,script.txt,youtube_metadata.json,fact_check.json,next_fact_history.json,subtitles.ass,caption_qc.json,quality_report.json,image_report.json,scene_plan.json} ready/
+          cp output/{short.mp4,voice.mp3,script.txt,youtube_metadata.json,fact_check.json,next_fact_history.json,subtitles.ass,caption_qc.json,quality_report.json,image_report.json,motion.json,scene_plan.json} ready/
           mv output scratch-render
           mv ready output
 
@@ -186,6 +194,7 @@ jobs:
             output/quality_report.json
             output/image_report.json
             output/scene_plan.json
+            output/motion.json
           retention-days: 7
 
       - name: Upload to YouTube

@@ -1,0 +1,65 @@
+name: Offline production replay
+on:
+  push:
+    branches: ['studio/motion-cut-1221']
+    paths: ['.github/workflows/motion-test.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core librsvg2-2 libcairo2 g++
+          python -m pip install -q 'openai>=1.75,<3' requests
+          npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @napi-rs/canvas@0.1.100
+          python -m unittest -v test_factshock test_motion
+          node --check motion.cjs
+          node --check explain.cjs
+      - uses: actions/download-artifact@v5
+        with:
+          name: episode-material
+          run-id: 50772283657
+          github-token: ${{ github.token }}
+          path: output
+      - name: Render from existing media without channel access
+        run: |
+          python -u - <<'PY'
+          import json,re
+          from pathlib import Path
+          import generate_short as g
+          from visual_check import edit_map
+          d=Path('output')
+          item=json.loads((d/'scene_plan.json').read_text())
+          length=sum(item['scene_lengths'])
+          info=json.loads((d/'image_report.json').read_text())
+          info['edit_map']=edit_map(info['approved_scenes'],9)
+          (d/'image_report.json').write_text(json.dumps(info))
+          raw=[]
+          for row in (d/'subtitles.ass').read_text().splitlines():
+              if row.startswith('Dialogue:'):
+                  h,m,s=map(float,row.split(',')[1].split(':'))
+                  t=s+m*60+h*3600
+                  for n,w in re.findall(r'\{\\k(\d+)\}([^ {]+)',row):
+                      b=t+int(n)/100
+                      raw.append(dict(word=w,start=t,end=b))
+                      t=b
+          g.write_captions(d,item,raw,length)
+          g.make_video(length,item)
+          g.quality_check(g.duration(d/'short.mp4'))
+          print((d/'quality_report.json').read_text())
+          PY
+          test -s output/short.mp4
+

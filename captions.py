@@ -21,7 +21,7 @@ def caption_groups(words):
         if current:
             text = ' '.join(x[2] for x in current + [item])
             gap = item[0] - current[-1][1]
-            if (len(current) >= 4 or len(text) > 23 or
+            if (len(current) >= 3 or len(text) > 18 or
                     item[1] - current[0][0] > 2.1 or gap > 0.38):
                 groups.append(current)
                 current = []
@@ -120,7 +120,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,DejaVu Sans,64,&H0038E7FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,4,1,2,150,150,465,1
+Style: Default,DejaVu Sans,77,&H006BCBFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,115,155,465,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -140,13 +140,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             next_start = group[i+1][0] if i+1 < len(group) else we
             ticks = max(1, round((max(we, next_start) - ws) * 100))
             pieces.append(r'{\k' + str(ticks) + '}' + safe + (' ' if i < len(group)-1 else ''))
-        caption = ''.join(pieces)
+        size=min(77,1165//max(1,len(text)))
+        caption = r'{\fs'+str(size)+r'\fscx96\fscy96\t(0,90,\fscx100\fscy100)}'+''.join(pieces)
         lines.append(f'Dialogue: 0,{ass_time(start)},{ass_time(end)},Default,,0,0,0,,{caption}')
     (out/'subtitles.ass').write_text(header + '\n'.join(lines) + '\n', encoding='utf-8')
     (out/'caption_qc.json').write_text(json.dumps({
         'words': len(parsed), 'aligned': anchored, 'groups': len(lines),
         'interpolated': len(parsed)-anchored,
-        'safe_margins_px': {'left': 150, 'right': 150, 'bottom': 465},
+        'safe_margins_px': {'left': 115, 'right': 155, 'bottom': 465},
         'script_complete': True,
     }, indent=2), encoding='utf-8')
     validate(out/'subtitles.ass', item['script'])

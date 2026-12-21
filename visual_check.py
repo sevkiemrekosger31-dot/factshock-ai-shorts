@@ -34,19 +34,16 @@ def review(client, model, out, scene_ids, prompts, fact):
 
 
 def edit_map(accepted, count, pilot=False):
-    # Bring the opening image back after the reveal, never on consecutive beats.
-    options = {
-        1: [2, 3], 2: [1, 5], 3: [1, 6], 4: [1, 6, 2],
-        5: [3, 2], 6: [3, 2, 1], 7: [5, 2, 6], 8: [1, 3], 9: [2, 1, 3],
-    }
-    if pilot:
-        options[4] = [6, 1, 2]
-    use = {}
-    for i in range(1, count+1):
+    # Reserve each approved shot for its own beat. Distribute insert sources
+    # evenly, avoiding both neighbors and returning to the opening for the loop.
+    if len(set(accepted))<3: raise ValueError('Need three approved frames')
+    use={}
+    for i in range(1,count+1):
         if i in accepted:
-            use[i] = i
+            use[i]=i
             continue
-        avoid = {use.get(i-1), i+1}
-        choices = options[i] + sorted(accepted, key=lambda n: abs(i-n))
-        use[i] = next(n for n in choices if n in accepted and n not in avoid)
+        options=set(accepted)-{use.get(i-1),i+1}
+        use[i]=min(options,key=lambda n: (list(use.values()).count(n),abs(i-n),n))
+    if count not in accepted and use[1]!=use[count-1]:
+        use[count]=use[1]
     return use
