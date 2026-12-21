@@ -1,0 +1,17 @@
+name: FactShock AI - single manual publication request 20261221-0915
+on:
+  push:
+    branches: ['manual/short-20261221-0915']
+    paths: ['.github/workflows/request-one-short-20261221-0915.yml']
+permissions:
+  actions: write
+jobs:
+  request:
+    if: github.run_attempt == 1 && github.event.before == '926efbf16d3c321da8654d4a7053e77f450797b8' && github.event.head_commit.message == 'Request one manual public Short for FactShock AI on 2026-12-21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request one run of the existing main workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run 'factshock.yml' --repo "$GITHUB_REPOSITORY" --ref main -F publish=true
