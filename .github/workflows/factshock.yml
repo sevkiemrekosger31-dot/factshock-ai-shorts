@@ -18,9 +18,11 @@ on:
         type: boolean
         default: false
   schedule:
-    # Two daily starts, off the hour. Late runs must still own their UTC window.
+    # Two release windows. Backup checks can only start an unclaimed window.
     - cron: '13 15 * * *'
+    - cron: '43 17 * * *'
     - cron: '13 23 * * *'
+    - cron: '43 1 * * *'
 
 permissions:
   contents: write
@@ -53,7 +55,7 @@ jobs:
           from zoneinfo import ZoneInfo
           env = os.environ
           tz = ZoneInfo('UTC')
-          triggers = {'13 15 * * *': 15, '13 23 * * *': 23, '0 15 * * *': 15, '0 23 * * *': 23}
+          triggers = {'13 15 * * *': 15, '43 17 * * *': 15, '13 23 * * *': 23, '43 1 * * *': 23, '0 15 * * *': 15, '0 23 * * *': 23}
           def current(t):
               local = t.astimezone(tz)
               hours = sorted(set(triggers.values()))
@@ -94,7 +96,7 @@ jobs:
           here = api('runs/' + env['GITHUB_RUN_ID'])
           for prior in api('runs?per_page=40')['workflow_runs']:
               if (prior['workflow_id'] != here['workflow_id'] or prior['head_branch'] != 'main'
-                  or prior['run_number'] >= here['run_number'] or prior['event'] not in ('schedule', 'workflow_dispatch')
+                  or prior['id'] == here['id'] or prior['event'] not in ('schedule', 'workflow_dispatch')
                   or current(datetime.fromisoformat(prior['created_at'].replace('Z','+00:00'))) != key):
                   continue
               jobs = api(f"runs/{prior['id']}/jobs")['jobs']
