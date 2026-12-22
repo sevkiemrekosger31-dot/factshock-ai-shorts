@@ -64,7 +64,8 @@ request = youtube.videos().insert(
         },
         "status": {
             "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True
         }
     },
     media_body=MediaFileUpload(
@@ -78,7 +79,7 @@ request = youtube.videos().insert(
 response = None
 
 while response is None:
-    status, response = request.next_chunk()
+    status, response = request.next_chunk(num_retries=3)
 
     if status:
         print(
@@ -87,13 +88,9 @@ while response is None:
         )
 
 video_id = response["id"]
+(OUT / "uploaded_id.txt").write_text(video_id, encoding="utf-8")
 
 print("UPLOAD SUCCESSFUL!", flush=True)
 print("Video ID:", video_id, flush=True)
 print("Title:", title, flush=True)
 print("Privacy:", privacy, flush=True)
-
-(OUT / "uploaded_id.txt").write_text(
-    video_id,
-    encoding="utf-8"
-)

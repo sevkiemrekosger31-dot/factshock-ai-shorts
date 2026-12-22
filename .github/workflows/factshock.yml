@@ -112,13 +112,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
 
@@ -130,11 +130,12 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install 'openai>=1.75,<3' requests google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+          python -m pip install -r requirements.txt
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Install pinned canvas renderer
         run: npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @napi-rs/canvas@0.1.100
 
@@ -152,74 +153,23 @@ jobs:
           python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py
           node --check motion.cjs
           node --check explain.cjs
-          python -m unittest -v test_factshock test_motion
+          python -m unittest -v test_factshock test_motion test_publication test_fish_retry
 
-      - name: Identify the next episode
-        id: plan
-        run: |
-          python - <<'PY'
-          import os
-          from generate_short import load_history
-          from episodes import choose_fact
-          history = load_history()
-          pilot = choose_fact(history)['id'] == 'liberty-repair' and 'liberty-repair' not in history
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              print('pilot=' + str(pilot).lower(), file=output)
-          PY
+      - name: Check for existing uploads before paid generation
+        if: github.event_name == 'schedule' || inputs.publish == true
+        env:
+          RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+        run: python publication.py check
 
       - name: Look for the validated render of this exact episode
         id: render
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: output
-          key: factshock-v3-${{ hashFiles('fact_history.json', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', 'generate_short.py', '.github/workflows/factshock.yml') }}
-
-      - name: Recover reviewed pilot narration and source footage
-        if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true'
-        id: material
-        continue-on-error: true
-        uses: actions/download-artifact@v5
-        with:
-          name: factshock-preview-50627337383
-          path: bell-material
-          run-id: 50627337383
-          github-token: ${{ github.token }}
-
-      - name: Edit the verified Liberty Bell episode
-        if: steps.render.outputs.cache-hit != 'true' && steps.plan.outputs.pilot == 'true' && steps.material.outcome == 'success'
-        run: python bell_cut.py
-
-      - name: Recover already reviewed Yosemite production media
-        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot == '2026-12-21-15'
-        uses: actions/download-artifact@v5
-        with:
-          name: episode-material
-          run-id: 50772283657
-          github-token: ${{ github.token }}
-          path: output
-
-      - name: Edit the missed episode from existing audio and illustrations without API calls
-        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot == '2026-12-21-15'
-        run: |
-          python - <<'PY'
-          import json
-          from generate_short import OUT, load_history, choose_fact, make_video, duration, quality_check
-          history = load_history()
-          fact = choose_fact(history)
-          assert fact['id'] == 'yosemite-firefall' and fact['id'] not in history
-          assert json.loads((OUT/'fact_check.json').read_text()) == fact
-          item = json.loads((OUT/'scene_plan.json').read_text())
-          assert item['topic_id'] == fact['id']
-          meta = json.loads((OUT/'youtube_metadata.json').read_text())
-          meta['description'] += '\nIncludes AI illustrations and motion graphics.'
-          (OUT/'youtube_metadata.json').write_text(json.dumps(meta, indent=2))
-          make_video(duration(OUT/'voice.mp3'), item)
-          quality_check(duration(OUT/'short.mp4'))
-          (OUT/'next_fact_history.json').write_text(json.dumps((history+[fact['id']])[-200:]))
-          PY
+          key: factshock-v3-${{ hashFiles('fact_history.json', 'fish_retry.py', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', 'generate_short.py', '.github/workflows/factshock.yml') }}
 
       - name: Generate video
-        if: steps.render.outputs.cache-hit != 'true' && needs.window.outputs.slot != '2026-12-21-15' && (steps.plan.outputs.pilot != 'true' || (steps.material.outcome == 'failure' && github.event_name == 'schedule'))
+        if: steps.render.outputs.cache-hit != 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
@@ -283,13 +233,13 @@ jobs:
 
       - name: Reuse this preview when its topic is due
         if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: output
           key: ${{ steps.render.outputs.cache-primary-key }}
 
       - name: Save preview
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: factshock-preview-${{ github.run_id }}
           path: |
@@ -306,6 +256,12 @@ jobs:
             output/motion.json
           retention-days: 7
 
+      - name: Reserve the topic before contacting YouTube
+        if: github.event_name == 'schedule' || inputs.publish == true
+        env:
+          RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+        run: python publication.py reserve
+
       - name: Upload to YouTube
         if: github.event_name == 'schedule' || inputs.publish == true
         env:
@@ -315,64 +271,16 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: python upload_youtube.py
 
-      - name: Save topic history after successful upload
+      - name: Attach the video ID to the reservation
         if: github.event_name == 'schedule' || inputs.publish == true
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        env:
+          RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+        run: python publication.py confirm
 
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
-
-            python - <<'PYHISTORY'
-          import json
-          from pathlib import Path
-
-          path=Path('fact_history.json')
-          previous=json.loads(path.read_text()) if path.exists() else []
-
-          if isinstance(previous,dict):
-              previous=previous.get('used_topics',previous.get('history',previous.get('used',[])))
-
-          if not isinstance(previous,list):
-              raise RuntimeError('Unknown history schema; refusing overwrite')
-
-          pending=json.loads(Path('output/next_fact_history.json').read_text())
-
-          if not isinstance(pending,list) or not pending:
-              raise RuntimeError('Missing new topic')
-
-          current_id=pending[-1]
-
-          previous=[str(x.get('id',x.get('topic',''))) if isinstance(x,dict) else str(x) for x in previous]
-          previous.append(current_id)
-
-          path.write_text(json.dumps(previous[-200:],ensure_ascii=False,indent=2)+'\n')
-          PYHISTORY
-
-            git add fact_history.json
-
-            if git diff --cached --quiet; then
-              echo 'No history changes needed'
-              exit 0
-            fi
-
-            git commit -m 'Record published FactShock topic'
-
-            if git push origin HEAD:main; then
-              echo 'Published topic saved'
-              exit 0
-            fi
-
-            echo "History push attempt $attempt failed; retrying"
-            sleep $((attempt * 3))
-          done
-
-          echo 'WARNING: YouTube upload succeeded but history could not be saved.' >&2
-          exit 1
-
-      - name: Complete
-        run: echo 'FactShock run completed. Check preview artifact and upload step.'
+      - name: Keep the receipt even if the final push fails
+        if: always() && (github.event_name == 'schedule' || inputs.publish == true) && hashFiles('output/uploaded_id.txt') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: factshock-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/uploaded_id.txt
+          retention-days: 30
