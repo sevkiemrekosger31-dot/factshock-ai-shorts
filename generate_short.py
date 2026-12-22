@@ -7,6 +7,7 @@ import re
 import subprocess
 import shutil
 from pathlib import Path
+from fish_retry import request_voice
 
 from openai import OpenAI, BadRequestError
 
@@ -53,13 +54,11 @@ def voice(item):
         raise RuntimeError('Paid model disabled in this configuration')
     cues = {0: '[curious] ', 7: '[emphasis] '}
     spoken = ' '.join(cues.get(i, '') + s['narration'] for i,s in enumerate(item['scenes']))
-    response = requests.post('https://api.fish.audio/v1/tts',
+    response = request_voice('https://api.fish.audio/v1/tts',
         headers={'Authorization': 'Bearer ' + os.environ['FISH_API_KEY'], 'Content-Type': 'application/json', 'model': FISH_MODEL},
         json={'text': spoken, 'reference_id': os.environ['FISH_VOICE_ID'], 'format': 'mp3',
               'mp3_bitrate': 192, 'normalize': True, 'prosody': {'speed': .95, 'volume': 0}},
         timeout=120)
-    if not response.ok:
-        raise RuntimeError(f'Fish Audio HTTP {response.status_code}')
     (OUT/'voice.mp3').write_bytes(response.content)
     return duration(OUT/'voice.mp3')
 
