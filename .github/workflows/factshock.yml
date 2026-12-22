@@ -112,13 +112,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
 
@@ -130,11 +130,12 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install 'openai>=1.75,<3' requests google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+          python -m pip install -r requirements.txt
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Install pinned canvas renderer
         run: npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @napi-rs/canvas@0.1.100
 
@@ -162,7 +163,7 @@ jobs:
 
       - name: Look for the validated render of this exact episode
         id: render
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: output
           key: factshock-v3-${{ hashFiles('fact_history.json', 'fish_retry.py', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', 'generate_short.py', '.github/workflows/factshock.yml') }}
@@ -232,13 +233,13 @@ jobs:
 
       - name: Reuse this preview when its topic is due
         if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: output
           key: ${{ steps.render.outputs.cache-primary-key }}
 
       - name: Save preview
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: factshock-preview-${{ github.run_id }}
           path: |
@@ -278,7 +279,7 @@ jobs:
 
       - name: Keep the receipt even if the final push fails
         if: always() && (github.event_name == 'schedule' || inputs.publish == true) && hashFiles('output/uploaded_id.txt') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: factshock-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: output/uploaded_id.txt

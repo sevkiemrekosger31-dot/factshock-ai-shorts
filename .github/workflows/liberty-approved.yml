@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
       - name: Confirm the approved episode is still next
@@ -30,7 +30,7 @@ jobs:
           h=json.load(open('fact_history.json'))
           assert 'liberty-repair' not in h and choose_fact(h)['id']=='liberty-repair'
           PY
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: factshock-preview-50628820383
           path: output
@@ -41,7 +41,7 @@ jobs:
           set -eu
           echo 'c5efd44c0179e9c0e160afd3393aa098bcf61e6ed1186bb8243da915c445c6d9  output/short.mp4' | sha256sum -c -
           echo '73d88e55b178b27dd28b9ad060dcaffefe7d658f7438d9ebd24df3a004e10b40  output/youtube_metadata.json' | sha256sum -c -
-          python -m pip install --quiet google-api-python-client google-auth google-auth-httplib2
+          python -m pip install --quiet -c requirements.txt google-api-python-client google-auth google-auth-httplib2
       - name: Publish approved video to FactShock
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
