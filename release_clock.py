@@ -11,8 +11,10 @@ TZ = ZoneInfo('UTC')
 # Each independent check is bound to exactly one release. A delayed check cannot
 # migrate into the next slot. Only the lead checks may stage a private video.
 PROBES = {'13 9 * * *': (15, True),
+ '43 12 * * *': (15, True),
  '13 15 * * *': (15, False),
  '49 17 * * *': (23, True),
+ '44 20 * * *': (23, True),
  '13 23 * * *': (23, False)}
 HOURS = sorted({hour for hour, lead in PROBES.values()})
 JOB = 'create-and-upload'

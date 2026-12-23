@@ -8,10 +8,10 @@ Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Zamanlar 
 
 | Hedef (UTC) | Yayın hedefi (Türkiye) | Hazırlık ve yedek kontrol (Türkiye) |
 | --- | --- | --- |
-| 15:00 | 18:00 | 12:13, 18:13 |
-| 23:00 | 02:00 +1 | 20:49, 02:13 +1 |
+| 15:00 | 18:00 | 12:13, 15:43, 18:13 |
+| 23:00 | 02:00 +1 | 20:49, 23:44, 02:13 +1 |
 
-+1 ertesi gündür. Erken biten video gizli yüklenir. YouTube hedef saati doğrularsa kayıt `scheduled` olur. İş hedef saatten sonra başlarsa yalnızca kendi yayın aralığı içinde paylaşabilir. İkinci kontrol, ilkinde üretim başlamamışsa devreye girer. Geçmiş bir yayın saati bir sonraki aralığa taşınmaz.
++1 ertesi gündür. Erken biten video gizli yüklenir. YouTube hedef saati doğrularsa kayıt `scheduled` olur. İş hedef saatten sonra başlarsa yalnızca kendi yayın aralığı içinde paylaşabilir. Yedek kontroller, önceki kontrollerde üretim başlamamışsa devreye girer. Geçmiş bir yayın saati bir sonraki aralığa taşınmaz.
 
 ## Kurulum
 
