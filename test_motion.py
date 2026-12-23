@@ -37,3 +37,43 @@ for(const topic of ['yosemite-firefall','gecko-toes','popcorn-steam','recorded-v
         shots=list(edit_map([1,2,4,6,8],9).values())
         self.assertEqual(shots[0],shots[-1])
         self.assertEqual(max(shots.count(k) for k in shots),2)
+
+    def test_action_pivot_tracks_the_spoken_word(self):
+        from episodes import feature,prompt
+        import captions
+        for fact in rotation():
+            self.assertIn(fact['cue'],prompt(fact,75,'',''))
+            if fact['id'] not in captions.CUE_WORDS:
+                continue
+            with self.subTest(topic=fact['id']):
+                item=prepare(feature(fact['id']),fact)
+                self.assertTrue(item['script'].endswith('.'))
+                words=item['script'].split()
+                raw=[dict(word=w,start=i*.42,end=(i+1)*.42) for i,w in enumerate(words)]
+                timed,_=captions.align(item,raw,len(words)*.42)
+                clock=item['action']
+                moment=sum(item['scene_lengths'][:4])+clock['when']*item['scene_lengths'][4]
+                self.assertIn(clock['word'],[captions.norm(w) for a,b,w in timed if abs(a-moment)<.01])
+                captions.mark_action(item,[(a,b,'other') for a,b,_ in timed])
+                self.assertNotIn('action',item)
+
+    def test_pivot_interpolation_and_distinct_frames(self):
+        subprocess.run(['node','-e',r"""
+const {draw,cv,actionPhase}=require('./motion.cjs');
+const {diagram}=require('./explain.cjs');
+const assert=require('node:assert/strict');
+for(const when of [.15,.5,.85]){
+ const anchor={when,phase:.65};
+ assert.equal(actionPhase(0,anchor),0);
+ assert.equal(actionPhase(1,anchor),1);
+ assert.ok(Math.abs(actionPhase(when,anchor)-.65)<.00001);
+ for(let i=0;i<100;i++)assert.ok(actionPhase(i/100,anchor)<actionPhase((i+1)/100,anchor))
+}
+assert.equal(actionPhase(.45,null),.45);
+for(const id of ['cuttlefish-colors','titan-rain','marble-line','soda-bubbles','goosebumps','sailing-rocks']){
+ const still=u=>{draw.g.save();diagram(draw,id,5,u,5);draw.g.restore();return Buffer.from(cv.data())};
+ const a=still(.01),b=still(.55);
+ assert.ok(!a.equals(b),id);
+ assert.ok(a.equals(still(.01)),id)
+}
+"""],check=True)

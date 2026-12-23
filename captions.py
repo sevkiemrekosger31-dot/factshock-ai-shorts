@@ -62,6 +62,32 @@ def norm(token):
     return re.sub('[^a-z0-9]', '', unicodedata.normalize('NFKD', token.casefold()))
 
 
+# Anchor the turning point in the drawing to the voice. Each value refers
+# to the matching stage of the illustration, not a fixed number of seconds.
+CUE_WORDS = {
+    'soda-bubbles': ('pressure', .32), 'goosebumps': ('up', .8),
+    'cuttlefish-colors': ('shrink', .57), 'marble-line': ('resumed', .26),
+    'sailing-rocks': ('against', .38), 'titan-rain': ('rain', .5),
+}
+
+
+def mark_action(item, words):
+    item.pop('action', None)
+    cue = CUE_WORDS.get(item.get('topic_id'))
+    if not cue or len(item['scenes']) != 9:
+        return
+    i = sum(len(row['narration'].split()) for row in item['scenes'][:4])
+    group = words[i:i+len(item['scenes'][4]['narration'].split())]
+    if not group or group[-1][1] <= group[0][0]:
+        return
+    for start, _, word in group:
+        if norm(word) == cue[0]:
+            when = (start-group[0][0]) / (group[-1][1]-group[0][0])
+            if .12 < when < .88:
+                item['action'] = dict(word=cue[0], when=when, phase=cue[1])
+            break
+
+
 def align(item, raw, duration):
     tokens = item['script'].split()
     if any(not norm(t) or re.search(r'[{}\\]', t) for t in tokens):
@@ -122,6 +148,7 @@ def align(item, raw, duration):
     if offset != len(tokens) or min(lengths) < .45:
         raise RuntimeError('Invalid scene timing')
     item['scene_lengths'] = lengths
+    mark_action(item, words)
     return words, len(anchors)
 
 

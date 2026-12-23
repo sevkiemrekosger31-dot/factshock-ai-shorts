@@ -187,7 +187,7 @@ def make_video(audio_length,item):
     images=json.loads((OUT/'image_report.json').read_text())
     sources=[images['edit_map'][str(n)] for n in range(1,10)]
     if not set(sources)<=set(images['approved_scenes']): raise ValueError('Unreviewed image')
-    plan=dict(topic=item['topic_id'],ends=ends,sources=sources,fps=FPS,
+    plan=dict(topic=item['topic_id'],ends=ends,sources=sources,fps=FPS,action=item.get('action'),
               plates=[scene.get('motion')=='plate' for scene in item['scenes']],
               archival=bool(item.get('shot_plan')))
     (OUT/'motion.json').write_text(json.dumps(plan,indent=2))

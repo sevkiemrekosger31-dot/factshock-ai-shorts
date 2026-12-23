@@ -50,6 +50,8 @@ def pilot():
 
 
 def prompt(fact, target, revision, revisit):
+    # The narrator and motion renderer use the same topic-specific cue.
+    cue = fact['cue']
     opening = ("Start with a different question in at most five words. Avoid: " if revisit
                else "Start with this exact quick question: ") + fact['hook']
     return f"""Write a US English micro-documentary as JSON with title, description, hashtags and scenes.
@@ -59,11 +61,11 @@ Title under 65 characters. Name the specific subject and the change the viewer c
 Make the title understandable without the thumbnail. Never use generic hype or an unnamed "this".
 Two short sentences in description. Three relevant English hashtags including #Shorts.
 Write exactly {SCENES} scenes, each with two plain strings: narration and visual.
-Aim for {target} words total including the questions. Write numbers as spoken words. Use contractions and varied rhythm.
+Aim for {target} words total including the opening. Write numbers as spoken words. Use contractions and varied rhythm.
 {opening}
-Make scene 1 show the exact object behind the question. Scene 2 must answer it in part or in full with one specific observable fact. Name the subject by scene 2. Never repeat the opening or ask another question in scenes 2 through 8.
-Scene 3 compares the visible clues in shots 1 and 2. Scene 4 moves close enough to see what changes. Scene 5 explains the mechanism in simple English. Scene 6 shows its effect, scene 7 compares shots 6 and 8, and scene 8 explains the consequence. Use only supported causal links.
-Scene 9 returns to the opening image. Ask about an exact detail in that image which the explanation makes newly meaningful. Avoid quiz prompts and "did you know" endings.
+Make scene 1 show the exact object behind the question. Give a concrete answer in the first 15 words. Scene 2 shows the answer already in action. Name the subject by scene 2. Never repeat the opening or ask another question in scenes 2 through 8.
+Scene 3 compares the visible clues in shots 1 and 2. Scene 4 moves close enough to see what changes. Scene 5 is a local animation of "{cue}". Explain that exact change in simple English during this beat. Follow one object from cause through effect. Scene 6 shows its effect, scene 7 compares shots 6 and 8, and scene 8 explains the consequence. Use only supported causal links.
+Scene 9 returns to the opening image. Show what the viewer can now recognize there. End with a specific observation or an earned question about that detail. No vote, quiz, recap, or engagement bait.
 The full-screen illustrations will be shots 1, 2, 4, 6 and 8. Specify five unmistakably different compositions for those, each with a different action or scale. The other beats compare these shots in motion. Keep the subject scientifically credible. Never omit a measurement unit. No imperative inviting unsafe experiments.
 No channel intros, calls to like or subscribe, generic superlatives, rhetorical filler, or repeated facts.
 Keep each beat short, about 6 to 11 words after the opener. No direction tags. Use punctuation for breathing.
@@ -109,8 +111,8 @@ def prepare(data, fact, revisit=False):
             raise ValueError("Repeated " + key)
     if "?" in scenes[1]["narration"]:
         raise ValueError("Give the viewer a concrete fact after the opening question")
-    if not scenes[-1]["narration"].endswith("?"):
-        raise ValueError("Finish on a viewer question")
+    if not scenes[-1]["narration"].endswith(("?", ".", "!")):
+        raise ValueError("Finish with a complete thought about the opening detail")
     data["script"] = " ".join(x["narration"] for x in scenes)
     if not 53 <= len(data["script"].split()) <= 101:
         raise ValueError("Check spoken word target")
@@ -138,14 +140,89 @@ FEATURES = {
         '#GoldenGateBridge', '#Design',
         [
             ('A striped Golden Gate Bridge?', 'A visibly miniature architectural study on a wooden workbench. A model Golden Gate Bridge tower with bold black and yellow stripes on a small plinth, unfinished wooden surroundings. Only a proposal model, never a real striped bridge.'),
-            ('The Navy proposed stripes. They never made it onto the bridge.', 'A real International Orange Golden Gate Bridge tower in daylight. Its lower half against warm russet hills and upper half against clear blue sky. Show one continuous tower centered in frame, not two views.'),
-            ('They wanted ships to spot it easily.', 'Compare the real orange tower to the proposed striped model.'),
+            ('The real bridge wears International Orange.', 'A real International Orange Golden Gate Bridge tower in daylight. Its lower half against warm russet hills and upper half against clear blue sky. Show one continuous tower centered in frame, not two views.'),
+            ('The Navy proposed stripes so ships could spot it easily.', 'Compare the real orange tower to the proposed striped model.'),
             ('Picture the view from the deck of a ship.', 'View from ship deck through the actual orange Golden Gate Bridge, silver ship railing at bottom edge, immense steel roadway overhead, one orange tower to the left. No stripes.'),
-            ('Irving Morrow chose one color instead. International Orange.', 'Animate the transition from the proposed striped bridge to International Orange.'),
+            ('Irving Morrow chose a single color instead. Watch the stripes disappear.', 'Animate the transition from the proposed striped bridge to International Orange.'),
             ('Against the hills, that orange echoes the warm landscape.', 'Telephoto ground view of the actual unstriped Golden Gate Bridge tower, deep orange steel in front of rust-colored warm hills. Tower centered against land, minimal sky.'),
             ('Now move that same tower against water and sky.', 'Compare the tower against warm hills and against blue water.'),
             ('Suddenly, the orange stands out to passing ships.', 'Offshore view of the unstriped Golden Gate Bridge, International Orange tower and cables silhouetted against blue sky above open blue water. A passing ship low in frame. No hills behind tower.'),
-            ('From the deck, would you pick stripes or orange?', 'Return to the proposal model on the workbench.'),
+            ('Those stripes stayed on the drawing board.', 'Return to the proposal model on the workbench.'),
+        ]),
+    'cuttlefish-colors': (
+        'How a Cuttlefish Makes a Dark Patch Disappear',
+        'Watch a patch of skin change size. A cuttlefish can use the same trick to hide or stand out.',
+        '#Cuttlefish', '#Camouflage',
+        [
+            ('How does cuttlefish camouflage work?', 'Close portrait of one common cuttlefish over pale speckled sand. Its low oval mantle nearly merges with the seabed. Show its W-shaped pupil in the center.'),
+            ('A cuttlefish can shrink tiny pigment sacs in its skin.', 'Macro scientific view of a real cuttlefish mantle with tiny brown dots scattered on cream skin. Center a patch of fine brown dots.'),
+            ('Look at the specks around that eye.', 'Compare the eye and the small patches in the mantle.'),
+            ('Each sac sits inside a cell called a chromatophore.', 'Scientific surface close-up, one rust-brown cuttlefish chromatophore among much smaller ones in a field of pale skin, viewed directly from above.'),
+            ('Tiny muscles stretch it wide. Watch it shrink back.', 'Show one pigment sac expanding then contracting, seen from above.'),
+            ('When many expand together, a dark patch appears.', 'Close oblique view of a living cuttlefish with broad rust-brown mottled patches across an otherwise cream mantle over pale sand.'),
+            ('That same trick can make the animal stand out.', 'Compare the mottled skin with the bold display.'),
+            ('A cuttlefish can flash bold patterns for a display.', 'Whole common cuttlefish showing striking dark zebra bands against the pale seabed, eye and oval mantle centered.'),
+            ('Back on the sand, the eye gives it away.', 'Return to the W-shaped pupil against the pale seafloor.'),
+        ]),
+    'marble-line': (
+        'Why the Washington Monument Changes Color Partway Up',
+        'A color change marks a long pause in construction. Look closely at the stone along the seam.',
+        '#WashingtonMonument', '#Architecture',
+        [
+            ('Why does the marble change?', 'A close view of the Washington Monument in DC where the two large areas of subtly different off-white marble meet. Horizontal boundary centered, clear mortar joints, no painted stripe.'),
+            ('That line on the Washington Monument marks a construction break.', 'Telephoto view of the full Washington Monument obelisk in Washington DC against clear sky. Subtle color change about a third of the way up. Center the shaft.'),
+            ('Look how low it sits on the tower.', 'Compare the marble boundary to the full height.'),
+            ('In eighteen fifty-four, the money ran out. Work stopped.', 'Mid nineteenth century Washington DC historical reconstruction. Flat-topped unfinished Washington Monument only about one third of its final height in an open field. No pyramid cap.'),
+            ('Years later, construction resumed with marble from another quarry.', 'Build the upper portion of the obelisk above the original section.'),
+            ('That stone went into the upper two thirds.', 'View from below looking up the finished Washington Monument in DC. Show the smooth pale blocks of the upper section and the pyramid cap.'),
+            ('At first, the two sections looked remarkably similar.', 'Compare the pale stone at the top with a close view at the join.'),
+            ('Today you can even spot a third marble at the join.', 'Raking light close-up of the Washington Monument marble at the construction boundary, including a narrow intermediate band with a slightly different tone. Restrained natural color.'),
+            ('A long pause, written right across the stone.', 'Return to the subtle seam across the shaft.'),
+        ]),
+    'soda-bubbles': (
+        'Why Soda Starts Fizzing When You Open It',
+        'The gas is already inside. Watch what happens when the pressure drops.',
+        '#Carbonation', '#EverydayScience',
+        [
+            ('Why does soda fizz?', 'Macro shot of bright amber soda fizzing at the opening of a freshly opened unbranded silver can. Backlight catches the fine bubbles.'),
+            ('Those bubbles are carbon dioxide that was dissolved in the soda.', 'Underwater macro of tiny rising carbon dioxide bubbles in translucent golden soda. One crisp bubble in the center, backlit.'),
+            ('The gas was there before you saw a single bubble.', 'Compare the fizz at the opening with individual bubbles.'),
+            ('Cold soda can hold extra gas under pressure.', 'An unopened chilled aluminum soda can with an intact silver pull tab and condensation, looking down at the sealed lid.'),
+            ('The tab opens. Pressure drops and bubbles grow.', 'Section of a can opening and bubbles expanding in the drink.'),
+            ('In a shaken can, soda can spray over the rim.', 'A previously shaken unbranded silver soda can with golden foam spraying from its open tab in a dark studio. No people.'),
+            ('Look at all the foam packed into that opening.', 'Compare the vigorous spray with the dense foam at the rim.'),
+            ('Bubbles left by shaking expand fast enough to push liquid out.', 'Extreme macro at the rim of an open silver soda can. A thick mass of glistening bubbles lifts amber liquid over the rim.'),
+            ('Even a quiet fizz starts with that drop in pressure.', 'The original gentle fizz at the opening.'),
+        ]),
+    'goosebumps': (
+        'The Tiny Muscles That Give You Goosebumps',
+        'A hair stands up and the skin puckers. Look just below the surface to see what pulls it.',
+        '#Goosebumps', '#HumanBody',
+        [
+            ('What lifts these hairs?', 'Macro of fine hairs standing upright on a healthy adult forearm with natural subtle goosebumps. Soft cold daylight and raking shadows.'),
+            ('Tiny muscles in your skin pull them upright.', 'Clean educational cutaway illustration of a hair growing out of a single follicle in healthy skin. A fine oblique muscle band joins the side of the follicle to the upper dermis.'),
+            ('Each little bump has a connection beneath the surface.', 'Compare the skin texture and the follicle just below.'),
+            ('Cold can trigger the muscle attached to a hair follicle.', 'Close cutaway medical illustration focused on the slender arrector pili muscle angled from a tilted hair follicle to the upper dermis, simple neutral background.'),
+            ('As it contracts, the hair tilts up and the skin puckers.', 'Animate a hair rotating upright as the skin puckers.'),
+            ('Now picture that happening across a coat of fur.', 'Macro of a thick healthy mammal winter coat. Raking side light across lifted fur, individual guard hairs visible.'),
+            ('Compare that thick fur with the fine hairs on your arm.', 'Contrast raised fur and fine hairs in daylight.'),
+            ('Raised fur traps insulating air. We have much less body hair.', 'Soft side view of a healthy human forearm with fine sparse upright hairs in cool daylight, dark background.'),
+            ('Yet our skin still gives us goosebumps.', 'Return to a single cluster of tiny goosebumps.'),
+        ]),
+    'sailing-rocks': (
+        'What Pushes Rocks Across Death Valley?',
+        'A moving sheet of ice can leave a trail in the desert. Follow the path back to the rock.',
+        '#DeathValley', '#Geology',
+        [
+            ('Who dragged these rocks?', 'Racetrack Playa, Death Valley. A dark rock at the exact end of a long narrow furrow in pale dry cracked mud. High oblique shot, trail extending into distance.'),
+            ('In Death Valley, one answer is a sheet of ice.', 'Winter reconstruction at Racetrack Playa. A broad panel of paper-thin floating ice touching a protruding brown rock in a very shallow pond. Low desert hills.'),
+            ('The trail can outlast the ice that made it.', 'Compare the dry trail with the floating ice edge.'),
+            ('On rare winter nights, shallow water freezes around the stones.', 'Quiet oblique winter view over the Racetrack Playa under a cold dawn sky. A thin unbroken ice surface surrounds protruding stones, no snow.'),
+            ('Light winds push the broken ice against the stones.', 'Show floating ice pushing against a stone resting on soft mud.'),
+            ('The push comes from the side, right at the waterline.', 'Close side view of a broad sheet of very thin translucent ice meeting the side of a small rough stone resting on mud in shallow water at Racetrack Playa.'),
+            ('The rock slides through soft mud, carving a track.', 'Compare the stone in the wet playa to its dried track.'),
+            ('Nearby stones can move together, leaving parallel trails.', 'Elevated view across dry Racetrack Playa. Two rough stones with separate long parallel furrows behind them in warm pale cracked mud.'),
+            ('When the pond dries, only the tracks tell the story.', 'Return to the single dry furrow ending at a stone.'),
         ]),
     'titan-rain': (
         'What Fills the Lakes on Saturn’s Moon Titan?',
@@ -153,14 +230,14 @@ FEATURES = {
         '#Titan', '#Saturn',
         [
             ('What fills these lakes?', 'Scientific illustration of Titan. Oblique aerial close-up of a branching shoreline where a winding dark river opens into a still dark hydrocarbon lake, rust-colored ground, amber haze. No vegetation, blue water or buildings.'),
-            ('On Titan, those dark pools hold liquid hydrocarbons.', 'Scientific illustration of Titan from high above the ground, many irregular dark hydrocarbon lakes in muted ocher terrain, amber haze at distant horizon. No Earth features.'),
+            ('On Titan, these lakes hold liquid methane and ethane.', 'Scientific illustration of Titan from high above the ground, many irregular dark hydrocarbon lakes in muted ocher terrain, amber haze at distant horizon. No Earth features.'),
             ('That winding line beside the lake is a river.', 'Compare the shape of the river to the wide lake basin.'),
-            ('You’re looking at Saturn’s largest moon, wrapped in a thick atmosphere.', 'Space illustration of Titan as a single ocher spherical moon, soft thick golden atmospheric rim lit against dark space. No additional planets or text.'),
-            ('Clouds form there, and rain falls from them.', 'Animate rain falling through amber haze into a pool of liquid hydrocarbons.'),
-            ('Follow a drop down to the surface.', 'Close scientific illustration at the shore of Titan. A few drops make delicate rings on a dark glassy pool of liquid hydrocarbons. Low amber light and bare ground, no blue water.'),
+            ('Above it, clouds gather over Saturn’s largest moon.', 'Scientific view from above Titan, golden hazy atmosphere with a few clouds above a dark shoreline, curved horizon against space, warm ocher tones.'),
+            ('Out of those clouds falls a rain of liquid methane.', 'Animate rain falling through amber haze into a pool of liquid hydrocarbons.'),
+            ('A drop hits the lake and sends out little rings.', 'Close scientific illustration at the shore of Titan. A few drops make delicate rings on a dark glassy pool of liquid hydrocarbons. Low amber light and bare ground, no blue water.'),
             ('Those tiny ripples could fool you into thinking it’s water.', 'Compare the ripples with a broad hydrocarbon sea.'),
-            ('Titan’s seas contain methane and ethane in liquid form.', 'Low viewpoint along Titan’s broad dark hydrocarbon sea, bare rocky shoreline in foreground, distant horizon vanishing in thick amber haze. No blue sea or Earth features.'),
-            ('Can you trace the river all the way to the lake?', 'Return to the winding river mouth and dark lake.'),
+            ('Even the vast seas here are filled with liquid hydrocarbons.', 'Low viewpoint along Titan’s broad dark hydrocarbon sea, bare rocky shoreline in foreground, distant horizon vanishing in thick amber haze. No blue sea or Earth features.'),
+            ('That familiar river runs with hydrocarbons, too.', 'Return to the winding river mouth and dark lake.'),
         ]),
 }
 

@@ -13,6 +13,12 @@ Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Zamanlar 
 
 +1 ertesi gündür. Erken biten video gizli yüklenir. YouTube hedef saati doğrularsa kayıt `scheduled` olur. İş hedef saatten sonra başlarsa yalnızca kendi yayın aralığı içinde paylaşabilir. Yedek kontroller, önceki kontrollerde üretim başlamamışsa devreye girer. Geçmiş bir yayın saati bir sonraki aralığa taşınmaz.
 
+## Anlatım ve hareket
+
+İlk karedeki kısa soruyu ikinci sahnede somut bir ayrıntıyla yanıtlayın. Üçüncü ve yedinci sahneler iki görüntüyü karşılaştırır. Beşinci sahnenin çizimi ve senaryo talimatı aynı konunun `topics.json` içindeki `cue` alanını kullanır. Son sahne açılıştaki görüntüye döner.
+
+Titan, mürekkep balığı, Washington Anıtı, gazoz, tüylerin diken diken olması ve Ölüm Vadisi’ndeki taşlar için özel çizimler vardır. `captions.py` ilgili kelimenin zamanını bulduğunda `motion.cjs` çizimin hızını o anda istenen hareketi gösterecek şekilde ayarlar. Kelime yoksa hareket sahnenin süresine göre ilerler. Konuşmanın hızı değişmez.
+
 ## Kurulum
 
 Python 3.11, Git, Node.js 22, `@napi-rs/canvas@0.1.100`, FFmpeg ve DejaVu yazı tipleri gerekir. Ayrıntılı kurulum adımları iş akışında bulunur. GitHub’da **Settings → Secrets and variables → Actions** altında aşağıdaki adları kullanın.

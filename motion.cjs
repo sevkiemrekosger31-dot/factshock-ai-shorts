@@ -80,6 +80,14 @@ function shadow(img){
  }
  ctx.putImageData(d,0,0);return c
 }
+// Pin a narrated action to one point in the drawing without retiming the
+// recording, the cut, the background clock or the subtitle track.
+function actionPhase(u,action){
+ if(!action)return u;
+ const {when,phase}=action;
+ if(!(when>.1&&when<.9&&phase>0&&phase<1))return u;
+ return u<=when?u*phase/when:phase+(1-phase)*(u-when)/(1-when)
+}
 function loadScene(plan,assets){
  const id=plan.topic,fire=id==='yosemite-firefall',A=plan.sources;
  const hot=fire&&A[0]===1?shadow(assets[1]):null;
@@ -106,7 +114,14 @@ function loadScene(plan,assets){
    if(plan.archival){
      frame(src,t,plan.plates[n-1]?1:1.015+.073*r)
    }else if(n===5||n===7&&fire){
-     diagram(draw,id,t,u,n);
+     diagram(draw,id,t,n===5?actionPhase(u,plan.action):u,n);
+   }else if(n===2&&!fire&&A[0]===1&&src===2){
+     // Keep the clue on screen until the first word of the answer, then
+     // cross the actual approved pair. Slow enough to see the comparison.
+     const cut=540*ease(u/.14);
+     if(cut<540)frame(A[0],t,1.10,.5,.455);
+     pane(0,0,cut,960,()=>frame(src,t,1.17-.12*r,.50,.47));
+     if(cut>0&&cut<540)line(cut,0,cut,960,'#ffdd9e',2)
    }else if(n===2&&hot){
      frame(1,t,1.04+.05*r,.50,.45);
      g.save();g.globalAlpha=ease((u-.03)/.52);frame(1,t,1.04+.05*r,.50,.45,true);g.restore();
@@ -127,7 +142,7 @@ function loadScene(plan,assets){
    }else if(n===1){
      frame(src,t,1.32-.24*ease(u*1.45)+.02*u,.5,.50-.045*r)
    }else if(n===9){
-     frame(A[0],t,1.66-.34*r,.5,.39+.11*r)
+     frame(A[0],t,1.10+.22*r,.5,.455+.045*r)
    }else if(n===6){
      frame(src,t,1.09+.28*r,.47+.065*r,.48-.18*r)
    }else if(n===8){
@@ -159,4 +174,4 @@ async function run(){
  }
 }
 if(require.main===module)run().catch(err=>{console.error(err);process.exitCode=1});
-module.exports={loadScene,cv,draw}
+module.exports={loadScene,cv,draw,actionPhase}
