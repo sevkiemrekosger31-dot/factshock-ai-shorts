@@ -54,6 +54,22 @@ class ProductionTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 captions.align(self.item, raw, 35)
 
+    def test_captions_keep_names_and_phrases_together(self):
+        text = ('A striped Golden Gate Bridge? The Navy proposed stripes. '
+                'They never made it onto the bridge. International Orange. What fills these lakes?')
+        words = [(i * .4, (i + 1) * .4, word) for i, word in enumerate(text.split())]
+        groups = captions.caption_groups(words)
+        self.assertEqual([word for group in groups for word in group], words)
+        self.assertEqual([' '.join(w[2] for w in group) for group in groups], [
+            'A striped', 'Golden Gate Bridge?', 'The Navy', 'proposed stripes.',
+            'They never made it', 'onto the bridge.', 'International Orange.',
+            'What fills', 'these lakes?'])
+
+    def test_captions_preserve_pauses_and_sentence_breaks(self):
+        words = [(0, .3, 'Look.'), (.3, .6, 'The'), (.6, .9, 'ship'),
+                 (1.4, 1.7, 'passes'), (1.7, 2, 'below.')]
+        self.assertEqual(captions.caption_groups(words), [words[:1], words[1:3], words[3:]])
+
     def test_question_and_nine_visuals(self):
         self.assertTrue(self.item['script'].endswith('?'))
         self.assertEqual(len(self.item['visual_prompts']), 9)

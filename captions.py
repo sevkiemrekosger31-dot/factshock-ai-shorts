@@ -14,23 +14,46 @@ def ass_time(value):
 
 
 def caption_groups(words):
-    # Group words at punctuation and pauses.
+    """Choose readable lines without changing any spoken-word timestamps."""
+    words = list(words)
+    count = len(words)
+    # Score complete sequences backwards. Filling each line greedily can leave
+    # a noun on its own ("it onto the" / "bridge.") or split a proper name.
+    costs = [math.inf] * count + [0]
+    cuts = [count] * count
+    connectors = set('a an the this that these those my your our their to of in and or against from at'.split())
+    for start in reversed(range(count)):
+        for end in range(start + 1, min(count, start + 4) + 1):
+            n = end - start
+            text = ' '.join(w[2] for w in words[start:end])
+            duration = words[end-1][1] - words[start][0]
+            if n > 1:
+                previous = words[end-2]
+                if (re.search(r'[.!?;:]$', previous[2]) or words[end-1][0] - previous[1] > .38
+                        or len(text) > (18 if n == 4 else 21) or duration > 2.1):
+                    break
+            # Prefer two or three words with at least half a second to read.
+            last = words[end-1][2]
+            cost = costs[end] + 1
+            if n == 1:
+                cost += 5
+            if duration < .5:
+                cost += 3
+            if len(text) > 18:
+                cost += .4
+            if ',' in text[:-1]:
+                cost += 2
+            if last.lower() in connectors:
+                cost += 2
+            if end < count and last.istitle() and last[-1].isalpha() and words[end][2].istitle():
+                cost += 4
+            if cost <= costs[start]:
+                costs[start], cuts[start] = cost, end
     groups = []
-    current = []
-    for item in words:
-        if current:
-            text = ' '.join(x[2] for x in current + [item])
-            gap = item[0] - current[-1][1]
-            if (len(current) >= 3 or len(text) > 18 or
-                    item[1] - current[0][0] > 2.1 or gap > 0.38):
-                groups.append(current)
-                current = []
-        current.append(item)
-        if re.search(r'[.!?;:]$', item[2]) or (re.search(r',$', item[2]) and len(current) >= 2):
-            groups.append(current)
-            current = []
-    if current:
-        groups.append(current)
+    i = 0
+    while i < count:
+        groups.append(words[i:cuts[i]])
+        i = cuts[i]
     return groups
 
 
