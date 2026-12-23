@@ -16,14 +16,14 @@
   {
     "id": "bridge-stripes",
     "category": "america",
-    "hook": "Black and yellow stripes?",
+    "hook": "A striped Golden Gate Bridge?",
     "fact": "The US Navy proposed stripes for the Golden Gate Bridge so ships could spot it. Irving Morrow chose International Orange. It echoes the warm hills while standing out against water and sky for passing ships. Stripes were a proposal only.",
     "source": "https://www.goldengate.org/faq/"
   },
   {
     "id": "marble-line",
     "category": "america",
-    "hook": "See that color change?",
+    "hook": "Why two marble colors?",
     "fact": "A stripe across the Washington Monument records a long construction break. Money ran out in eighteen fifty four. When construction resumed, the upper two thirds used marble from another quarry. The new stone looks different.",
     "source": "https://www.nps.gov/wamo/faqs.htm"
   },
@@ -142,7 +142,7 @@
   {
     "id": "goosebumps",
     "category": "body",
-    "hook": "Why does skin ripple?",
+    "hook": "What lifts these hairs?",
     "fact": "Cold can trigger tiny muscles attached to hair follicles. They pull the hairs upright and the skin puckers. In furry animals raised fur holds insulating air. Humans still have the response with far less body hair.",
     "source": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are"
   },
@@ -226,7 +226,7 @@
   {
     "id": "cuttlefish-colors",
     "category": "animals",
-    "hook": "Where did it go?",
+    "hook": "How does cuttlefish camouflage work?",
     "fact": "Cuttlefish can quickly shift skin patterns. Pigment sacs called chromatophores expand and contract. Changing the visible color pattern can help an animal blend with its surroundings or stand out in a display.",
     "source": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/cephalopods"
   },
@@ -303,7 +303,7 @@
   {
     "id": "titan-rain",
     "category": "space",
-    "hook": "What falls on Titan?",
+    "hook": "What fills these lakes?",
     "fact": "Titan is Saturn's largest moon and has a thick atmosphere. Its clouds produce rain. Rivers, lakes and seas contain liquid hydrocarbons such as methane and ethane. Do not depict those seas as water.",
     "source": "https://science.nasa.gov/saturn/moons/titan/facts/"
   },
@@ -366,7 +366,7 @@
   {
     "id": "soda-bubbles",
     "category": "everyday",
-    "hook": "Where was that fizz?",
+    "hook": "Why does soda fizz?",
     "fact": "Cold soda holds dissolved carbon dioxide under pressure. Opening the can lowers the pressure and gas comes out in bubbles. Shaking a can first can leave bubbles that expand quickly and push soda out.",
     "source": "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/secret-science-stuff/soda-pop.html"
   },

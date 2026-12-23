@@ -12,7 +12,7 @@ from fish_retry import request_voice
 from openai import OpenAI, BadRequestError
 
 from captions import validate, write_captions
-from episodes import SCENES, choose_fact, pilot, prepare, prompt
+from episodes import FEATURES, SCENES, choose_fact, feature, pilot, prepare, prompt
 from soundtrack import score
 from visual_check import review, edit_map
 
@@ -69,7 +69,9 @@ def generate_story_and_voice(fact, revisit=False):
     narrations = 0
     for attempt in range(6):
         try:
-            if fact['id'] == 'yosemite-firefall' and not revisit and not attempt:
+            if fact['id'] in FEATURES and not revisit and not attempt:
+                data = feature(fact['id'])
+            elif fact['id'] == 'yosemite-firefall' and not revisit and not attempt:
                 from firefall import yosemite
                 data = yosemite()
             elif fact['id'] == 'liberty-repair' and not revisit and not attempt:
@@ -122,6 +124,8 @@ def make_images(prompts, fact):
              'strong depth and natural directional light. One composition, subject centered '
              'in middle 65 percent. No panels, labels, captions, logos, borders or maps. '
              'Peaceful, non-graphic, accurate. ')
+    if fact['id']=='bridge-stripes':
+        subject = 'Golden Gate Bridge. The real bridge is International Orange. Stripes only on an unbuilt proposal model if specifically requested. '
     if fact['id']=='yosemite-firefall':
         subject = 'Real California mountain landscape, Yosemite National Park in winter. Any orange is backlit WATER only, never lava, no actual fire, no volcano. '
     available = []

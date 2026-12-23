@@ -23,7 +23,7 @@ class PublicationTests(unittest.TestCase):
         self.enterContext(chdir(tmp))
         self.enterContext(patch.dict(os.environ, GITHUB_REF='refs/heads/main',
                                     GITHUB_RUN_ID='47', RELEASE_SLOT='2026-12-22-15',
-                                    GIT_CONFIG_GLOBAL=os.devnull))
+                                    PLANNED_RELEASE='', GIT_CONFIG_GLOBAL=os.devnull))
         git('init', '--bare', '-b', 'main', 'local.git')
         git('init', '-b', 'main', 'work')
         os.chdir('work')
@@ -53,9 +53,51 @@ class PublicationTests(unittest.TestCase):
         with patch.dict(os.environ, GITHUB_RUN_ID='48', RELEASE_SLOT='2026-12-22-23'):
             p.main('check')
 
+    def receipt(self, **kwargs):
+        data = dict(video_id='demo', slot=os.environ['RELEASE_SLOT'], privacy='public',
+                    verified=True, publish_at=None)
+        data.update(kwargs)
+        (p.OUTPUT / 'uploaded_id.txt').write_text('demo')
+        (p.OUTPUT / 'delivery.json').write_text(json.dumps(data))
+
+    def test_unverified_receipt_stays_pending(self):
+        p.main('reserve')
+        for change in (dict(verified=False), dict(video_id='other'), dict(slot='other'),
+                       dict(privacy='unlisted'), dict(privacy='private'),
+                       dict(privacy='private', publish_at='2026-12-22T15:00:01Z')):
+            self.receipt(**change)
+            with self.assertRaises(RuntimeError):
+                p.main('confirm')
+        self.assertEqual(self.remote(p.LEDGER)['47']['status'], 'pending')
+
+    def test_scheduled_is_not_public_and_cannot_be_repeated(self):
+        p.main('reserve')
+        self.receipt(privacy='private', publish_at='2026-12-22T15:00:00Z')
+        p.main('confirm')
+        entry = self.remote(p.LEDGER)['47']
+        self.assertEqual((entry['status'], entry['video_id']), ('scheduled','demo'))
+        self.assertEqual(entry['publish_at'], '2026-12-22T15:00:00Z')
+        with patch.dict(os.environ,GITHUB_RUN_ID='48'), self.assertRaises(RuntimeError):
+            p.main('check')
+
+    def test_manual_release_with_its_own_reservation(self):
+        with patch.dict(os.environ,RELEASE_SLOT=''):
+            p.main('reserve')
+            self.receipt(slot='manual-47')
+            p.main('confirm')
+            self.assertEqual(self.remote(p.LEDGER)['47']['status'], 'uploaded')
+
+    def test_expired_before_generation(self):
+        with patch.dict(os.environ,RELEASE_SLOT='2001-12-22-15',PLANNED_RELEASE='2001-12-22-15'):
+            with self.assertRaises(RuntimeError):
+                p.main('check')
+            with self.assertRaises(RuntimeError):
+                p.main('reserve')
+            self.assertEqual(p.read_ledger(), {})
+
     def test_confirmation_keeps_one_entry_and_video_id(self):
         p.main('reserve')
-        (p.OUTPUT / 'uploaded_id.txt').write_text('demo')
+        self.receipt()
         p.main('confirm')
         entry = self.remote(p.LEDGER)['47']
         self.assertEqual((entry['status'], entry['video_id']), ('uploaded', 'demo'))

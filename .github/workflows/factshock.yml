@@ -18,11 +18,11 @@ on:
         type: boolean
         default: false
   schedule:
-    # Two release windows. Backup checks can only start an unclaimed window.
+    # Independent lead checks stage the video, the on-time check covers late starts.
+    - cron: '13 9 * * *'
     - cron: '13 15 * * *'
-    - cron: '43 17 * * *'
+    - cron: '49 17 * * *'
     - cron: '13 23 * * *'
-    - cron: '43 1 * * *'
 
 permissions:
   contents: write
@@ -37,74 +37,29 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     outputs:
       proceed: ${{ steps.when.outputs.proceed }}
       slot: ${{ steps.when.outputs.slot }}
     steps:
-      - name: Check the original release window before any production calls
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: release_clock.py
+          sparse-checkout-cone-mode: false
+      - name: Select the release before any production calls
         id: when
         env:
           GH_TOKEN: ${{ github.token }}
           SCHEDULE: ${{ github.event.schedule }}
           RECOVER: ${{ inputs.recover_slot }}
           CONFIRMED: ${{ inputs.publish == true }}
-        run: |
-          python3 - <<'PY'
-          import os, subprocess
-          from datetime import datetime, timedelta
-          from zoneinfo import ZoneInfo
-          env = os.environ
-          tz = ZoneInfo('UTC')
-          triggers = {'13 15 * * *': 15, '43 17 * * *': 15, '13 23 * * *': 23, '43 1 * * *': 23, '0 15 * * *': 15, '0 23 * * *': 23}
-          def current(t):
-              local = t.astimezone(tz)
-              hours = sorted(set(triggers.values()))
-              if local.hour < hours[0]:
-                  local -= timedelta(days=1)
-                  hour = hours[-1]
-              else:
-                  hour = max(h for h in hours if h <= local.hour)
-              return f"{local:%Y-%m-%d}-{hour:02d}"
+        run: python3 release_clock.py
 
-          def report(run, key='', reason=''):
-              with open(env['GITHUB_OUTPUT'], 'a') as f:
-                  print('proceed=' + str(run).lower(), 'slot=' + key, sep='\n', file=f)
-              msg = ('Continue' if run else 'Skip') + ' ' + key + ' ' + reason
-              print(msg)
-              with open(env['GITHUB_STEP_SUMMARY'], 'a') as f:
-                  print(msg, file=f)
-              raise SystemExit(0)
-
-          event, requested = env['GITHUB_EVENT_NAME'], env.get('RECOVER', '')
-          if event != 'schedule' and not requested:
-              report(True, reason='Existing non-scheduled mode')
-          raw = subprocess.check_output(['gh', 'api', 'repos/' + env['GITHUB_REPOSITORY']
-                  + '/actions/runs/' + env['GITHUB_RUN_ID'], '--jq', '.created_at'], text=True)
-          key = current(datetime.fromisoformat(raw.strip().replace('Z', '+00:00')))
-          if key != current(datetime.now(tz)):
-              report(False, key, 'Expired run')
-          if event == 'schedule':
-              if triggers.get(env['SCHEDULE']) != int(key[-2:]):
-                  report(False, key, 'Outside the intended window')
-          elif event != 'workflow_dispatch' or requested != key or env['CONFIRMED'] != 'true':
-              report(False, key, 'Recovery needs the current date, hour and publication confirmation')
-          # Includes manual recovery. A prior production attempt blocks even if
-          # it failed after contacting YouTube. Never pay twice on an uncertain result.
-          import json
-          def api(path):
-              return json.loads(subprocess.check_output(['gh', 'api', 'repos/' + env['GITHUB_REPOSITORY'] + '/actions/' + path]))
-          here = api('runs/' + env['GITHUB_RUN_ID'])
-          for prior in api('runs?per_page=40')['workflow_runs']:
-              if (prior['workflow_id'] != here['workflow_id'] or prior['head_branch'] != 'main'
-                  or prior['id'] == here['id'] or prior['event'] not in ('schedule', 'workflow_dispatch')
-                  or current(datetime.fromisoformat(prior['created_at'].replace('Z','+00:00'))) != key):
-                  continue
-              jobs = api(f"runs/{prior['id']}/jobs")['jobs']
-              if any(j['name']=='create-and-upload' and j['conclusion']!='skipped' for j in jobs):
-                  report(False, key, 'Prior production run ' + str(prior['id']))
-          report(True, key)
-          PY
   create-and-upload:
+    name: "create-and-upload / ${{ needs.window.outputs.slot || 'manual' }}"
     needs: window
     if: needs.window.outputs.proceed == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
     runs-on: ubuntu-latest
@@ -150,15 +105,16 @@ jobs:
 
       - name: Validate scripts and production rules
         run: |
-          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py
+          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py release_clock.py publication.py
           node --check motion.cjs
           node --check explain.cjs
-          python -m unittest -v test_factshock test_motion test_publication test_fish_retry
+          python -m unittest -v test_factshock test_motion test_publication test_fish_retry test_clock
 
       - name: Check for existing uploads before paid generation
         if: github.event_name == 'schedule' || inputs.publish == true
         env:
           RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+          PLANNED_RELEASE: ${{ needs.window.outputs.slot }}
         run: python publication.py check
 
       - name: Look for the validated render of this exact episode
@@ -260,6 +216,7 @@ jobs:
         if: github.event_name == 'schedule' || inputs.publish == true
         env:
           RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+          PLANNED_RELEASE: ${{ needs.window.outputs.slot }}
         run: python publication.py reserve
 
       - name: Upload to YouTube
@@ -269,12 +226,14 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY: public
+          PLANNED_RELEASE: ${{ needs.window.outputs.slot }}
         run: python upload_youtube.py
 
       - name: Attach the video ID to the reservation
         if: github.event_name == 'schedule' || inputs.publish == true
         env:
           RELEASE_SLOT: ${{ needs.window.outputs.slot }}
+          PLANNED_RELEASE: ${{ needs.window.outputs.slot }}
         run: python publication.py confirm
 
       - name: Keep the receipt even if the final push fails
@@ -282,5 +241,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: factshock-receipt-${{ github.run_id }}-${{ github.run_attempt }}
-          path: output/uploaded_id.txt
+          path: |
+            output/uploaded_id.txt
+            output/delivery.json
           retention-days: 30

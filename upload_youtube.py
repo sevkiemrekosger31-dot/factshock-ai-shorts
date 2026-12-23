@@ -1,5 +1,6 @@
 
 import os
+from release_clock import delivery, verified
 import json
 from pathlib import Path
 
@@ -49,8 +50,20 @@ privacy = os.getenv("YOUTUBE_PRIVACY", "private").lower()
 if privacy not in ("private", "unlisted", "public"):
     raise ValueError("Invalid privacy setting")
 
-print("Uploading FactShock AI video...", flush=True)
+# Older queued workflows also check out the latest main. Recover their slot
+# from the reservation instead of treating an expired run as a manual upload.
+slot = os.getenv("PLANNED_RELEASE", "")
+if privacy == "public" and os.getenv("GITHUB_ACTIONS") == "true":
+    from publication import read_ledger
+    reserved = read_ledger().get(os.environ["GITHUB_RUN_ID"], {})
+    if reserved.get("status") != "pending" or (slot and slot != reserved["slot"]):
+        raise RuntimeError("Missing or mismatched upload reservation")
+    slot = reserved["slot"]
+    if not slot.startswith("manual-"):
+        os.environ["PLANNED_RELEASE"] = slot
 
+print("Uploading FactShock AI video...", flush=True)
+plan = delivery(privacy)
 request = youtube.videos().insert(
     part="snippet,status",
     body={
@@ -63,7 +76,7 @@ request = youtube.videos().insert(
             "tags": data.get("tags") or ["FactShock", "Science Facts", "YouTube Shorts"]
         },
         "status": {
-            "privacyStatus": privacy,
+            **plan,
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True
         }
@@ -90,7 +103,13 @@ while response is None:
 video_id = response["id"]
 (OUT / "uploaded_id.txt").write_text(video_id, encoding="utf-8")
 
-print("UPLOAD SUCCESSFUL!", flush=True)
+actual = response.get("status", {})
+receipt = dict(video_id=video_id, privacy=actual.get("privacyStatus"),
+               publish_at=actual.get("publishAt"), slot=slot, verified=verified(plan, actual))
+(OUT / "delivery.json").write_text(json.dumps(receipt), encoding="utf-8")
+if not receipt["verified"]:
+    raise RuntimeError("Unexpected visibility or schedule. Inspect existing receipt before retrying.")
+print("Verified YouTube delivery", receipt, flush=True)
 print("Video ID:", video_id, flush=True)
 print("Title:", title, flush=True)
-print("Privacy:", privacy, flush=True)
+print("Privacy:", actual.get("privacyStatus"), flush=True)

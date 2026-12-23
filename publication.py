@@ -6,10 +6,18 @@ import subprocess
 import sys
 
 from episodes import choose_fact
+from release_clock import delivery, parse, target
 from generate_short import HISTORY, load_history
 
 LEDGER = Path('.github/factshock_uploads.json')
 OUTPUT = Path('output')
+
+
+def exact_time(slot, publish_at):
+    try:
+        return parse(publish_at) == target(slot)
+    except (AttributeError, TypeError, ValueError):
+        return False
 
 
 def read_ledger():
@@ -17,9 +25,10 @@ def read_ledger():
         return {}
     records = json.loads(LEDGER.read_text())
     if not isinstance(records, dict) or any(
-        not isinstance(row, dict) or row.get('status') not in ('pending', 'uploaded')
+        not isinstance(row, dict) or row.get('status') not in ('pending', 'uploaded', 'scheduled')
         or not row.get('topic') or not row.get('slot')
-        or (row['status'] == 'uploaded' and not row.get('video_id'))
+        or (row['status'] != 'pending' and not row.get('video_id'))
+        or (row['status'] == 'scheduled' and not exact_time(row['slot'], row.get('publish_at')))
         for row in records.values()
     ):
         raise RuntimeError('Invalid publication ledger. Review before proceeding.')
@@ -27,6 +36,11 @@ def read_ledger():
 
 
 def available(records, run, slot):
+    planned = os.getenv('PLANNED_RELEASE')
+    if planned:
+        if planned != slot:
+            raise RuntimeError('Release key mismatch')
+        delivery('public')  # Reject expired jobs before generating or reserving a topic.
     if not HISTORY.is_file():
         raise RuntimeError('Missing topic history')
     if not run or not slot or run in records or any(r['slot'] == slot for r in records.values()):
@@ -54,7 +68,16 @@ def confirm(records, run, slot):
     if (not video or entry.get('status') != 'pending' or entry.get('slot') != slot
             or entry.get('topic') != json.loads((OUTPUT / 'fact_check.json').read_text())['id']):
         raise RuntimeError('Receipt mismatch. Check YouTube Studio. Do not upload again.')
-    entry.update(status='uploaded', video_id=video)
+    receipt = json.loads((OUTPUT / 'delivery.json').read_text())
+    if (receipt.get('verified') is not True or receipt.get('video_id') != video
+            or receipt.get('slot') != slot):
+        raise RuntimeError('Unverified or mismatched receipt. Keep reservation pending.')
+    if receipt.get('privacy') == 'private' and exact_time(slot, receipt.get('publish_at')):
+        entry.update(status='scheduled', video_id=video, publish_at=receipt['publish_at'])
+    elif receipt.get('privacy') == 'public':
+        entry.update(status='uploaded', video_id=video)
+    else:
+        raise RuntimeError('Unconfirmed YouTube release. Keep reservation pending.')
 
 
 def publish_record(stage):

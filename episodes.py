@@ -55,14 +55,15 @@ def prompt(fact, target, revision, revisit):
     return f"""Write a US English micro-documentary as JSON with title, description, hashtags and scenes.
 A single narrator is talking to one friend. Use ONLY the factual notes below, including for metadata.
 Do not add names, dates, causes, universal claims, new numbers or medical advice. Do not speak production notes.
-Use a short curious title under 65 characters that names the subject and hides the answer.
+Title under 65 characters. Name the specific subject and the change the viewer can see.
+Make the title understandable without the thumbnail. Never use generic hype or an unnamed "this".
 Two short sentences in description. Three relevant English hashtags including #Shorts.
 Write exactly {SCENES} scenes, each with two plain strings: narration and visual.
 Aim for {target} words total including the questions. Write numbers as spoken words. Use contractions and varied rhythm.
 {opening}
-First frame shows the strange detail immediately. Scene two identifies it in context.
-Then give one clue at a time. Show what changes, the mechanism behind it, then the consequence.
-Beats 1 and 2 must hook with an observation, then an unexpected change. Never restate the opener. Beat 3 invites a specific prediction. Beats 4 and 5 show the crucial mechanism. Beat 6 changes exactly one condition. Beat 7 shows its consequence. Beat 8 reveals the answer with one concrete observation. Beat 9 asks which visible clue gave it away, or makes the first shot worth watching again. Avoid broad questions about other planets, animals, etc. Every beat must add information, not paraphrase a previous beat.
+Make scene 1 show the exact object behind the question. Scene 2 must answer it in part or in full with one specific observable fact. Name the subject by scene 2. Never repeat the opening or ask another question in scenes 2 through 8.
+Scene 3 compares the visible clues in shots 1 and 2. Scene 4 moves close enough to see what changes. Scene 5 explains the mechanism in simple English. Scene 6 shows its effect, scene 7 compares shots 6 and 8, and scene 8 explains the consequence. Use only supported causal links.
+Scene 9 returns to the opening image. Ask about an exact detail in that image which the explanation makes newly meaningful. Avoid quiz prompts and "did you know" endings.
 The full-screen illustrations will be shots 1, 2, 4, 6 and 8. Specify five unmistakably different compositions for those, each with a different action or scale. The other beats compare these shots in motion. Keep the subject scientifically credible. Never omit a measurement unit. No imperative inviting unsafe experiments.
 No channel intros, calls to like or subscribe, generic superlatives, rhetorical filler, or repeated facts.
 Keep each beat short, about 6 to 11 words after the opener. No direction tags. Use punctuation for breathing.
@@ -106,6 +107,8 @@ def prepare(data, fact, revisit=False):
     for key in ("visual", "narration"):
         if len({s[key].casefold() for s in scenes}) != SCENES:
             raise ValueError("Repeated " + key)
+    if "?" in scenes[1]["narration"]:
+        raise ValueError("Give the viewer a concrete fact after the opening question")
     if not scenes[-1]["narration"].endswith("?"):
         raise ValueError("Finish on a viewer question")
     data["script"] = " ".join(x["narration"] for x in scenes)
@@ -123,3 +126,46 @@ def prepare(data, fact, revisit=False):
     data["category"] = fact["category"]
     data["topic_id"] = fact["id"]
     return data
+
+
+# The spoken lines match the renderer: shots 3 and 7 compare the adjacent
+# illustrations, shot 5 is animated locally and shot 9 returns to shot 1.
+# First takes only. Revisited topics must be written from another perspective.
+FEATURES = {
+    'bridge-stripes': (
+        'Why the Navy Wanted Stripes on the Golden Gate Bridge',
+        'The Navy wanted ships to spot the bridge. Look at the same tower against the hillside and the open sky.',
+        '#GoldenGateBridge', '#Design',
+        [
+            ('A striped Golden Gate Bridge?', 'A visibly miniature architectural study on a wooden workbench. A model Golden Gate Bridge tower with bold black and yellow stripes on a small plinth, unfinished wooden surroundings. Only a proposal model, never a real striped bridge.'),
+            ('The Navy proposed stripes. They never made it onto the bridge.', 'A real International Orange Golden Gate Bridge tower in daylight. Its lower half against warm russet hills and upper half against clear blue sky. Show one continuous tower centered in frame, not two views.'),
+            ('They wanted ships to spot it easily.', 'Compare the real orange tower to the proposed striped model.'),
+            ('Picture the view from the deck of a ship.', 'View from ship deck through the actual orange Golden Gate Bridge, silver ship railing at bottom edge, immense steel roadway overhead, one orange tower to the left. No stripes.'),
+            ('Irving Morrow chose one color instead. International Orange.', 'Animate the transition from the proposed striped bridge to International Orange.'),
+            ('Against the hills, that orange echoes the warm landscape.', 'Telephoto ground view of the actual unstriped Golden Gate Bridge tower, deep orange steel in front of rust-colored warm hills. Tower centered against land, minimal sky.'),
+            ('Now move that same tower against water and sky.', 'Compare the tower against warm hills and against blue water.'),
+            ('Suddenly, the orange stands out to passing ships.', 'Offshore view of the unstriped Golden Gate Bridge, International Orange tower and cables silhouetted against blue sky above open blue water. A passing ship low in frame. No hills behind tower.'),
+            ('From the deck, would you pick stripes or orange?', 'Return to the proposal model on the workbench.'),
+        ]),
+    'titan-rain': (
+        'What Fills the Lakes on Saturn’s Moon Titan?',
+        'Titan has rain, rivers and seas. The liquid along its shores is very different from the water on Earth.',
+        '#Titan', '#Saturn',
+        [
+            ('What fills these lakes?', 'Scientific illustration of Titan. Oblique aerial close-up of a branching shoreline where a winding dark river opens into a still dark hydrocarbon lake, rust-colored ground, amber haze. No vegetation, blue water or buildings.'),
+            ('On Titan, those dark pools hold liquid hydrocarbons.', 'Scientific illustration of Titan from high above the ground, many irregular dark hydrocarbon lakes in muted ocher terrain, amber haze at distant horizon. No Earth features.'),
+            ('That winding line beside the lake is a river.', 'Compare the shape of the river to the wide lake basin.'),
+            ('You’re looking at Saturn’s largest moon, wrapped in a thick atmosphere.', 'Space illustration of Titan as a single ocher spherical moon, soft thick golden atmospheric rim lit against dark space. No additional planets or text.'),
+            ('Clouds form there, and rain falls from them.', 'Animate rain falling through amber haze into a pool of liquid hydrocarbons.'),
+            ('Follow a drop down to the surface.', 'Close scientific illustration at the shore of Titan. A few drops make delicate rings on a dark glassy pool of liquid hydrocarbons. Low amber light and bare ground, no blue water.'),
+            ('Those tiny ripples could fool you into thinking it’s water.', 'Compare the ripples with a broad hydrocarbon sea.'),
+            ('Titan’s seas contain methane and ethane in liquid form.', 'Low viewpoint along Titan’s broad dark hydrocarbon sea, bare rocky shoreline in foreground, distant horizon vanishing in thick amber haze. No blue sea or Earth features.'),
+            ('Can you trace the river all the way to the lake?', 'Return to the winding river mouth and dark lake.'),
+        ]),
+}
+
+
+def feature(topic_id):
+    title, description, tag, second_tag, lines = FEATURES[topic_id]
+    return dict(title=title, description=description, hashtags=['#Shorts', tag, second_tag],
+                scenes=[dict(narration=words, visual=visual) for words, visual in lines])

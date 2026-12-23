@@ -63,6 +63,29 @@ class ProductionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare(data, TOPICS[0])
 
+    def test_authored_first_take_matches_topic_without_writing_api(self):
+        import generate_short as g
+        from episodes import FEATURES
+        for key in FEATURES:
+            fact = next(f for f in TOPICS if f['id']==key)
+            with self.subTest(key), patch.object(g, 'CLIENT', Mock()) as api, patch.object(
+                    g, 'voice', return_value=35) as voice:
+                item, duration = g.generate_story_and_voice(fact)
+                self.assertEqual(item['topic_id'], key)
+                self.assertEqual(item['scenes'][0]['narration'], fact['hook'])
+                self.assertNotIn('?', item['scenes'][1]['narration'])
+                self.assertEqual(len(item['scenes']), 9)
+                self.assertGreater(len(item['script'].split()), 65)
+                self.assertLess(len(item['title']), 65)
+                api.responses.create.assert_not_called()
+                voice.assert_called_once()
+
+    def test_no_double_opening_question(self):
+        data = pilot()
+        data['scenes'][1]['narration']='Did you catch that?'
+        with self.assertRaises(ValueError):
+            prepare(data, TOPICS[0])
+
     def test_approved_shots_only(self):
         from itertools import combinations
         for selected in combinations(range(1,10), 3):
