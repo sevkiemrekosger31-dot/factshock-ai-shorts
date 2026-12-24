@@ -36,8 +36,10 @@
     "video_id": "4X-4jL_BtrA"
   },
   "51676246480": {
+    "publish_at": "2026-12-24T23:00:00Z",
     "slot": "2026-12-24-23",
-    "status": "pending",
-    "topic": "soda-bubbles"
+    "status": "scheduled",
+    "topic": "soda-bubbles",
+    "video_id": "AabJBShQudM"
   }
 }
