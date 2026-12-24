@@ -52,7 +52,10 @@ def load_history():
 def voice(item):
     if FISH_MODEL != 's3-pro-free':
         raise RuntimeError('Paid model disabled in this configuration')
-    cues = {0: '[curious] ', 7: '[emphasis] '}
+    # Same voice, speed and two cues. Stress the event and its decisive change.
+    lead = item['scenes'][0]['narration']
+    cues = {0: '[curious] ' if lead.endswith('?') else '[emphasis] ',
+            4: '[emphasis] '}
     spoken = ' '.join(cues.get(i, '') + s['narration'] for i,s in enumerate(item['scenes']))
     response = request_voice('https://api.fish.audio/v1/tts',
         headers={'Authorization': 'Bearer ' + os.environ['FISH_API_KEY'], 'Content-Type': 'application/json', 'model': FISH_MODEL},
@@ -77,9 +80,8 @@ def generate_story_and_voice(fact, revisit=False):
             elif fact['id'] == 'liberty-repair' and not revisit and not attempt:
                 data = pilot()
             else:
-                context = 'Use a new point of view and new evidence framing for this revisit.' if revisit else ''
                 result = CLIENT.responses.create(
-                    model=MODEL, input=prompt(fact, target, revision, context),
+                    model=MODEL, input=prompt(fact, target, revision, revisit),
                     text={'format': {'type': 'json_object'}}, max_output_tokens=2200)
                 data = json.loads(result.output_text)
             item = prepare(data, fact, revisit)
@@ -120,8 +122,8 @@ def make_images(prompts, fact):
     subject = ("Philadelphia Liberty Bell, USA. Plain historic American bronze bell, flared rim, "
                "two narrow horizontal bands, dark timber yoke. Keep surfaces plain without figure reliefs. "
                if first else f"Episode context only: {fact['fact'][:220]}. ")
-    style = ('Cinematic vertical documentary still. Distinct silhouette, rich realistic texture, '
-             'strong depth and natural directional light. One composition, subject centered '
+    style = ('Vertical documentary still. Show the event in progress, striking silhouette, '
+             'crisp texture, natural side light. One composition, main clue centered '
              'in middle 65 percent. No panels, labels, captions, logos, borders or maps. '
              'Peaceful, non-graphic, accurate. ')
     if fact['id']=='bridge-stripes':

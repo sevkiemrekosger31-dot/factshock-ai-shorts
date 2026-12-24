@@ -49,31 +49,34 @@ def pilot():
                 scenes=[dict(narration=n, visual=v) for n, v in pairs])
 
 
+def opening_lines(fact):
+    """Use the same lead for writing, duration edits and final narration."""
+    if fact.get('follow'):
+        return fact['hook'], fact['follow']
+    if fact['id'] in FEATURES:
+        return fact['hook'], FEATURES[fact['id']][4][1][0]
+    return (fact['hook'],)
+
+
 def prompt(fact, target, revision, revisit):
-    # The narrator and motion renderer use the same topic-specific cue.
     cue = fact['cue']
-    opening = ("Start with a different question in at most five words. Avoid: " if revisit
-               else "Start with this exact quick question: ") + fact['hook']
+    previous = opening_lines(fact)
+    if revisit:
+        opening = ('Choose a new angle on the evidence. Open with a different specific '
+                   'action, contrast or question in up to five words. Avoid: ' + ' '.join(previous))
+    else:
+        opening = 'Copy this narration exactly, one line per scene:\n' + '\n'.join(
+            f'{i}. {line}' for i,line in enumerate(previous,1))
     return f"""Write a US English micro-documentary as JSON with title, description, hashtags and scenes.
-A single narrator is talking to one friend. Use ONLY the factual notes below, including for metadata.
-Do not add names, dates, causes, universal claims, new numbers or medical advice. Do not speak production notes.
-Title under 65 characters. Name the specific subject and the change the viewer can see.
-Make the title understandable without the thumbnail. Never use generic hype or an unnamed "this".
-Two short sentences in description. Three relevant English hashtags including #Shorts.
-Write exactly {SCENES} scenes, each with two plain strings: narration and visual.
-Aim for {target} words total including the opening. Write numbers as spoken words. Use contractions and varied rhythm.
+Tell one friend something they can see. Use ONLY the supplied facts, including for metadata. No invented dates, names, mechanisms, universal claims or medical advice.
+Title under 65 characters. Name the subject and the unexpected event in plain words. No vague pronouns or hype. Two short description sentences. Three English hashtags including #Shorts.
+Exactly {SCENES} scenes, each with strings narration and visual. Aim for {target} words of speech including the opening. Vary rhythm. Spell out numbers, keep units. No direction tags.
 {opening}
-Make scene 1 show the exact object behind the question. Give a concrete answer in the first 15 words. Scene 2 shows the answer already in action. Name the subject by scene 2. Never repeat the opening or ask another question in scenes 2 through 8.
-Scene 3 compares the visible clues in shots 1 and 2. Scene 4 moves close enough to see what changes. Scene 5 is a local animation of "{cue}". Explain that exact change in simple English during this beat. Follow one object from cause through effect. Scene 6 shows its effect, scene 7 compares shots 6 and 8, and scene 8 explains the consequence. Use only supported causal links.
-Scene 9 returns to the opening image. Show what the viewer can now recognize there. End with a specific observation or an earned question about that detail. No vote, quiz, recap, or engagement bait.
-The full-screen illustrations will be shots 1, 2, 4, 6 and 8. Specify five unmistakably different compositions for those, each with a different action or scale. The other beats compare these shots in motion. Keep the subject scientifically credible. Never omit a measurement unit. No imperative inviting unsafe experiments.
-No channel intros, calls to like or subscribe, generic superlatives, rhetorical filler, or repeated facts.
-Keep each beat short, about 6 to 11 words after the opener. No direction tags. Use punctuation for breathing.
-Each visual is a self-contained English image prompt of at most 45 words. Name the subject in each one.
-Vary the framing across the shots: macro evidence, wide context, action, process detail, comparison, result.
-Use one image per scene. Never request labels, diagrams with text, maps, charts or collages. Keep continuity.
-Represent unseen processes as accurate scientific illustrations. No injuries or distress. No invented anatomy.
-{revisit}
+Scene 1 opens mid-event, with the surprising detail large and clear on mute. No establishing shot. Within 15 words the viewer hears a cause or contradiction. Scene 2 shows that clue in action. Identify the subject by scene 2. Never repeat the hook or ask another question in scenes 2-8.
+Scene 3 compares the visible evidence in shots 1 and 2. Scene 4 isolates the changing part. Scene 5 animates "{cue}" locally. Explain that movement in plain English as it happens. Scene 6 shows its effect. Scene 7 compares shots 6 and 8. Scene 8 gives a specific consequence. Follow one cause through each step.
+Scene 9 returns to the first image. Point out a detail the viewer can now explain. End with a complete observation or an earned question. No recap, CTA or cliffhanger.
+Give each beat one new clue in 6-11 words after the opener. Use natural punctuation. No filler, intros, generic invitations to look, repeated facts, unsafe experiments or production notes in speech.
+Each visual is a standalone English image prompt, up to 45 words. Name the subject. Shots 1, 2, 4, 6 and 8 are five distinct illustrations. Change scale or action while keeping the same subject. Other shots compare them in motion. One composition per image. No labels, maps, charts, collages or text. Illustrate invisible mechanisms accurately. No invented anatomy, injuries or distress.
 NOTES: {fact['fact']}
 {revision}"""
 
@@ -83,11 +86,12 @@ def prepare(data, fact, revisit=False):
     if not isinstance(scenes, list) or len(scenes) != SCENES:
         raise ValueError(f"Need exactly {SCENES} scenes")
     if revisit:
-        question = scenes[0]["narration"].strip()
-        if not question.endswith("?") or len(question.split()) > 5 or question.casefold() == fact["hook"].casefold():
-            raise ValueError("Use a fresh opening question, up to five words")
+        lead = " ".join(scenes[0]["narration"].split())
+        if len(lead.split()) > 5 or lead.casefold() == fact["hook"].casefold():
+            raise ValueError("Use a fresh opening action or question, up to five words")
     else:
-        scenes[0]["narration"] = fact["hook"]
+        for scene, lead in zip(scenes, opening_lines(fact)):
+            scene["narration"] = lead
     for index, scene in enumerate(scenes):
         for field in ("narration", "visual"):
             value = scene[field]
@@ -110,7 +114,7 @@ def prepare(data, fact, revisit=False):
         if len({s[key].casefold() for s in scenes}) != SCENES:
             raise ValueError("Repeated " + key)
     if "?" in scenes[1]["narration"]:
-        raise ValueError("Give the viewer a concrete fact after the opening question")
+        raise ValueError("Give the viewer a concrete fact after the opening line")
     if not scenes[-1]["narration"].endswith(("?", ".", "!")):
         raise ValueError("Finish with a complete thought about the opening detail")
     data["script"] = " ".join(x["narration"] for x in scenes)
@@ -165,64 +169,64 @@ FEATURES = {
             ('Back on the sand, the eye gives it away.', 'Return to the W-shaped pupil against the pale seafloor.'),
         ]),
     'marble-line': (
-        'Why the Washington Monument Changes Color Partway Up',
-        'A color change marks a long pause in construction. Look closely at the stone along the seam.',
+        'Where the Money Ran Out on the Washington Monument',
+        'Find the point where the tower changes color. A closer look reveals a third kind of stone.',
         '#WashingtonMonument', '#Architecture',
         [
-            ('Why does the marble change?', 'A close view of the Washington Monument in DC where the two large areas of subtly different off-white marble meet. Horizontal boundary centered, clear mortar joints, no painted stripe.'),
-            ('That line on the Washington Monument marks a construction break.', 'Telephoto view of the full Washington Monument obelisk in Washington DC against clear sky. Subtle color change about a third of the way up. Center the shaft.'),
-            ('Look how low it sits on the tower.', 'Compare the marble boundary to the full height.'),
-            ('In eighteen fifty-four, the money ran out. Work stopped.', 'Mid nineteenth century Washington DC historical reconstruction. Flat-topped unfinished Washington Monument only about one third of its final height in an open field. No pyramid cap.'),
-            ('Years later, construction resumed with marble from another quarry.', 'Build the upper portion of the obelisk above the original section.'),
-            ('That stone went into the upper two thirds.', 'View from below looking up the finished Washington Monument in DC. Show the smooth pale blocks of the upper section and the pyramid cap.'),
-            ('At first, the two sections looked remarkably similar.', 'Compare the pale stone at the top with a close view at the join.'),
-            ('Today you can even spot a third marble at the join.', 'Raking light close-up of the Washington Monument marble at the construction boundary, including a narrow intermediate band with a slightly different tone. Restrained natural color.'),
-            ('A long pause, written right across the stone.', 'Return to the subtle seam across the shaft.'),
+            ('The money ran out here.', 'Washington Monument in Washington DC in strong side light. Show the obelisk clearly, with the subtle horizontal change from warmer to paler marble a third of the way up. Slight low angle, blue sky. No artificial stripe.'),
+            ('Builders stopped work on the Washington Monument in eighteen fifty-four.', 'Historical reconstruction of the unfinished Washington Monument in Washington DC in the mid nineteenth century. A short broad square marble stump, flat top, about a third of its eventual height, open field. No cap, dome, modern skyline or scaffolding.'),
+            ('That flat top lines up with the color change.', 'Compare the truncated shaft with the horizontal change in marble on the completed tower.'),
+            ('For years, that was the entire monument.', 'Ground-level historical reconstruction of the unfinished flat-topped, short Washington Monument in an open field. Distant period wagon for scale. Pale marble masonry and a bare level top against empty sky.'),
+            ('When work resumed, the builders got marble from another quarry.', 'Build the upper two thirds of the Washington Monument, retaining the seam.'),
+            ('At first, the two stones looked almost identical.', 'Close view of two tightly laid courses of clean, freshly quarried pale marble blocks of the Washington Monument in the 1880s. Matching pale tones, oblique late afternoon light.'),
+            ('Then wind and rain weathered them differently.', 'Compare the original pale surfaces with the weathered transition today.'),
+            ('Look between the two colors. There’s a third kind of marble.', 'Close-up of the construction junction of the Washington Monument today. Show two main areas of slightly different pale marble separated by a narrow course of intermediate tone in the middle. No painted markings.'),
+            ('Now you can see exactly where the money ran out.', 'Return to the complete obelisk with the change in stone visible.'),
         ]),
     'soda-bubbles': (
-        'Why Soda Starts Fizzing When You Open It',
-        'The gas is already inside. Watch what happens when the pressure drops.',
+        'Why One Soda Can Sprays and Another Just Hisses',
+        'Two cans open. Look inside the one that sprays to see what shaking changed.',
         '#Carbonation', '#EverydayScience',
         [
-            ('Why does soda fizz?', 'Macro shot of bright amber soda fizzing at the opening of a freshly opened unbranded silver can. Backlight catches the fine bubbles.'),
-            ('Those bubbles are carbon dioxide that was dissolved in the soda.', 'Underwater macro of tiny rising carbon dioxide bubbles in translucent golden soda. One crisp bubble in the center, backlit.'),
-            ('The gas was there before you saw a single bubble.', 'Compare the fizz at the opening with individual bubbles.'),
-            ('Cold soda can hold extra gas under pressure.', 'An unopened chilled aluminum soda can with an intact silver pull tab and condensation, looking down at the sealed lid.'),
-            ('The tab opens. Pressure drops and bubbles grow.', 'Section of a can opening and bubbles expanding in the drink.'),
-            ('In a shaken can, soda can spray over the rim.', 'A previously shaken unbranded silver soda can with golden foam spraying from its open tab in a dark studio. No people.'),
-            ('Look at all the foam packed into that opening.', 'Compare the vigorous spray with the dense foam at the rim.'),
-            ('Bubbles left by shaking expand fast enough to push liquid out.', 'Extreme macro at the rim of an open silver soda can. A thick mass of glistening bubbles lifts amber liquid over the rim.'),
-            ('Even a quiet fizz starts with that drop in pressure.', 'The original gentle fizz at the opening.'),
+            ('Same soda. One erupts.', 'Freeze a golden fountain of soda bursting from the lifted tab of a plain silver can at the instant it opens. Bright amber beads and foam against a dark petrol background. Close, dramatic rim light. No labels.'),
+            ('Shaking left tiny bubbles clinging to the can’s walls.', 'Scientific macro cutaway through amber soda showing pinhead gas bubbles attached to the silvery inner wall of an aluminum can beneath the liquid surface. Warm highlights against dark teal.'),
+            ('Those little pockets of gas started the whole spray.', 'Compare the tiny trapped bubbles with the burst at the rim.'),
+            ('Inside the sealed can, pressure keeps them small.', 'Side cutaway of a sealed silver aluminum soda can showing a closed ring pull, a narrow air gap and amber liquid with tiny attached bubbles on the wall. No jets or spray.'),
+            ('The tab opens. Pressure drops. Those bubbles swell.', 'Show the pull tab lifting as the bubbles grow in the cutaway.'),
+            ('More carbon dioxide escapes the liquid and fills those bubbles.', 'Extreme close-up of transparent gas bubbles growing together just beneath the surface of amber soda. Golden reflections, silvery interior of a can.'),
+            ('Now the expanding bubbles crowd the liquid upward.', 'Compare a cluster of bubbles under the surface with the foam at the opening.'),
+            ('The only way out is through that tiny opening.', 'Very low macro angle close to the silver rim of an open soda can. Froth spills through the tab opening, droplets frozen in the air. Unbranded.'),
+            ('The bubbles push the soda right out with them.', 'Return to the jet of soda and find the bubbles in the spray.'),
         ]),
     'goosebumps': (
-        'The Tiny Muscles That Give You Goosebumps',
-        'A hair stands up and the skin puckers. Look just below the surface to see what pulls it.',
+        'The Tiny Muscle Behind Every Goosebump',
+        'Watch one hair rise in the cold. The little bump underneath it is the clue.',
         '#Goosebumps', '#HumanBody',
         [
-            ('What lifts these hairs?', 'Macro of fine hairs standing upright on a healthy adult forearm with natural subtle goosebumps. Soft cold daylight and raking shadows.'),
-            ('Tiny muscles in your skin pull them upright.', 'Clean educational cutaway illustration of a hair growing out of a single follicle in healthy skin. A fine oblique muscle band joins the side of the follicle to the upper dermis.'),
-            ('Each little bump has a connection beneath the surface.', 'Compare the skin texture and the follicle just below.'),
-            ('Cold can trigger the muscle attached to a hair follicle.', 'Close cutaway medical illustration focused on the slender arrector pili muscle angled from a tilted hair follicle to the upper dermis, simple neutral background.'),
-            ('As it contracts, the hair tilts up and the skin puckers.', 'Animate a hair rotating upright as the skin puckers.'),
-            ('Now picture that happening across a coat of fur.', 'Macro of a thick healthy mammal winter coat. Raking side light across lifted fur, individual guard hairs visible.'),
-            ('Compare that thick fur with the fine hairs on your arm.', 'Contrast raised fur and fine hairs in daylight.'),
-            ('Raised fur traps insulating air. We have much less body hair.', 'Soft side view of a healthy human forearm with fine sparse upright hairs in cool daylight, dark background.'),
-            ('Yet our skin still gives us goosebumps.', 'Return to a single cluster of tiny goosebumps.'),
+            ('Each goosebump hides a muscle.', 'Extreme side-lit macro of a healthy adult forearm in cool daylight. One upright fine hair and the small raised bump at its base in centered crisp focus. A field of other goosebumps recedes softly.'),
+            ('When you get cold, it pulls one hair upright.', 'Clean educational skin cross-section centered on a single angled hair follicle, a tiny oblique arrector pili muscle attached to the follicle, and an upright hair. No cut, labels or arrows.'),
+            ('Look where that hair comes through your skin.', 'Compare the upright hair at the surface with the same follicle underneath.'),
+            ('The muscle attaches to the side of the follicle.', 'Detailed scientific macro of the small oblique arrector pili muscle extending from one tilted hair follicle to the upper dermis. Intact healthy skin, clean educational illustration.'),
+            ('The muscle contracts. The hair stands up, lifting the skin.', 'Animate the hair rotating up as the follicle pulls the skin into a bump.'),
+            ('On a furry animal, that lifts an entire coat.', 'Close side profile of dense winter fur on a wild fox standing in a snowy field, guard hairs raised, warm rim lighting along its back.'),
+            ('Air trapped in the fur helps keep it warm.', 'Show the air spaces in lifted fur beside sparse human arm hair.'),
+            ('Your arm has far less hair to trap that air.', 'Tight side view of fine, sparse hairs standing on a healthy adult forearm against a soft blue background. Strong rim light.'),
+            ('You can still see the pull in every bump.', 'Return to the original bump with the upright hair in close focus.'),
         ]),
     'sailing-rocks': (
-        'What Pushes Rocks Across Death Valley?',
-        'A moving sheet of ice can leave a trail in the desert. Follow the path back to the rock.',
+        'How Rocks Leave Matching Tracks in Death Valley',
+        'Two rocks leave parallel tracks across a dry lake bed. A winter observation revealed what pushed them together.',
         '#DeathValley', '#Geology',
         [
-            ('Who dragged these rocks?', 'Racetrack Playa, Death Valley. A dark rock at the exact end of a long narrow furrow in pale dry cracked mud. High oblique shot, trail extending into distance.'),
-            ('In Death Valley, one answer is a sheet of ice.', 'Winter reconstruction at Racetrack Playa. A broad panel of paper-thin floating ice touching a protruding brown rock in a very shallow pond. Low desert hills.'),
-            ('The trail can outlast the ice that made it.', 'Compare the dry trail with the floating ice edge.'),
-            ('On rare winter nights, shallow water freezes around the stones.', 'Quiet oblique winter view over the Racetrack Playa under a cold dawn sky. A thin unbroken ice surface surrounds protruding stones, no snow.'),
-            ('Light winds push the broken ice against the stones.', 'Show floating ice pushing against a stone resting on soft mud.'),
-            ('The push comes from the side, right at the waterline.', 'Close side view of a broad sheet of very thin translucent ice meeting the side of a small rough stone resting on mud in shallow water at Racetrack Playa.'),
-            ('The rock slides through soft mud, carving a track.', 'Compare the stone in the wet playa to its dried track.'),
-            ('Nearby stones can move together, leaving parallel trails.', 'Elevated view across dry Racetrack Playa. Two rough stones with separate long parallel furrows behind them in warm pale cracked mud.'),
-            ('When the pond dries, only the tracks tell the story.', 'Return to the single dry furrow ending at a stone.'),
+            ('These rocks moved in sync.', 'High oblique aerial view at Racetrack Playa, Death Valley. Two isolated dark rocks at the near ends of separate long, parallel furrows in pale cracked mud. Both tracks curve gently in the same direction. No footprints, people, cars or tire marks.'),
+            ('In Death Valley, one ice sheet can push them together.', 'Winter reconstruction at Racetrack Playa, Death Valley. A single thin translucent ice sheet in a shallow pond touches two dark stones on soft mud. Both protrude above the water. Empty hills behind.'),
+            ('The dry lake bed hides a clue about winter.', 'Compare the two dry trails with the single floating sheet touching both stones.'),
+            ('A shallow winter pond freezes. Then sunlight cracks the ice.', 'Low dawn view of protruding stones in a thin glassy frozen pond at Racetrack Playa. Desert hills, cold blue light. No deep snow or glaciers.'),
+            ('A breeze pushes broken ice against the rocks.', 'Animate floating ice pressing sideways against the stone, then sliding it across soft mud.'),
+            ('They creep just a few meters a minute.', 'Side view of a dark rock protruding through shallow water. A thin floating edge of broken ice touches its side. A fresh furrow cuts into soft mud beneath clear water.'),
+            ('Each stone cuts a groove through the mud.', 'Compare a groove forming underwater to the long parallel trails left in dry mud.'),
+            ('The water dries up. The grooves stay behind.', 'Low view down two long parallel tracks on the dry floor of Racetrack Playa. Each ends at a separate dark rock in the middle distance. No vehicle tracks.'),
+            ('Now follow those two tracks. They run side by side.', 'Return to the paired arcs in the dry lake bed.'),
         ]),
     'titan-rain': (
         'What Fills the Lakes on Saturn’s Moon Titan?',

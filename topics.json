@@ -27,16 +27,16 @@
     "id": "marble-line",
     "cue": "Different stone",
     "category": "america",
-    "hook": "Why does the marble change?",
-    "fact": "A stripe across the Washington Monument records a long construction break. Money ran out in eighteen fifty four. When construction resumed, the upper two thirds used marble from another quarry. The two sections looked similar at first. A third type of marble is visible at their boundary.",
+    "hook": "The money ran out here.",
+    "fact": "The Washington Monument stood unfinished when the builders ran out of money in 1854. Work later resumed with marble from another quarry. The upper and lower sections initially looked alike, then weathered differently in rain and wind. A third kind of marble can be seen at the join.",
     "source": "https://www.nps.gov/wamo/faqs.htm"
   },
   {
     "id": "sailing-rocks",
     "cue": "Drifting ice",
     "category": "america",
-    "hook": "Who dragged these rocks?",
-    "fact": "At Racetrack Playa in Death Valley, stones can stay still for years. On rare wet winter days thin floating ice breaks into sheets. Wind pushes these panels against rocks, sliding them on mud. Drying exposes long parallel tracks.",
+    "hook": "These rocks moved in sync.",
+    "fact": "At Racetrack Playa in Death Valley, scientists observed thin sheets of floating ice pushing rocks across mud. Winter nights freeze a shallow pond. Sunlight breaks the ice into panels. Light winds drive them against stones, which slide only a few meters per minute and can leave parallel trails. The water and ice eventually vanish.",
     "source": "https://scripps.ucsd.edu/news/mystery-solved-sailing-stones-death-valley-seen-action-first-time"
   },
   {
@@ -44,6 +44,7 @@
     "cue": "Brittle quartz",
     "category": "america",
     "hook": "Who sawed these logs?",
+    "follow": "Those clean cuts are cracks in solid stone.",
     "fact": "Arizona's Petrified Forest contains fossil logs rich in brittle quartz. While still buried they cracked as the Colorado Plateau rose. Clean fractures can look like evenly spaced saw cuts across stone trunks.",
     "source": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm"
   },
@@ -51,7 +52,8 @@
     "id": "white-dunes",
     "cue": "Gypsum grains",
     "category": "america",
-    "hook": "Snow in this desert?",
+    "hook": "Snow in New Mexico?",
+    "follow": "Those white dunes are made of a mineral called gypsum.",
     "fact": "At White Sands in New Mexico mineral-rich water gathers in Lake Lucero. Gypsum crystallizes as water evaporates. Wind and water break crystals into pale sand. Wind stacks the grains into white dunes.",
     "source": "https://www.nps.gov/whsa/learn/geology-of-white-sands.htm"
   },
@@ -59,7 +61,8 @@
     "id": "arch-tram",
     "cue": "Upright capsules",
     "category": "america",
-    "hook": "Would you ride inside?",
+    "hook": "There's a train inside.",
+    "follow": "Eight capsules climb the curve of the Gateway Arch.",
     "fact": "The Gateway Arch in St Louis has trams inside its curved legs. A train has eight capsules with five seats each. Cables and counterweights move the train. Capsules rotate relative to the track to keep riders upright.",
     "source": "https://home.nps.gov/jeff/planyourvisit/dick-bowser.htm"
   },
@@ -67,7 +70,8 @@
     "id": "crater-basin",
     "cue": "A collapsing summit",
     "category": "america",
-    "hook": "Where did the mountain go?",
+    "hook": "A mountain stood right here.",
+    "follow": "Its summit collapsed where Oregon's Crater Lake sits today.",
     "fact": "After enormous eruptions, Mount Mazama collapsed inward in Oregon. The basin was about five to six miles across. Wizard Island began forming before rain and snow filled the depression that now holds Crater Lake.",
     "source": "https://www.nps.gov/crla/learn/nature/crater-lake.htm"
   },
@@ -75,7 +79,8 @@
     "id": "mammoth-passages",
     "cue": "Water in cracks",
     "category": "america",
-    "hook": "What carved this maze?",
+    "hook": "Rain carved this maze.",
+    "follow": "Water seeps into Kentucky limestone and slowly dissolves it.",
     "fact": "In Kentucky, rain picks up carbon dioxide as it passes through soil. Slightly acidic water follows cracks between layers of limestone. It dissolves rock and gradually opens passages in Mammoth Cave.",
     "source": "https://www.nps.gov/maca/learn/nature/how-mammoth-cave-formed.htm"
   },
@@ -83,7 +88,8 @@
     "id": "bryce-towers",
     "cue": "Expanding ice",
     "category": "america",
-    "hook": "Ice carved these towers?",
+    "hook": "Ice split this stone wall.",
+    "follow": "At Bryce Canyon, freezing water pries cracks farther apart.",
     "fact": "Bryce Canyon's thin stone spires are hoodoos. Water enters fractures and expands when it freezes. Repeated freezing forces cracks wider. Rain also shapes the rock as walls break into individual pillars.",
     "source": "https://www.nps.gov/brca/learn/nature/hoodoos.htm"
   },
@@ -91,7 +97,8 @@
     "id": "geyser-steam",
     "cue": "Expanding steam",
     "category": "america",
-    "hook": "What launches this water?",
+    "hook": "Steam launches this fountain.",
+    "follow": "Underground pressure keeps much of Yellowstone's hot water from boiling.",
     "fact": "In a Yellowstone geyser hot water rises underground. Pressure keeps much of the water from boiling. Expanding steam pushes water out, pressure drops and more water flashes to steam, driving an eruption.",
     "source": "https://home.nps.gov/features/yell/ofvec/exhibits/treasures/thermals/geysers/geyser2.htm"
   },
@@ -99,7 +106,8 @@
     "id": "dam-cooling",
     "cue": "Cooling pipes",
     "category": "america",
-    "hook": "Pipes inside Hoover Dam?",
+    "hook": "Hoover Dam needed cooling.",
+    "follow": "Engineers ran cold water through pipes inside the setting concrete.",
     "fact": "Concrete warms as it sets. Engineers built Hoover Dam in blocks. They embedded about five hundred ninety miles of pipe loops, passing cooled water through them to draw heat out from inside the concrete.",
     "source": "https://www.nps.gov/articles/nevada-and-arizona-hoover-dam.htm"
   },
@@ -107,7 +115,8 @@
     "id": "sandstone-window",
     "cue": "Widening cracks",
     "category": "america",
-    "hook": "What opened this window?",
+    "hook": "This window started as cracks.",
+    "follow": "In Utah, weather widened fractures in brittle sandstone.",
     "fact": "At Arches National Park in Utah, rock folded over buried salt. Parallel cracks split brittle sandstone. Weathering widened the cracks, leaving fins. Openings in those thin walls can develop into arches.",
     "source": "https://www.nps.gov/articles/nps-geodiversity-atlas-arches-national-park-utah.htm"
   },
@@ -115,7 +124,8 @@
     "id": "reversing-dunes",
     "cue": "Opposing winds",
     "category": "america",
-    "hook": "Can dunes change direction?",
+    "hook": "This dune goes into reverse.",
+    "follow": "Storm winds can push its crest back the other way.",
     "fact": "At Great Sand Dunes in Colorado southwest winds usually drive sand toward the mountains. Storm winds coming off the mountains can reverse the top edge. The opposing winds build sharp crests on reversing dunes.",
     "source": "https://www.nps.gov/grsa/learn/nature/dune-types.htm"
   },
@@ -123,7 +133,8 @@
     "id": "devils-columns",
     "cue": "Cooling rock",
     "category": "america",
-    "hook": "Who cut these columns?",
+    "hook": "Who cut these stone columns?",
+    "follow": "At Devils Tower, cooling rock shrank and split apart.",
     "fact": "At Devils Tower in Wyoming, hot igneous rock contracted while cooling. Cracks divided the mass into neighboring columns. Their long edges look regular, but those natural columns have different numbers of sides.",
     "source": "https://irma.nps.gov/DataStore/FileSource/Get/104766?filename=Effinger1934_GeologyDevilsTower.pdf#page=14"
   },
@@ -131,7 +142,8 @@
     "id": "rainier-ice",
     "cue": "Ice in the crater",
     "category": "america",
-    "hook": "Ice inside a volcano?",
+    "hook": "This volcano holds a glacier.",
+    "follow": "Ice fills the summit crater of Mount Rainier.",
     "fact": "Mount Rainier in Washington is a volcano. Glacial ice fills its summit crater. Glaciers spread down its sides in different directions. Many feed rivers that flow away from the mountain.",
     "source": "https://www.nps.gov/mora/planyourvisit/park-brochure.htm/index.htm"
   },
@@ -139,7 +151,8 @@
     "id": "rushmore-workers",
     "cue": "Nearly 400 workers",
     "category": "america",
-    "hook": "How many built Rushmore?",
+    "hook": "Who carved those giant faces?",
+    "follow": "Nearly four hundred people helped create Mount Rushmore.",
     "fact": "Nearly four hundred people helped create Mount Rushmore. The tools for removing most of the mountain rock were different from fine sculpting tools. Dynamite accounted for about ninety percent of carving. Discuss historical scale only. No blasts or methods.",
     "source": "https://www.nps.gov/moru/learn/kidsyouth/student-guide.htm"
   },
@@ -163,15 +176,16 @@
     "id": "goosebumps",
     "cue": "Hairs rise",
     "category": "body",
-    "hook": "What lifts these hairs?",
-    "fact": "Cold can trigger tiny muscles attached to hair follicles. They pull the hairs upright and the skin puckers. In furry animals raised fur holds insulating air. Humans still have the response with far less body hair.",
-    "source": "https://www.nih.gov/news-events/nih-research-matters/what-goosebumps-are"
+    "hook": "Each goosebump hides a muscle.",
+    "fact": "Cold can activate tiny muscles attached to hair follicles. Contraction pulls each hair upright and raises a bump in the skin. In furry animals raised hair traps insulating air. Humans have less body hair but still get goosebumps.",
+    "source": "https://health.clevelandclinic.org/why-do-you-get-goosebumps"
   },
   {
     "id": "flavor-smell",
     "cue": "Aromas rise",
     "category": "body",
-    "hook": "Can your nose taste?",
+    "hook": "Can a cold change dinner?",
+    "follow": "A blocked nose can keep aromas from getting through.",
     "fact": "Chewing releases aromas. They pass up a channel from the throat into the nose. Smell and taste work together to build flavor. With that route blocked, even familiar food can seem bland. Keep smell and taste distinct.",
     "source": "https://www.nidcd.nih.gov/sites/default/files/taste-disorders.pdf#page=2"
   },
@@ -179,7 +193,8 @@
     "id": "ear-balance",
     "cue": "Moving fluid",
     "category": "body",
-    "hook": "Ears sense turns too?",
+    "hook": "Your ears feel you turn.",
+    "follow": "Fluid shifts in tiny curved canals inside your head.",
     "fact": "Turning your head shifts fluid in the semicircular canals of the inner ear. Its movement bends a flexible structure and tiny sensory hairs. The resulting signals give the brain clues about rotation and balance.",
     "source": "https://www.nidcd.nih.gov/health/balance-disorders"
   },
@@ -187,7 +202,8 @@
     "id": "blink-tears",
     "cue": "A thin tear film",
     "category": "body",
-    "hook": "Tears without crying?",
+    "hook": "Tears help you see.",
+    "follow": "Each blink spreads a thin film across your eye.",
     "fact": "Glands above the eyes supply tears. Blinking spreads a thin film across the cornea, helping keep the surface smooth for clear vision. The fluid drains through small openings near the inner corners toward the nose.",
     "source": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/how-tears-work"
   },
@@ -195,7 +211,8 @@
     "id": "hearing-bones",
     "cue": "Three tiny bones",
     "category": "body",
-    "hook": "Bones carry sound?",
+    "hook": "You're hearing through three bones.",
+    "follow": "Your eardrum sets this tiny chain in motion.",
     "fact": "Sound vibrates the eardrum. Three tiny middle ear bones transmit and amplify the motion. Waves move through fluid in the cochlea where hair cells help turn movement into signals for the brain.",
     "source": "https://www.nidcd.nih.gov/health/how-do-we-hear"
   },
@@ -203,7 +220,8 @@
     "id": "shivering",
     "cue": "Muscle contractions",
     "category": "body",
-    "hook": "Why the sudden shaking?",
+    "hook": "Why shake in the cold?",
+    "follow": "Shivering muscles generate heat without taking a single step.",
     "fact": "Shivering consists of quick involuntary muscle contractions. Cold can set off this response. Muscle activity produces heat even when you stay in one place. Humans share this response with other mammals.",
     "source": "https://www.ncbi.nlm.nih.gov/mesh/68012768"
   },
@@ -211,7 +229,8 @@
     "id": "vocal-folds",
     "cue": "Vibrating folds",
     "category": "body",
-    "hook": "Where does sound start?",
+    "hook": "That breath just became sound.",
+    "follow": "Air from your lungs sets two folds vibrating.",
     "fact": "Two folds inside your larynx stay apart for ordinary breathing. When you voice a sound they come together and air from the lungs sets them vibrating. Airflow and motion turn a quiet breath into a voice.",
     "source": "https://www.nidcd.nih.gov/health/taking-care-your-voice"
   },
@@ -219,7 +238,8 @@
     "id": "enamel-strength",
     "cue": "A protective layer",
     "category": "body",
-    "hook": "Harder than your bones?",
+    "hook": "Your body's hardest substance?",
+    "follow": "Tooth enamel is the hardest substance in your body.",
     "fact": "Enamel is the hardest substance in the human body. This thin translucent mineral layer covers the crown of each tooth and protects the dentin underneath. Most of the material is calcium salts.",
     "source": "https://www.ncbi.nlm.nih.gov/mesh/68003743"
   },
@@ -227,7 +247,8 @@
     "id": "kidney-filter",
     "cue": "Water returns",
     "category": "body",
-    "hook": "Why keep filtered water?",
+    "hook": "Where does filtered water go?",
+    "follow": "Most water they filter goes right back into your blood.",
     "fact": "Kidney filters pass water and small substances from blood into tubules. The tubules return most of that water and useful materials to the blood. Wastes and extra water leave as urine. Explain filtration followed by recovery, not two filters.",
     "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
   },
@@ -235,7 +256,8 @@
     "id": "saliva-function",
     "cue": "Moisture",
     "category": "body",
-    "hook": "Why wet every bite?",
+    "hook": "Digestion starts before you swallow.",
+    "follow": "Saliva gets to work while you're still chewing.",
     "fact": "Salivary glands supply moisture to food in your mouth. That makes it easier to chew and swallow, and saliva helps digestion. It helps you taste food and protects teeth between bites.",
     "source": "https://www.nidcr.nih.gov/health-info/saliva-salivary-gland-disorders"
   },
@@ -267,7 +289,8 @@
     "id": "flamingo-filter",
     "cue": "Food stays behind",
     "category": "animals",
-    "hook": "Eating upside down?",
+    "hook": "Flamingos eat upside down.",
+    "follow": "Water slips out sideways. Tiny shrimp stay in the bill.",
     "fact": "A flamingo turns its bill upside down in shallow water. Water and mud enter at the front and water leaves through the sides. Small plates inside filter out shrimp and other tiny animals for food.",
     "source": "https://animals.sandiegozoo.org/animals/flamingo"
   },
@@ -275,7 +298,8 @@
     "id": "wood-frog",
     "cue": "Partial freezing",
     "category": "animals",
-    "hook": "Frozen and still alive?",
+    "hook": "No heartbeat. Still alive?",
+    "follow": "A wood frog can survive partial freezing and a stopped heartbeat.",
     "fact": "In winter a wood frog can survive partial freezing. Breathing and heartbeat can stop temporarily. High glucose levels help protect its cells. The frog can resume activity after thawing. Show peaceful seasonal scenes.",
     "source": "https://www.nps.gov/mima/learn/nature/reptiles-and-amphibians.htm"
   },
@@ -283,7 +307,8 @@
     "id": "butterfly-feet",
     "cue": "Contact with a leaf",
     "category": "animals",
-    "hook": "Tasting with feet?",
+    "hook": "Butterflies taste with their feet.",
+    "follow": "A female tests leaves before laying her eggs.",
     "fact": "A butterfly standing on a leaf can sense chemicals with its feet. For a female looking for a place to lay eggs, that contact helps identify a suitable plant for the next generation.",
     "source": "https://www.si.edu/object/princeps-sammlung-exotischer-schmetterlinge%3Asilgoi_68308"
   },
@@ -291,7 +316,8 @@
     "id": "bat-echoes",
     "cue": "Returning echoes",
     "category": "animals",
-    "hook": "Can sound map darkness?",
+    "hook": "That echo came from dinner.",
+    "follow": "A flying bat can locate it by timing that echo.",
     "fact": "Many bats send out calls while flying. Sound reflects off nearby surfaces and insects. Timing and changes in the returning echoes help a bat navigate and locate food. Bats are not blind.",
     "source": "https://www.nps.gov/subjects/bats/echolocation.htm"
   },
@@ -299,7 +325,8 @@
     "id": "beaver-incisors",
     "cue": "Growth and wear",
     "category": "animals",
-    "hook": "Teeth that keep growing?",
+    "hook": "These teeth keep growing.",
+    "follow": "Chewing through wood wears a beaver's orange teeth down.",
     "fact": "Beavers have large orange front teeth that grow throughout life. Gnawing wood wears the teeth down. Cutting through trunks and branches helps balance that constant growth.",
     "source": "https://www.nps.gov/romo/learn/nature/beavers.htm"
   },
@@ -307,7 +334,8 @@
     "id": "sunstar-feet",
     "cue": "Tube feet",
     "category": "animals",
-    "hook": "Count those feet?",
+    "hook": "One animal. Thousands of feet.",
+    "follow": "A sunstar walks on tiny tubes beneath its arms.",
     "fact": "A deep sea sunstar has many arms. Under them, thousands of small tube feet work together to carry it along the seafloor. This mobile sea star searches for animals including mollusks and crustaceans.",
     "source": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/deep-sea-sunstar"
   },
@@ -315,7 +343,8 @@
     "id": "cleaner-fish",
     "cue": "Parasites removed",
     "category": "animals",
-    "hook": "A fish car wash?",
+    "hook": "One fish cleans another.",
+    "follow": "The tiny parasites it picks off become its lunch.",
     "fact": "A fish called the señorita lives among kelp. It picks small external parasites including copepods from the skin of other fish. One fish finds a meal while its visitor gets cleaned.",
     "source": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/senorita"
   },
@@ -323,7 +352,8 @@
     "id": "quiet-owl",
     "cue": "Soft fringes",
     "category": "animals",
-    "hook": "Hear those wings?",
+    "hook": "Why so little wing noise?",
+    "follow": "Soft fringes on an owl's feathers muffle each wingbeat.",
     "fact": "An owl can fly unusually quietly. Soft fringes at the tips of its flight feathers help muffle the sound of moving wings. Quiet flight helps it approach prey. Avoid claiming total silence for every owl.",
     "source": "https://qrius.si.edu/browse/object/10841623"
   },
@@ -331,7 +361,8 @@
     "id": "bubble-net",
     "cue": "A ring of bubbles",
     "category": "animals",
-    "hook": "A net of air?",
+    "hook": "Whales made this net.",
+    "follow": "They use rising bubbles to crowd fish together.",
     "fact": "Some humpback whales coordinate bubble net feeding. Rising bubbles help concentrate a school of fish. The whales can then take in many fish together. Show the formation from underwater and above without predation closeups.",
     "source": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-wonderful-whales"
   },
@@ -355,7 +386,8 @@
     "id": "saturn-hexagon",
     "cue": "Six-sided jet stream",
     "category": "space",
-    "hook": "Six corners on Saturn?",
+    "hook": "Saturn's wind turns six corners.",
+    "follow": "A jet stream traces a hexagon around the north pole.",
     "fact": "A jet stream around Saturn's north pole traces a giant hexagon. A hurricane-like vortex with an eye sits at the pole. Cassini captured the pattern from space. Distinguish the outer jet from the central vortex.",
     "source": "https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion/"
   },
@@ -363,7 +395,8 @@
     "id": "io-volcanoes",
     "cue": "Tidal flexing",
     "category": "space",
-    "hook": "Who heats this moon?",
+    "hook": "Who keeps squeezing this moon?",
+    "follow": "Jupiter and neighboring moons tug on Io, heating its interior.",
     "fact": "Io is pulled by Jupiter while Europa and Ganymede tug in a regular rhythm. Tidal flexing heats Io internally. Frequent volcanic deposits renew the surface so quickly that large impact craters are scarce.",
     "source": "https://science.nasa.gov/jupiter/jupiter-moons/io/"
   },
@@ -371,7 +404,8 @@
     "id": "eclipse-match",
     "cue": "Apparent size",
     "category": "space",
-    "hook": "How does it fit?",
+    "hook": "Sun and Moon. Same size?",
+    "follow": "The Sun's diameter is roughly four hundred times the Moon's.",
     "fact": "The Sun is roughly four hundred times the Moon's diameter but also about four hundred times farther away from Earth. Their apparent sizes can match. With the right alignment and distances the Moon can cover the bright solar disk.",
     "source": "https://science.nasa.gov/eclipses/geometry/"
   },
@@ -379,7 +413,8 @@
     "id": "phobos-orbit",
     "cue": "An inward spiral",
     "category": "space",
-    "hook": "Is Mars losing Phobos?",
+    "hook": "This moon is spiraling inward.",
+    "follow": "Phobos circles Mars about three times a day.",
     "fact": "Phobos circles Mars about three times a day and gradually spirals inward. In tens of millions of years the moon may collide with Mars or break apart into a ring. Both endings are possibilities.",
     "source": "https://science.nasa.gov/mars/moons/phobos/"
   },
@@ -387,7 +422,8 @@
     "id": "enceladus-spray",
     "cue": "Ice and vapor",
     "category": "space",
-    "hook": "An ocean spraying space?",
+    "hook": "An ocean sprays into space.",
+    "follow": "Jets pierce the frozen shell of Saturn's moon Enceladus.",
     "fact": "Enceladus orbits Saturn. Beneath its frozen surface lies a salty ocean. Jets release water vapor and ice grains into space, letting spacecraft sample material without drilling through the shell. No claim of life.",
     "source": "https://science.nasa.gov/saturn/moons/enceladus/"
   },
@@ -395,7 +431,8 @@
     "id": "uranus-tilt",
     "cue": "An extreme tilt",
     "category": "space",
-    "hook": "A planet spinning sideways?",
+    "hook": "This planet spins sideways.",
+    "follow": "The axis of Uranus tilts nearly ninety-eight degrees.",
     "fact": "The axis of Uranus tilts by nearly ninety eight degrees. Its trip around the Sun takes about eighty four Earth years. This extreme tilt gives its polar regions long stretches of sunlight and darkness.",
     "source": "https://science.nasa.gov/Uranus/facts/"
   },
@@ -403,7 +440,8 @@
     "id": "sunlight-delay",
     "cue": "About eight minutes",
     "category": "space",
-    "hook": "How old is daylight?",
+    "hook": "You're seeing the past.",
+    "follow": "This sunlight left the Sun about eight minutes ago.",
     "fact": "Sunlight travels an average of ninety three million miles between the Sun and Earth. That crossing takes about eight minutes. Sunlight falling on a window right now left the solar surface minutes earlier.",
     "source": "https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/"
   },
@@ -419,15 +457,16 @@
     "id": "soda-bubbles",
     "cue": "Pressure drops",
     "category": "everyday",
-    "hook": "Why does soda fizz?",
-    "fact": "Cold soda holds dissolved carbon dioxide under pressure. Opening the can lowers the pressure and gas comes out in bubbles. Shaking a can first can leave bubbles that expand quickly and push soda out.",
-    "source": "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/secret-science-stuff/soda-pop.html"
+    "hook": "Same soda. One erupts.",
+    "fact": "Shaking soda leaves tiny carbon dioxide bubbles inside the can, including on its walls. Opening it lowers the pressure. These bubbles expand rapidly as more carbon dioxide escapes from the drink. Growing bubbles can push liquid out of the opening.",
+    "source": "https://van.physics.illinois.edu/ask/listing/623"
   },
   {
     "id": "soap-colors",
     "cue": "Overlapping light",
     "category": "everyday",
-    "hook": "Paint inside a bubble?",
+    "hook": "No dye. All those colors.",
+    "follow": "Light bounces off both sides of this soap bubble.",
     "fact": "Light reflects from both sides of a thin soap film. The returning waves overlap and interfere. Different film thicknesses favor different colors so shifting thickness creates moving bands even without dye.",
     "source": "https://www.exploratorium.edu/exhibits/soap-film-painting"
   },
@@ -435,7 +474,8 @@
     "id": "bubble-round",
     "cue": "Surface tension",
     "category": "everyday",
-    "hook": "Why always round?",
+    "hook": "Square opening. Round bubble.",
+    "follow": "Surface tension pulls a free bubble toward a sphere.",
     "fact": "A free soap bubble traps a volume of air. Surface tension pulls the film toward the least area that can contain that volume. A sphere has that property even if the opening was a different shape. Ignore distortions from wind or gravity.",
     "source": "https://annex.exploratorium.edu/ronh/bubbles/shape_of_bubbles.html"
   },
@@ -443,7 +483,8 @@
     "id": "floating-ice",
     "cue": "More space",
     "category": "everyday",
-    "hook": "Why does ice float?",
+    "hook": "Why is ice bigger?",
+    "follow": "Water takes up more space when it freezes.",
     "fact": "Water expands as it freezes. The same mass occupies more space in ice so the solid is less dense than liquid water. That lets ice cubes float with only part sticking above the surface.",
     "source": "https://www.usgs.gov/water-science-school/science/water-density"
   },
@@ -451,7 +492,8 @@
     "id": "static-hair",
     "cue": "Opposite charges",
     "category": "everyday",
-    "hook": "Why follow the balloon?",
+    "hook": "These hairs repel each other.",
+    "follow": "Yet the same strands reach for the balloon.",
     "fact": "Rubbing a balloon against hair can move electrons onto the balloon. The balloon becomes negatively charged and the hairs are left positive. Opposite charges attract and similarly charged hairs repel each other.",
     "source": "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/experiments/great-electron-ripoff.html"
   },
@@ -459,7 +501,8 @@
     "id": "onion-tears",
     "cue": "Airborne irritant",
     "category": "everyday",
-    "hook": "Why tears over onions?",
+    "hook": "Why cry before a bite?",
+    "follow": "Cutting it releases an irritant that travels through the air.",
     "fact": "Cutting an onion breaks cells and brings compounds and enzymes together. A volatile irritant forms and travels through air to the eyes. Tear glands respond by producing tears. Explain without chemical names.",
     "source": "https://www.loc.gov/everyday-mysteries/categories/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/"
   },
@@ -467,7 +510,8 @@
     "id": "sky-colors",
     "cue": "Scattered light",
     "category": "everyday",
-    "hook": "Where does blue go?",
+    "hook": "Where did the blue go?",
+    "follow": "At sunset, sunlight travels through a longer stretch of air.",
     "fact": "Air scatters shorter blue wavelengths of sunlight more strongly. Scattered light gives clear daytime skies their blue appearance. At sunset the light crosses more air along its path and warmer colors can dominate.",
     "source": "https://science.nasa.gov/solar-system/moon/super-blood-moon-your-questions-answered/"
   },
@@ -475,7 +519,8 @@
     "id": "road-salt",
     "cue": "Lower freezing point",
     "category": "everyday",
-    "hook": "Why salt the street?",
+    "hook": "Same temperature. Only one freezes.",
+    "follow": "Salt can keep road water liquid when fresh water freezes.",
     "fact": "Dissolved salt lowers the freezing point of water. At some temperatures when fresh water would freeze, salty water can stay liquid. Road crews use this to limit ice buildup or help melt existing ice.",
     "source": "https://www.acs.org/content/dam/acsorg/education/resources/highschool/chemmatters/articlesbytopic/solutions/chemmatters-feb2006-salting-roads.pdf#page=2"
   }

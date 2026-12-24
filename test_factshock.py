@@ -96,6 +96,53 @@ class ProductionTests(unittest.TestCase):
                 api.responses.create.assert_not_called()
                 voice.assert_called_once()
 
+    def test_opening_is_kept_on_new_topics_and_duration_edits(self):
+        from episodes import opening_lines, prompt
+        for fact in TOPICS:
+            lead = opening_lines(fact)
+            with self.subTest(topic=fact['id']):
+                self.assertLessEqual(len(' '.join(lead).split()), 15)
+                for target, revision in [(75, ''), (68, 'Rewrite to 68 words')]:
+                    request = prompt(fact, target, revision, False)
+                    self.assertTrue(all(line in request for line in lead))
+                draft = pilot()
+                draft['scenes'][0]['narration'] = 'Did you know?'
+                ready = prepare(draft, fact)
+                self.assertEqual(tuple(s['narration'] for s in ready['scenes'][:len(lead)]), lead)
+                self.assertNotIn('Did you know?', ready['script'])
+
+    def test_new_angle_on_revisit_does_not_inherit_the_first_script(self):
+        from episodes import prompt
+        fact = next(f for f in TOPICS if f['id'] == 'flamingo-filter')
+        data = pilot()
+        data['scenes'][0]['narration'] = 'Water escapes sideways.'
+        data['scenes'][1]['narration'] = 'Inside a flamingo’s bill, tiny plates keep the shrimp.'
+        item = prepare(data, fact, True)
+        self.assertTrue(item['script'].startswith('Water escapes sideways. Inside a flamingo'))
+        self.assertNotIn('Copy this narration', prompt(fact, 75, '', True))
+        data['scenes'][0]['narration'] = fact['hook']
+        with self.assertRaises(ValueError):
+            prepare(data, fact, True)
+
+    def test_authored_lead_and_free_voice_survive_duration_rewrite(self):
+        import generate_short as g
+        from episodes import opening_lines
+        fact = next(f for f in TOPICS if f['id']=='marble-line')
+        with TemporaryDirectory() as tmp, patch.object(g, 'OUT', Path(tmp)), \
+             patch.object(g, 'CLIENT', Mock()) as client, patch.object(g,'request_voice') as narrate, \
+             patch.object(g, 'duration', side_effect=[41,35]), \
+             patch.dict('os.environ', FISH_API_KEY='test', FISH_VOICE_ID='test'):
+            narrate.return_value.content = b'fixture'
+            client.responses.create.return_value.output_text = json.dumps(pilot())
+            g.generate_story_and_voice(fact)
+            client.responses.create.assert_called_once()
+            self.assertEqual(narrate.call_count, 2)
+            for call in narrate.call_args_list:
+                self.assertEqual(call.kwargs['headers']['model'], 's3-pro-free')
+                self.assertTrue(call.kwargs['json']['text'].startswith('[emphasis] '+' '.join(opening_lines(fact))))
+            self.assertEqual(client.responses.create.call_args.kwargs['max_output_tokens'], 2200)
+            client.images.generate.assert_not_called()
+
     def test_no_double_opening_question(self):
         data = pilot()
         data['scenes'][1]['narration']='Did you catch that?'
