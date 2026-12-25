@@ -26,7 +26,7 @@ Python 3.11, Git, Node.js 22, `@napi-rs/canvas@0.1.100`, FFmpeg ve DejaVu yazı 
 - Secrets — `FISH_API_KEY`, `OPENAI_API_KEY`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`
 - Variables — `FISH_VOICE_ID`
 
-`fact_history.json` ve `.github/factshock_uploads.json` aynı commit ile kaydedilir. Durum önce `pending` olur, doğrulama tamamlanınca `video_id` ile birlikte herkese açık yüklemede `uploaded`, planlanan yayında `scheduled` ve `publish_at` saklanır. Yükleme sentetik medya olarak işaretlenir. Ses isteği yalnızca mevcut ücretsiz modelle, geçici hatalarda en çok üç kez gönderilir.
+`fact_history.json` ve `.github/factshock_uploads.json` aynı commit ile kaydedilir. Durum önce `pending` olur, doğrulama tamamlanınca `video_id` ile birlikte herkese açık yüklemede `uploaded`, planlanan yayında `scheduled` ve `publish_at` saklanır. Yükleme sentetik medya olarak işaretlenir. Her seslendirme için yalnızca mevcut ücretsiz modelle en fazla üç istek gönderilir. Fish Audio 400 veya 422 döndürürse bu sınır içinde aynı ses ve metinle bir kez vurgu etiketleri ve isteğe bağlı ayarlar olmadan denenir. İçerik, hesap veya ses erişimiyle ilgili engel saptanırsa işlem durur. Ses düzeltmesi senaryoyu yeniden üretmez.
 
 ## Yerel kontrol
 
