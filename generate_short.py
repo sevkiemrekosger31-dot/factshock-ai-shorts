@@ -58,6 +58,7 @@ def voice(item):
             4: '[emphasis] '}
     spoken = ' '.join(cues.get(i, '') + s['narration'] for i,s in enumerate(item['scenes']))
     response = request_voice('https://api.fish.audio/v1/tts',
+        plain_text=item['script'],
         headers={'Authorization': 'Bearer ' + os.environ['FISH_API_KEY'], 'Content-Type': 'application/json', 'model': FISH_MODEL},
         json={'text': spoken, 'reference_id': os.environ['FISH_VOICE_ID'], 'format': 'mp3',
               'mp3_bitrate': 192, 'normalize': True, 'prosody': {'speed': .95, 'volume': 0}},
