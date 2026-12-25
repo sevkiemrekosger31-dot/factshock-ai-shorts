@@ -49,8 +49,10 @@
     "video_id": "_WQ4bwCzpqw"
   },
   "51855673160": {
+    "publish_at": "2026-12-25T23:00:00Z",
     "slot": "2026-12-25-23",
-    "status": "pending",
-    "topic": "sailing-rocks"
+    "status": "scheduled",
+    "topic": "sailing-rocks",
+    "video_id": "foDklpLedSA"
   }
 }
