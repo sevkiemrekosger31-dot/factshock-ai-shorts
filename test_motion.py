@@ -70,7 +70,9 @@ for(const when of [.15,.5,.85]){
  for(let i=0;i<100;i++)assert.ok(actionPhase(i/100,anchor)<actionPhase((i+1)/100,anchor))
 }
 assert.equal(actionPhase(.45,null),.45);
-for(const id of ['cuttlefish-colors','titan-rain','marble-line','soda-bubbles','goosebumps','sailing-rocks']){
+for(const id of ['cuttlefish-colors','titan-rain','marble-line','soda-bubbles','goosebumps','sailing-rocks',
+                 'cold-can','loose-laces','cool-spoon','bent-straw','spinning-egg','drinking-straw',
+                 'microwave-plate','snack-flight','mirror-distance','touch-grid','quarter-edge','lcd-shades']){
  const still=u=>{draw.g.save();diagram(draw,id,5,u,5);draw.g.restore();return Buffer.from(cv.data())};
  const a=still(.01),b=still(.55);
  assert.ok(!a.equals(b),id);

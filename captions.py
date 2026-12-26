@@ -65,6 +65,18 @@ def norm(token):
 # Anchor the turning point in the drawing to the voice. Each value refers
 # to the matching stage of the illustration, not a fixed number of seconds.
 CUE_WORDS = {
+    'cold-can': ('form', .49),
+    'loose-laces': ('pull', .65),
+    'cool-spoon': ('faster', .54),
+    'bent-straw': ('bends', .46),
+    'spinning-egg': ('keeps', .42),
+    'drinking-straw': ('pushes', .48),
+    'microwave-plate': ('through', .53),
+    'snack-flight': ('expands', .5),
+    'mirror-distance': ('moves', .49),
+    'touch-grid': ('changes', .44),
+    'quarter-edge': ('sandwich', .45),
+    'lcd-shades': ('blocks', .52),
     'soda-bubbles': ('pressure', .32), 'goosebumps': ('up', .8),
     'cuttlefish-colors': ('shrink', .57), 'marble-line': ('resumed', .26),
     'sailing-rocks': ('against', .38), 'titan-rain': ('rain', .5),

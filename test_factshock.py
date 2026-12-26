@@ -19,20 +19,54 @@ class ProductionTests(unittest.TestCase):
                     for i,w in enumerate(words)]
 
     def test_rotation_survives_history_rollover(self):
-        self.assertEqual(len({f['id'] for f in TOPICS}), 60)
+        self.assertEqual(len({f['id'] for f in TOPICS}), 72)
         self.assertTrue(all(f['source'].startswith('https://') for f in TOPICS))
         past = ['legacy']*35
         ids, categories = [], []
         for _ in range(360):
             item = choose_fact(past)
             self.assertEqual(item, choose_fact(past))
-            self.assertNotIn(item['id'], past[-59:])
+            self.assertNotIn(item['id'], past[-71:])
             past = (past + [item['id']])[-200:]
             ids.append(item['id'])
             categories.append(item['category'])
-        self.assertEqual(len(set(ids[:60])), 60)
-        for i in range(0, len(categories), 20):
-            self.assertEqual(Counter(categories[i:i+20]), dict(america=6, body=4, animals=4, space=3, everyday=3))
+        self.assertEqual(len(set(ids[:72])), 72)
+        for i in range(0, len(categories), 24):
+            self.assertEqual(Counter(categories[i:i+24]), dict(america=6, body=4, animals=4, space=3, everyday=7))
+
+    def test_daily_window_balance_and_mixed_history(self):
+        from episodes import rotation, feature
+        catalogue = rotation()
+        self.assertEqual(len(catalogue),len(TOPICS))
+        for window in (catalogue[::2],catalogue[1::2]):
+            self.assertGreaterEqual(sum(t["category"]=="everyday" for t in window), 8)
+        recent = [t["id"] for t in catalogue][::-1]
+        for i in range(144):
+            pick = choose_fact(recent)
+            self.assertNotIn(pick["id"], recent[-71:])
+            recent = (recent + [pick["id"]])[-200:]
+        fact = next(t for t in catalogue if t["id"]=="cold-can")
+        self.assertEqual(choose_fact(["flamingo-filter"]),fact)
+        copy = feature(fact["id"])
+        copy["scenes"][0]["narration"]="Another drop?"
+        with self.assertRaises(ValueError):
+            prepare(copy,fact,True)
+
+    def test_everyday_first_takes_fit_captions_and_show_the_right_action(self):
+        from episodes import FEATURES, feature
+        ready = [f for f in TOPICS if f["category"] == "everyday" and f["id"] in FEATURES
+                 and f["id"] != "soda-bubbles"]
+        self.assertGreaterEqual(len(ready),12)
+        for fact in ready:
+            with self.subTest(topic=fact["id"]), TemporaryDirectory() as tmp:
+                item = prepare(feature(fact["id"]), fact)
+                words = item["script"].split()
+                raw = [dict(word=w, start=35*i/len(words), end=35*(i+1)/len(words))
+                       for i,w in enumerate(words)]
+                captions.write_captions(Path(tmp),item,raw,35)
+                self.assertAlmostEqual(sum(item["scene_lengths"]), 35)
+                self.assertIn("action",item)
+                self.assertEqual(item["scenes"][1]["narration"],fact["follow"])
 
     def test_missing_words_and_ending(self):
         raw = [w for i,w in enumerate(self.raw[:-10]) if i not in {2,3,13}]

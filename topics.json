@@ -184,8 +184,8 @@
     "id": "flavor-smell",
     "cue": "Aromas rise",
     "category": "body",
-    "hook": "Can a cold change dinner?",
-    "follow": "A blocked nose can keep aromas from getting through.",
+    "hook": "Why's dinner suddenly bland?",
+    "follow": "A stuffy nose can block the aromas released while chewing.",
     "fact": "Chewing releases aromas. They pass up a channel from the throat into the nose. Smell and taste work together to build flavor. With that route blocked, even familiar food can seem bland. Keep smell and taste distinct.",
     "source": "https://www.nidcd.nih.gov/sites/default/files/taste-disorders.pdf#page=2"
   },
@@ -193,8 +193,8 @@
     "id": "ear-balance",
     "cue": "Moving fluid",
     "category": "body",
-    "hook": "Your ears feel you turn.",
-    "follow": "Fluid shifts in tiny curved canals inside your head.",
+    "hook": "You turn. Fluid shifts.",
+    "follow": "Inside your ears, that movement signals which way you turned.",
     "fact": "Turning your head shifts fluid in the semicircular canals of the inner ear. Its movement bends a flexible structure and tiny sensory hairs. The resulting signals give the brain clues about rotation and balance.",
     "source": "https://www.nidcd.nih.gov/health/balance-disorders"
   },
@@ -202,8 +202,8 @@
     "id": "blink-tears",
     "cue": "A thin tear film",
     "category": "body",
-    "hook": "Tears help you see.",
-    "follow": "Each blink spreads a thin film across your eye.",
+    "hook": "One blink. A fresh coat.",
+    "follow": "Tears spread across your eye to keep it smooth.",
     "fact": "Glands above the eyes supply tears. Blinking spreads a thin film across the cornea, helping keep the surface smooth for clear vision. The fluid drains through small openings near the inner corners toward the nose.",
     "source": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/how-tears-work"
   },
@@ -211,8 +211,8 @@
     "id": "hearing-bones",
     "cue": "Three tiny bones",
     "category": "body",
-    "hook": "You're hearing through three bones.",
-    "follow": "Your eardrum sets this tiny chain in motion.",
+    "hook": "Did you hear that knock?",
+    "follow": "Three tiny bones passed the vibration through your ear.",
     "fact": "Sound vibrates the eardrum. Three tiny middle ear bones transmit and amplify the motion. Waves move through fluid in the cochlea where hair cells help turn movement into signals for the brain.",
     "source": "https://www.nidcd.nih.gov/health/how-do-we-hear"
   },
@@ -220,8 +220,8 @@
     "id": "shivering",
     "cue": "Muscle contractions",
     "category": "body",
-    "hook": "Why shake in the cold?",
-    "follow": "Shivering muscles generate heat without taking a single step.",
+    "hook": "Standing still, yet shaking?",
+    "follow": "Those quick muscle contractions generate heat in the cold.",
     "fact": "Shivering consists of quick involuntary muscle contractions. Cold can set off this response. Muscle activity produces heat even when you stay in one place. Humans share this response with other mammals.",
     "source": "https://www.ncbi.nlm.nih.gov/mesh/68012768"
   },
@@ -229,8 +229,8 @@
     "id": "vocal-folds",
     "cue": "Vibrating folds",
     "category": "body",
-    "hook": "That breath just became sound.",
-    "follow": "Air from your lungs sets two folds vibrating.",
+    "hook": "Hum for a second.",
+    "follow": "Your breath just set two tiny folds vibrating.",
     "fact": "Two folds inside your larynx stay apart for ordinary breathing. When you voice a sound they come together and air from the lungs sets them vibrating. Airflow and motion turn a quiet breath into a voice.",
     "source": "https://www.nidcd.nih.gov/health/taking-care-your-voice"
   },
@@ -256,8 +256,8 @@
     "id": "saliva-function",
     "cue": "Moisture",
     "category": "body",
-    "hook": "Digestion starts before you swallow.",
-    "follow": "Saliva gets to work while you're still chewing.",
+    "hook": "Still chewing that first bite?",
+    "follow": "Your saliva has already started helping digestion.",
     "fact": "Salivary glands supply moisture to food in your mouth. That makes it easier to chew and swallow, and saliva helps digestion. It helps you taste food and protects teeth between bites.",
     "source": "https://www.nidcr.nih.gov/health-info/saliva-salivary-gland-disorders"
   },
@@ -462,6 +462,33 @@
     "source": "https://van.physics.illinois.edu/ask/listing/623"
   },
   {
+    "id": "cold-can",
+    "cue": "Condensation",
+    "category": "everyday",
+    "hook": "Wiped dry. Wet again.",
+    "follow": "That soda can is still sealed.",
+    "fact": "Water vapor in the air cools near the cold outside of a sealed can. Liquid droplets condense on the metal, join and can run down. Wiping the surface does not remove moisture from the air.",
+    "source": "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/experiments/condenstation-station.html"
+  },
+  {
+    "id": "loose-laces",
+    "cue": "Impact and swing",
+    "category": "everyday",
+    "hook": "Your shoelace held for blocks.",
+    "follow": "Then one loop vanished in a few strides.",
+    "fact": "Tests on running shoes link bow failure to impacts loosening the knot and the swinging free ends pulling lace through. As one end lengthens the failure can accelerate until the loop escapes.",
+    "source": "https://news.berkeley.edu/2017/04/11/shoe-string-theory-science-shows-why-shoelaces-come-untied/"
+  },
+  {
+    "id": "cool-spoon",
+    "cue": "Heat transfer",
+    "category": "everyday",
+    "hook": "Which spoon feels colder?",
+    "follow": "Both spent all night in the same drawer.",
+    "fact": "Wood and metal spoons can sit at the same room temperature below skin temperature. Metal carries heat away from warmer skin faster than wood so it feels colder.",
+    "source": "https://van.physics.illinois.edu/ask/listing/44029"
+  },
+  {
     "id": "soap-colors",
     "cue": "Overlapping light",
     "category": "everyday",
@@ -471,13 +498,22 @@
     "source": "https://www.exploratorium.edu/exhibits/soap-film-painting"
   },
   {
-    "id": "bubble-round",
-    "cue": "Surface tension",
+    "id": "bent-straw",
+    "cue": "Refraction",
     "category": "everyday",
-    "hook": "Square opening. Round bubble.",
-    "follow": "Surface tension pulls a free bubble toward a sphere.",
-    "fact": "A free soap bubble traps a volume of air. Surface tension pulls the film toward the least area that can contain that volume. A sphere has that property even if the opening was a different shape. Ignore distortions from wind or gravity.",
-    "source": "https://annex.exploratorium.edu/ronh/bubbles/shape_of_bubbles.html"
+    "hook": "That straw looks broken.",
+    "follow": "Lift it out. Perfectly straight.",
+    "fact": "Light from a submerged straight straw changes direction when crossing from water to air at an angle. Backtracing the rays in air makes the underwater part appear shifted at the waterline.",
+    "source": "https://scied.ucar.edu/activity/refraction-measures-density"
+  },
+  {
+    "id": "spinning-egg",
+    "cue": "Inertia",
+    "category": "everyday",
+    "hook": "One egg starts spinning again.",
+    "follow": "Both shells stopped under your fingers.",
+    "fact": "After spinning and briefly stopping both shells, a raw egg can resume spinning on release. The liquid kept moving inside. A hard-boiled egg stops together with its shell.",
+    "source": "https://annex.exploratorium.edu/cooking/eggs/activity-spin.html"
   },
   {
     "id": "floating-ice",
@@ -489,6 +525,24 @@
     "source": "https://www.usgs.gov/water-science-school/science/water-density"
   },
   {
+    "id": "drinking-straw",
+    "cue": "Air pressure",
+    "category": "everyday",
+    "hook": "What pushes juice upward?",
+    "follow": "Air presses on the drink outside your straw.",
+    "fact": "A sip lowers the pressure in a straw. Atmospheric pressure on the exposed liquid in the glass pushes the drink up the tube. Before the sip both surfaces face the same pressure.",
+    "source": "https://pz.harvard.edu/sites/default/files/AirPressureModule.pdf#page=89"
+  },
+  {
+    "id": "microwave-plate",
+    "cue": "Hot spots",
+    "category": "everyday",
+    "hook": "Why spin your dinner?",
+    "follow": "Some spots in a microwave heat food faster.",
+    "fact": "Reflections inside a microwave oven create areas of stronger and weaker fields. A turntable moves food through the pattern, helping distribute the heating without guaranteeing uniformity.",
+    "source": "https://charma.uprm.edu/~mendez/Lectures/OpenStax_v2/v2_ed0_openstax_16.pdf#page=27"
+  },
+  {
     "id": "static-hair",
     "cue": "Opposite charges",
     "category": "everyday",
@@ -496,6 +550,24 @@
     "follow": "Yet the same strands reach for the balloon.",
     "fact": "Rubbing a balloon against hair can move electrons onto the balloon. The balloon becomes negatively charged and the hairs are left positive. Opposite charges attract and similarly charged hairs repel each other.",
     "source": "https://www.acs.org/education/whatischemistry/adventures-in-chemistry/experiments/great-electron-ripoff.html"
+  },
+  {
+    "id": "snack-flight",
+    "cue": "Cabin pressure",
+    "category": "everyday",
+    "hook": "Who inflated your chips?",
+    "follow": "That bag was sealed before takeoff.",
+    "fact": "A sealed flexible snack bag can swell in flight because cabin pressure falls and the gas inside expands. As cabin pressure rises again the bag can shrink. The amount of gas need not change.",
+    "source": "https://howthingsfly.si.edu/sites/default/files/attachment/ScienceinyourAirplaneSeat.pdf#page=5"
+  },
+  {
+    "id": "mirror-distance",
+    "cue": "Twice the change",
+    "category": "everyday",
+    "hook": "One step closes two.",
+    "follow": "Your reflection moves toward you too.",
+    "fact": "With a flat mirror the image is as far behind the surface as the object is in front. A step toward the mirror reduces the object to image distance by twice that step.",
+    "source": "https://www.acs.psu.edu/drussell/Demos/RayTrace/Mirrors.html"
   },
   {
     "id": "onion-tears",
@@ -507,6 +579,33 @@
     "source": "https://www.loc.gov/everyday-mysteries/categories/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/"
   },
   {
+    "id": "touch-grid",
+    "cue": "Sensing touch",
+    "category": "everyday",
+    "hook": "How'd it find your finger?",
+    "follow": "Your phone senses a tiny electrical change.",
+    "fact": "A capacitive touchscreen senses local changes in electrical coupling at a grid of electrodes under the glass. A finger moving across the screen moves that pattern, revealing its position.",
+    "source": "https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work"
+  },
+  {
+    "id": "bubble-round",
+    "cue": "Surface tension",
+    "category": "everyday",
+    "hook": "Square opening. Round bubble.",
+    "follow": "Surface tension pulls a free bubble toward a sphere.",
+    "fact": "A free soap bubble traps a volume of air. Surface tension pulls the film toward the least area that can contain that volume. A sphere has that property even if the opening was a different shape. Ignore distortions from wind or gravity.",
+    "source": "https://annex.exploratorium.edu/ronh/bubbles/shape_of_bubbles.html"
+  },
+  {
+    "id": "quarter-edge",
+    "cue": "Copper core",
+    "category": "everyday",
+    "hook": "Turn that quarter sideways.",
+    "follow": "A copper stripe runs between two silver-colored edges.",
+    "fact": "An ordinary modern US clad quarter has a copper core between two silvery copper-nickel outer layers. The copper color can show at its edge. Special collector coins may differ.",
+    "source": "https://kids.usmint.gov/coins-life/coin-composition"
+  },
+  {
     "id": "sky-colors",
     "cue": "Scattered light",
     "category": "everyday",
@@ -514,6 +613,15 @@
     "follow": "At sunset, sunlight travels through a longer stretch of air.",
     "fact": "Air scatters shorter blue wavelengths of sunlight more strongly. Scattered light gives clear daytime skies their blue appearance. At sunset the light crosses more air along its path and warmer colors can dominate.",
     "source": "https://science.nasa.gov/solar-system/moon/super-blood-moon-your-questions-answered/"
+  },
+  {
+    "id": "lcd-shades",
+    "cue": "Polarization",
+    "category": "everyday",
+    "hook": "Did that screen die?",
+    "follow": "Turn the sunglasses. The picture comes back.",
+    "fact": "Light leaving a conventional LCD is polarized. Rotating a polarized sunglass lens changes how much reaches the eye. A quarter turn from maximum transmission can make the picture look very dark.",
+    "source": "https://www.memphis.edu/physics/demonstrations/magic_glasses.php"
   },
   {
     "id": "road-salt",

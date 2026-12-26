@@ -5,9 +5,11 @@ import re
 from pathlib import Path
 
 TOPICS = json.loads(Path(__file__).with_name("topics.json").read_text(encoding="utf-8"))
-# Both daily slots get a mixture. Per twenty uploads: 6 US, 4 body, 4 animals,
-# 3 space, 3 everyday. Rotate which slot gets the extra space/everyday story.
-ORDER = "ACBDAEBCADCAEBACDBAE"
+# Each set of 24 mixes seven everyday puzzles with four body stories.
+# Vary the order between sets so both daily windows get everyday stories.
+ORDER = ("ACBDAEBCADCAEBCEBEAEDEAE"
+         "DABCEDEAEAEDACBEABCECBEA"
+         "DADCEACECAEBEAEBEBADBEAC")
 CATEGORIES = dict(A="america", B="body", C="animals", D="space", E="everyday")
 SCENES = 9
 MOTIONS = ("detail", "pull", "left", "push", "up", "reveal", "right", "push", "pull")
@@ -16,8 +18,7 @@ MOTIONS = ("detail", "pull", "left", "push", "up", "reveal", "right", "push", "p
 def rotation():
     buckets = {name: iter([f for f in TOPICS if f['category'] == name])
                for name in CATEGORIES.values()}
-    order = ORDER + ORDER.translate(str.maketrans('DE', 'ED')) + ORDER
-    return [next(buckets[CATEGORIES[key]]) for key in order]
+    return [next(buckets[CATEGORIES[key]]) for key in ORDER]
 
 
 def choose_fact(history):
@@ -27,8 +28,10 @@ def choose_fact(history):
     positions = {topic['id']: i for i, topic in enumerate(planned)}
     latest = next((positions[t] for t in reversed(history) if t in positions), -1)
     upcoming = planned[latest+1:] + planned[:latest+1]
-    seen = set(history)
-    return next((f for f in upcoming if f['id'] not in seen), upcoming[0])
+    last_seen = {topic: i for i, topic in enumerate(history)}
+    # Preserve the old ledger across a catalogue change. Once all topics
+    # have aired, the least recent ID wins even if releases were reordered.
+    return min(upcoming, key=lambda item: last_seen.get(item['id'], -1))
 
 
 def pilot():
@@ -61,14 +64,16 @@ def opening_lines(fact):
 def prompt(fact, target, revision, revisit):
     cue = fact['cue']
     previous = opening_lines(fact)
+    angle = ("Show a familiar moment and explain a visible change." if
+             fact['category'] in ('body','everyday') else "Explain one observable puzzle to a friend.")
     if revisit:
-        opening = ('Choose a new angle on the evidence. Open with a different specific '
+        opening = ('Change the comparison, payoff and setting. Start with a new '
                    'action, contrast or question in up to five words. Avoid: ' + ' '.join(previous))
     else:
         opening = 'Copy this narration exactly, one line per scene:\n' + '\n'.join(
             f'{i}. {line}' for i,line in enumerate(previous,1))
     return f"""Write a US English micro-documentary as JSON with title, description, hashtags and scenes.
-Tell one friend something they can see. Use ONLY the supplied facts, including for metadata. No invented dates, names, mechanisms, universal claims or medical advice.
+{angle} Use only supplied facts, including metadata. No invented claims or medical advice.
 Title under 65 characters. Name the subject and the unexpected event in plain words. No vague pronouns or hype. Two short description sentences. Three English hashtags including #Shorts.
 Exactly {SCENES} scenes, each with strings narration and visual. Aim for {target} words of speech including the opening. Vary rhythm. Spell out numbers, keep units. No direction tags.
 {opening}
@@ -87,8 +92,15 @@ def prepare(data, fact, revisit=False):
         raise ValueError(f"Need exactly {SCENES} scenes")
     if revisit:
         lead = " ".join(scenes[0]["narration"].split())
-        if len(lead.split()) > 5 or lead.casefold() == fact["hook"].casefold():
+        def key(text):
+            return re.findall(r"[a-z0-9]+", text.casefold())
+        if len(lead.split()) > 5 or key(lead) == key(fact["hook"]):
             raise ValueError("Use a fresh opening action or question, up to five words")
+        if fact["id"] in FEATURES:
+            original = FEATURES[fact["id"]][4]
+            if (key(scenes[-1]["narration"]) == key(original[-1][0]) or
+                    sum(key(s["narration"]) == key(old[0]) for s, old in zip(scenes, original)) >= 3):
+                raise ValueError("Change the explanation, comparison and final observation")
     else:
         for scene, lead in zip(scenes, opening_lines(fact)):
             scene["narration"] = lead
@@ -138,6 +150,186 @@ def prepare(data, fact, revisit=False):
 # illustrations, shot 5 is animated locally and shot 9 returns to shot 1.
 # First takes only. Revisited topics must be written from another perspective.
 FEATURES = {
+    'cold-can': (
+        'Why a Sealed Soda Can Gets Wet Again',
+        'Wipe a cold can and watch the next bead appear. The water came from the air in your kitchen.',
+        '#Condensation', '#EverydayScience',
+        [
+            ('Wiped dry. Wet again.', 'Macro of a cold unbranded blue soda can, one fresh bead in a perfectly wiped vertical stripe, sunny kitchen.'),
+            ('That soda can is still sealed.', 'Top-down view of the same blue can, intact flat pull tab, beads gathering along its cold rim.'),
+            ('Even that tiny drop came from your kitchen air.', 'Compare the opening evidence with the second view.'),
+            ("There's invisible water vapor all around the can.", 'A blue soda can centered on a warm wooden kitchen counter in side light, trace of moisture on the metal, clear air.'),
+            ('As vapor cools, droplets form against that cold metal.', 'Animate condensation in the local diagram.'),
+            ("At first they're tiny enough to look like mist.", 'Extreme close crop of a fine haze of microscopic beads on smooth blue metal.'),
+            ('As two beads touch, they merge into one.', 'Compare the effect with its consequence.'),
+            ('A bigger drop rolls down to the counter.', 'A heavy drop running down a sealed blue soda can to meet a wet crescent on wood.'),
+            ('Wiping the can left its water supply all around it.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'loose-laces': (
+        'Why a Sneaker Can Come Untied in Just a Few Strides',
+        'A running shoe hits the ground, then swings forward. Each motion does a different job on the bow.',
+        '#Shoelaces', '#EverydayScience',
+        [
+            ('Your shoelace held for blocks.', 'A yellow shoelace bow on a navy running shoe, one loose end already longer than the other, close street-level tracking shot.'),
+            ('Then one loop vanished in a few strides.', 'Navy running shoe airborne, one end of its yellow lace whipping free, shallow focus on the eyelets.'),
+            ('The knot had been loosening a little with each landing.', 'Compare the opening evidence with the second view.'),
+            ('Watch what happens when the shoe hits pavement.', 'Side-on macro of navy sneaker heel compressing on asphalt, yellow bow jittering, ankle cropped.'),
+            ('Impact loosens the knot. Swinging ends pull on it.', 'Animate impact and swing in the local diagram.'),
+            ('Now a little more lace slides through the knot.', 'Top view of a loosened yellow bow, tiny left loop and long trailing yellow tip on a navy sneaker.'),
+            ('That longer end can tug harder on the next swing.', 'Compare the effect with its consequence.'),
+            ('Once the loop slips through, the whole bow unravels.', 'Loose untied yellow laces hanging over both sides of a stationary navy sneaker.'),
+            ('The warning was that one tail getting longer.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'cool-spoon': (
+        'Why a Metal Spoon Feels Colder Than a Wooden One',
+        'Two spoons spent the night in the same drawer. Your hand can still tell them apart by touch.',
+        '#HeatTransfer', '#EverydayScience',
+        [
+            ('Which spoon feels colder?', 'A fingertip touching a stainless steel spoon beside a wooden spoon in an open oak cutlery drawer.'),
+            ('Both spent all night in the same drawer.', 'View down into a cutlery drawer with matching wooden and steel spoons side by side, cool morning light.'),
+            ('At room temperature, they can be equally warm.', 'Compare the opening evidence with the second view.'),
+            ('Now put a warmer finger against the metal.', 'Extreme side profile of a warm fingertip resting on the curved back of a dry steel spoon.'),
+            ('Heat flows out of your skin faster through metal.', 'Animate heat transfer in the local diagram.'),
+            ('Wood carries that heat away much more slowly.', 'Fine wood grain on the bowl of a wooden spoon under a resting fingertip in morning light.'),
+            ('So the skin touching steel cools down more quickly.', 'Compare the effect with its consequence.'),
+            ('Your fingers pick up that difference right away.', 'A hand resting across two spoon handles side by side on a countertop, one steel and one wood.'),
+            ('That cold feeling tells you how quickly heat escapes.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'bent-straw': (
+        'Why Your Straw Looks Broken at the Waterline',
+        'The bend moves when the water level changes. Follow the light from a straight straw to your eye.',
+        '#Light', '#EverydayScience',
+        [
+            ('That straw looks broken.', 'Oblique close view of one straight striped red straw in a half-full clear glass with a conspicuous realistic optical offset at the waterline.'),
+            ('Lift it out. Perfectly straight.', 'An intact rigid red straw held diagonally just above the rim of a clear water glass.'),
+            ('Put it back and the bend returns at the surface.', 'Compare the opening evidence with the second view.'),
+            ('Follow light from the part under the water.', 'Close oblique view down at the submerged end of a red straw in a clear tumbler, bright side light.'),
+            ('That light bends as it crosses into air at an angle.', 'Animate refraction in the local diagram.'),
+            ('Your eyes trace those rays back along straight lines.', 'Low side view of a clear tumbler and straight red straw at a slant, looking across the flat water surface.'),
+            ('That puts the underwater section somewhere it only appears to be.', 'Compare the effect with its consequence.'),
+            ('Pour in more water and the bend moves up.', 'The same red straw in an almost full water glass, small optical shift just beneath the rim.'),
+            ('The bend follows the waterline, right up the straw.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'spinning-egg': (
+        'The Egg That Starts Spinning Again After You Stop It',
+        'One egg is hard-boiled, the other raw. Stopping the shells for an instant gives away which is which.',
+        '#Inertia', '#EverydayScience',
+        [
+            ('One egg starts spinning again.', 'Close view of an intact spinning brown egg lying on a dark flat countertop, slight motion blur along its natural speckles.'),
+            ('Both shells stopped under your fingers.', 'Two fingertips gently touching the tops of two brown eggs lying sideways on a smooth counter.'),
+            ('One egg was cooked hard. The other was raw.', 'Compare the opening evidence with the second view.'),
+            ("Here's what happened during that brief touch.", 'One brown egg in crisp side profile being touched lightly at the top, dark matte countertop.'),
+            ('Inside the raw egg, liquid keeps moving as the shell stops.', 'Animate inertia in the local diagram.'),
+            ('Lift your finger and that motion turns the shell again.', 'A fingertip lifting just clear of a brown egg with slight rotational blur on the shell.'),
+            ('The cooked egg behaves like one solid piece.', 'Compare the effect with its consequence.'),
+            ('Stop its shell and the inside stops with it.', 'One entirely still brown egg on its side in clear focus beside a raised finger.'),
+            ('The egg that moved twice was raw.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'drinking-straw': (
+        'What Pushes Juice Up a Straw When You Take a Sip?',
+        'Watch the liquid inside a straw. The push that lifts it starts outside the tube.',
+        '#AirPressure', '#EverydayScience',
+        [
+            ('What pushes juice upward?', 'A transparent rigid straw with orange juice visibly higher inside the tube than in the open glass.'),
+            ('Air presses on the drink outside your straw.', 'Overhead view of orange juice with a clear straw near the rim, wide open glass, sunlit breakfast table.'),
+            ('Before that sip, air pressed down inside the straw too.', 'Compare the opening evidence with the second view.'),
+            ('Taking a sip lowers the pressure inside the tube.', 'Close side view of one straight clear straw dipping into orange juice, small rising column visible.'),
+            ('Higher pressure outside pushes juice up through the straw.', 'Animate air pressure in the local diagram.'),
+            ('Follow the orange column past the rim of the glass.', 'Column of orange liquid midway up a transparent straw above an open breakfast tumbler.'),
+            ('The push comes from the wide surface down below.', 'Compare the effect with its consequence.'),
+            ("That's where the air still presses on your drink.", 'Grazing view of the wide orange surface around a clear straw, top of glass in sharp focus.'),
+            ('Your sip changed the pressure at the other end.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'microwave-plate': (
+        'Why Your Microwave Spins the Plate',
+        'One part of dinner gets hot while another stays cool. Track a single pea on the turntable.',
+        '#Microwave', '#EverydayScience',
+        [
+            ('Why spin your dinner?', 'A bright green pea near the edge of a shallow white ceramic plate of rice on a microwave turntable.'),
+            ('Some spots in a microwave heat food faster.', 'Inside a kitchen microwave, circular glass turntable carrying a white ceramic dinner plate with peas and rice.'),
+            ('Follow one pea near the edge of the plate.', 'Compare the opening evidence with the second view.'),
+            ('Microwaves bounce off the metal walls and overlap.', 'Unplugged empty microwave cavity viewed from the open front, reflective metal walls around the glass turntable.'),
+            ('As the plate turns, that pea moves through stronger fields.', 'Animate hot spots in the local diagram.'),
+            ('A moment later it crosses a weaker patch.', 'Macro view of one pea at the far side of a white ceramic plate inside a kitchen microwave, glass turntable beneath.'),
+            ('So the pea samples different parts of the pattern.', 'Compare the effect with its consequence.'),
+            ('That helps spread the heating around your meal.', 'Overhead close-up of rice with peas scattered across a white microwave-safe plate on a turntable.'),
+            ('Even a spinning plate can leave some bites cooler.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'snack-flight': (
+        'Why Your Snack Bag Puffs Up on a Plane',
+        'Keep an eye on an unopened snack bag from takeoff to landing. Its shape can track changes in cabin pressure.',
+        '#AirTravel', '#EverydayScience',
+        [
+            ('Who inflated your chips?', 'A visibly inflated plain metallic red chip bag with sealed top and bottom on an airplane tray by a window above clouds.'),
+            ('That bag was sealed before takeoff.', 'An unbranded red chip bag with slack foil seams on an airport seat, parked aircraft outside.'),
+            ('No extra gas had to sneak inside.', 'Compare the opening evidence with the second view.'),
+            ('On the ground, cabin air pushes against the bag.', 'Close on the folds of a loosely packed red foil snack bag in a plane cabin on the ground.'),
+            ('As cabin pressure drops, trapped gas expands against the wrapper.', 'Animate cabin pressure in the local diagram.'),
+            ('Those loose folds stretch into a tight little pillow.', 'Close-up of the same red foil snack bag, taut curved front and corners in an aircraft cabin at cruising altitude.'),
+            ('Watch the very same bag as the plane descends.', 'Compare the effect with its consequence.'),
+            ('Outside pressure rises and presses the sides back in.', 'A relaxed red chip bag resting on an airplane tray, wrinkles along the sides, airport runway outside.'),
+            ('You can see the landing in those wrinkles.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'mirror-distance': (
+        'Take One Step Toward a Mirror. Where Does the Other Step Go?',
+        'A flat mirror makes one step look like two. Measure the space from your shoes to their reflection.',
+        '#Mirrors', '#EverydayScience',
+        [
+            ('One step closes two.', 'Low angle, single red sneaker facing a flat floor-length mirror, clear matching reflection across the mirror base on pale floor tiles.'),
+            ('Your reflection moves toward you too.', 'Side angle on a person stepping toward a full-length flat mirror, matching red sneaker in reflection, tiled hallway.'),
+            ('Count the floor tiles between your shoe and the mirror.', 'Compare the opening evidence with the second view.'),
+            ('The image appears just as far behind the glass.', 'Front view of a red sneaker two square tiles from a wall mirror, reflected tile lines continuing into the image.'),
+            ('Step forward one tile. Your image moves one tile closer too.', 'Animate twice the change in the local diagram.'),
+            ("You've taken one tile away on your side.", 'Tight ground-level view of red sneaker one tile from a flat wall mirror, heel raised.'),
+            ('The reflection has lost one on its side.', 'Compare the effect with its consequence.'),
+            ("Together that's two tiles off the gap.", 'Low angle showing a red sneaker facing its mirror image across two equal lengths of floor tile.'),
+            ('Now step back and the gap grows twice as fast.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'touch-grid': (
+        'How Your Phone Knows Where You Tapped',
+        'An invisible grid under the glass senses electrical changes. Follow a fingertip across the screen.',
+        '#Touchscreen', '#EverydayScience',
+        [
+            ("How'd it find your finger?", 'Extreme macro, a single thumb just touching one luminous blue circle on black smartphone glass, no text or branding.'),
+            ('Your phone senses a tiny electrical change.', 'Oblique view of an adult thumb touching the edge of a glass touchscreen, a bright reflection tracing the contact point.'),
+            ('A capacitive screen has a hidden grid of electrodes.', 'Compare the opening evidence with the second view.'),
+            ('The glass separates those conductors from your skin.', 'Macro cross section of laminated smartphone screen with clear top glass and a delicate grid immediately underneath.'),
+            ('Your fingertip changes the electrical coupling right under it.', 'Animate sensing touch in the local diagram.'),
+            ('Nearby electrodes pick up the strongest local change.', 'Top-down macro of a transparent touchscreen grid beneath a single fingertip, illuminated contact patch, no labels.'),
+            ('Now slide that same thumb toward the corner.', 'Compare the effect with its consequence.'),
+            ('The pattern of signals travels with your thumb.', 'One thumb reaching the upper right corner of a slim phone, tracking a small blue circle across a plain black screen.'),
+            ("That moving pattern tells the phone where you're pointing.", 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'quarter-edge': (
+        'The Copper Stripe Hiding on a US Quarter',
+        'A regular modern US quarter reveals its layers edge-on. Look for a line between the two pale faces.',
+        '#PocketChange', '#EverydayScience',
+        [
+            ('Turn that quarter sideways.', 'Extreme macro of a modern US circulation quarter viewed edge-on, vertical reeding crossing a copper band between thin silvery layers.'),
+            ('A copper stripe runs between two silver-colored edges.', 'One modern US quarter tilted on dark velvet to show both pale face and copper-colored edge, oblique light.'),
+            ("The flat faces hide most of what's inside.", 'Compare the opening evidence with the second view.'),
+            ('A standard modern quarter starts with a copper core.', 'One circular copper disc in a clean dark studio, thick edge glowing orange, illustrative model of a coin core.'),
+            ('Two thin outer layers sandwich that copper in between.', 'Animate copper core in the local diagram.'),
+            ('Those layers contain copper mixed with nickel.', 'Close-up model of coin layers pressed together, copper center with narrow silver-colored outer skins.'),
+            ('From above, their silvery color fills your view.', 'Compare the effect with its consequence.'),
+            ('Tip the coin and all three layers come into view.', 'A modern clad US quarter standing on edge in a coin holder, copper core sharply visible, outside surfaces pale.'),
+            ('That stripe is the middle of a metal sandwich.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
+    'lcd-shades': (
+        'Why Sunglasses Can Make an LCD Screen Go Dark',
+        'Turn a polarized lens in front of an LCD. The screen can appear to switch off inside the lens.',
+        '#Sunglasses', '#EverydayScience',
+        [
+            ('Did that screen die?', 'Dark circular polarized lens in front of a glowing computer LCD, almost black inside the lens, bright cyan screen around it.'),
+            ('Turn the sunglasses. The picture comes back.', 'One polarized sunglass lens rotated sideways in front of a glowing cyan LCD, bright image visible through the lens.'),
+            ('The screen stayed on the whole time.', 'Compare the opening evidence with the second view.'),
+            ('Light leaving this display vibrates mostly in one direction.', 'Edge of a lit computer LCD casting cyan light across a dark tabletop, small sunglass frame in foreground.'),
+            ('Turn the lens until it blocks that direction of light.', 'Animate polarization in the local diagram.'),
+            ('Line the lens up and more light gets through.', 'Cyan glow visible through a round polarized sunglass lens against an LCD panel, strong rim highlight.'),
+            ('Turn it a quarter turn from that bright position.', 'Compare the effect with its consequence.'),
+            ('Now the same lens can make the picture almost disappear.', 'Almost black round lens silhouette against a bright cyan LCD, image still visible outside the lens.'),
+            ('Only the part behind the sunglasses went dark.', 'Return to the opening detail with the explanation in mind.'),
+        ]),
     'bridge-stripes': (
         'Why the Navy Wanted Stripes on the Golden Gate Bridge',
         'The Navy wanted ships to spot the bridge. Look at the same tower against the hillside and the open sky.',
