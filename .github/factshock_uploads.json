@@ -54,5 +54,10 @@
     "status": "scheduled",
     "topic": "sailing-rocks",
     "video_id": "foDklpLedSA"
+  },
+  "51969563319": {
+    "slot": "2026-12-26-15",
+    "status": "pending",
+    "topic": "flamingo-filter"
   }
 }
