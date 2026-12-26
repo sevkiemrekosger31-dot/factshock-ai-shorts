@@ -62,8 +62,10 @@
     "video_id": "52C1hyMMSfQ"
   },
   "52008606432": {
+    "publish_at": "2026-12-26T23:00:00Z",
     "slot": "2026-12-26-23",
-    "status": "pending",
-    "topic": "cold-can"
+    "status": "scheduled",
+    "topic": "cold-can",
+    "video_id": "glXmDQq0GhE"
   }
 }
