@@ -12,7 +12,7 @@ from fish_retry import request_voice
 from openai import OpenAI, BadRequestError
 
 from captions import validate, write_captions
-from episodes import FEATURES, SCENES, choose_fact, feature, pilot, prepare, prompt
+from episodes import youtube_description, FEATURES, SCENES, choose_fact, feature, pilot, prepare, prompt
 from soundtrack import score
 from visual_check import review, edit_map
 
@@ -254,7 +254,7 @@ def main():
     clean=lambda value: re.sub(r'[<>]', '', str(value)).strip()
     meta = {
         'title': clean(item['title'])[:95],
-        'description': clean(item['description']) + '\n\n' + ' '.join(tags) + '\n\nIncludes AI illustrations and motion graphics.\nSource: ' + fact['source'],
+        'description': youtube_description(item, fact),
         'tags': ['FactShock AI', 'Science Facts', fact['category'], fact['id'].replace('-', ' ')] +
                 [tag[1:] for tag in tags],
     }

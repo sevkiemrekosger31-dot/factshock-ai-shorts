@@ -18,6 +18,23 @@ class ProductionTests(unittest.TestCase):
         self.raw = [dict(word=w, start=35*i/len(words), end=35*(i+1)/len(words))
                     for i,w in enumerate(words)]
 
+    def test_description_is_bound_to_current_script_and_source(self):
+        from episodes import youtube_description, feature
+        fact = next(f for f in TOPICS if f['id'] == 'cold-can')
+        original = prepare(feature(fact['id']), fact)
+        self.assertIn('kitchen', youtube_description(original, fact))
+        for bad in (None, ' ', '#Shorts', 'Two riders carry a bag of mail up the mountains.'):
+            data = pilot()
+            data['description'] = bad
+            item = prepare(data, TOPICS[0])
+            desc = youtube_description(item, TOPICS[0])
+            self.assertTrue(desc.startswith(item['scenes'][0]['narration']))
+            self.assertIn(TOPICS[0]['source'], desc)
+            self.assertIn('AI illustrations', desc)
+            self.assertRaises(ValueError, youtube_description, item, fact)
+            item['script'] = 'Another story'
+            self.assertRaises(ValueError, youtube_description, item, TOPICS[0])
+
     def test_rotation_survives_history_rollover(self):
         self.assertEqual(len({f['id'] for f in TOPICS}), 72)
         self.assertTrue(all(f['source'].startswith('https://') for f in TOPICS))

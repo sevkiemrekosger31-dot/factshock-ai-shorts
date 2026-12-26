@@ -86,6 +86,37 @@ NOTES: {fact['fact']}
 {revision}"""
 
 
+def overview(data):
+    """Use a grounded two-sentence teaser or actual consecutive spoken beats."""
+    lines = [scene['narration'].strip() for scene in data['scenes']]
+    def terms(text):
+        return set(re.findall(r"[a-z0-9]{4,}", text.casefold())) - {
+            'this','that','have','there','from','when','what','about','your','watch',
+            'their','they','with','just','will','then','here','video','shorts','fact'}
+    text = data.get('description')
+    if isinstance(text, str):
+        text = ' '.join(text.split())
+        if (9 <= len(text.split()) <= 55 and not re.search(r'https?://|[#<>]', text)
+                and len(terms(text) & terms(' '.join(lines))) >= 2
+                and text.casefold() != data['title'].strip().casefold()):
+            return text
+    # Include the observation after the hook. Stop at a complete spoken thought.
+    for end in range(3, len(lines)+1):
+        intro = ' '.join(lines[:end])
+        if len(intro.split()) >= 14 and intro.endswith(('.', '!', '?')):
+            return intro
+    raise ValueError('No narration for the episode description')
+
+
+def youtube_description(item, fact):
+    if item['topic_id'] != fact['id'] or item['script'] != ' '.join(
+            scene['narration'] for scene in item['scenes']):
+        raise ValueError('Description belongs to a different fact or script')
+    tags = ' '.join(item['hashtags'][:5])
+    return (overview(item) + '\n\n' + tags +
+            '\n\nIncludes AI illustrations and motion graphics.\nSource: ' + fact['source'])
+
+
 def prepare(data, fact, revisit=False):
     scenes = data["scenes"]
     if not isinstance(scenes, list) or len(scenes) != SCENES:
@@ -132,9 +163,9 @@ def prepare(data, fact, revisit=False):
     data["script"] = " ".join(x["narration"] for x in scenes)
     if not 53 <= len(data["script"].split()) <= 101:
         raise ValueError("Check spoken word target")
-    for key in ("title", "description"):
-        if not isinstance(data.get(key), str) or not data[key].strip():
-            raise ValueError("Missing " + key)
+    if not isinstance(data.get("title"), str) or not data["title"].strip():
+        raise ValueError("Missing title")
+    data['description'] = overview(data)
     tags = data.get("hashtags")
     data["hashtags"] = list(dict.fromkeys(["#Shorts"] + [
         t for t in (tags if isinstance(tags, list) else [])

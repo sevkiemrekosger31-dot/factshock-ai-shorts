@@ -22,10 +22,17 @@ if not METADATA.is_file():
 data = json.loads(METADATA.read_text(encoding="utf-8"))
 
 title = str(data["title"]).strip()[:100]
-description = str(data["description"]).strip()[:5000]
+description = data.get("description")
+if not title or not isinstance(description, str) or not description.strip() or len(description.encode()) > 5000:
+    raise ValueError("Invalid video title or description")
 
-if not title or not description:
-    raise ValueError("Title or description is empty")
+from episodes import youtube_description
+item = json.loads((OUT / "scene_plan.json").read_text(encoding="utf-8"))
+fact = json.loads((OUT / "fact_check.json").read_text(encoding="utf-8"))
+if (item["script"] != (OUT / "script.txt").read_text(encoding="utf-8")
+        or title != item["title"].replace("<", "").replace(">", "").strip()[:95]
+        or description != youtube_description(item, fact)):
+    raise ValueError("Upload details do not match the narrated fact")
 
 credentials = Credentials(
     token=None,
@@ -106,7 +113,10 @@ video_id = response["id"]
 actual = response.get("status", {})
 receipt = dict(video_id=video_id, privacy=actual.get("privacyStatus"),
                publish_at=actual.get("publishAt"), slot=slot, verified=verified(plan, actual))
+receipt["description_confirmed"] = ' '.join(str((response.get('snippet') or {}).get('description') or '').split()) == ' '.join(description.split())
 (OUT / "delivery.json").write_text(json.dumps(receipt), encoding="utf-8")
+if not receipt["description_confirmed"]:
+    print('::warning::YouTube did not confirm this description. Check the existing upload in Studio. Do not upload again.')
 if not receipt["verified"]:
     raise RuntimeError("Unexpected visibility or schedule. Inspect existing receipt before retrying.")
 print("Verified YouTube delivery", receipt, flush=True)
