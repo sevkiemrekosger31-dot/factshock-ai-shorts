@@ -247,3 +247,13 @@ jobs:
             output/uploaded_id.txt
             output/delivery.json
           retention-days: 30
+
+      - name: Preserve a cover that YouTube did not confirm
+        if: always() && hashFiles('cover-output/*.jpg') != '' && hashFiles('cover-output/accepted') == ''
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shorts-cover-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cover-output/*.jpg
+          retention-days: 3
+          compression-level: 0

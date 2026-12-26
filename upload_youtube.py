@@ -120,6 +120,9 @@ if not receipt["description_confirmed"]:
 if not receipt["verified"]:
     raise RuntimeError("Unexpected visibility or schedule. Inspect existing receipt before retrying.")
 print("Verified YouTube delivery", receipt, flush=True)
+if privacy == "public":
+    from short_cover import attach
+    attach(youtube, 'f', video_id, VIDEO, title, upload_credentials=credentials)
 print("Video ID:", video_id, flush=True)
 print("Title:", title, flush=True)
 print("Privacy:", actual.get("privacyStatus"), flush=True)
