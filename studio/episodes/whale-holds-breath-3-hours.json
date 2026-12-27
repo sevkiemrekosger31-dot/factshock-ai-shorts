@@ -1,0 +1,292 @@
+{
+ "id": "whale-holds-breath-3-hours",
+ "category": "animals",
+ "mood": "deep",
+ "title": "One Breath. 3 Hours and 42 Minutes.",
+ "description": "A Cuvier's beaked whale stayed under for 3 hours and 42 minutes, the longest dive ever recorded for a mammal.",
+ "hashtags": [
+  "#Shorts",
+  "#Whale",
+  "#Ocean"
+ ],
+ "hook": [
+  "ONE BREATH",
+  "3.7 HOURS"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "ONE BREATH",
+   "3.7 HOURS"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "sea",
+   "at": -900,
+   "view": 32,
+   "mid": 1230,
+   "marks": [
+    {
+     "name": "",
+     "shape": "whale",
+     "feet": 30,
+     "at": -900,
+     "x": 540,
+     "top": true
+    }
+   ]
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.eurekalert.org/news-releases/827910",
+  "https://www.guinnessworldrecords.com/world-records/341455-longest-dive-by-a-mammal",
+  "https://www.sciencenews.org/article/cuviers-beaked-whale-longest-record-dive"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "This *mammal* breathes air,|*just like you.*",
+   "p": {
+    "env": "sea",
+    "at": -6,
+    "view": 27,
+    "mid": 960,
+    "marks": [
+     {
+      "name": "CUVIER'S BEAKED WHALE",
+      "shape": "whale",
+      "feet": 20,
+      "at": -6,
+      "x": 540,
+      "top": true
+     }
+    ]
+   },
+   "hud": {
+    "track": "at",
+    "abs": true,
+    "pill": "DEPTH",
+    "unit": "feet"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "And it held *one breath*|for almost *four hours.*",
+   "p": {
+    "at": -40,
+    "view": 50
+   },
+   "big": {
+    "text": "3 H 42 MIN",
+    "when": 0.5,
+    "y": 590
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Follow it down.*",
+   "cut": true,
+   "props": [
+    {
+     "shape": "whale",
+     "y": 880,
+     "x": 560,
+     "size": 430,
+     "still": true
+    }
+   ],
+   "p": {
+    "env": "sea",
+    "at": -600,
+    "view": 900,
+    "mid": 900,
+    "move": 1.4,
+    "marks": [
+     {
+      "name": "SUNLIGHT FADES",
+      "note": "656 feet",
+      "at": -656
+     },
+     {
+      "name": "TOTAL DARKNESS",
+      "note": "3,281 feet",
+      "at": -3281,
+      "color": "blue"
+     },
+     {
+      "name": "GRAND CANYON DEEP",
+      "note": "6,000 feet",
+      "at": -6000,
+      "color": "gold"
+     },
+     {
+      "name": "BEAKED WHALE",
+      "note": "almost 9,800 feet",
+      "at": -9800,
+      "color": "red"
+     }
+    ],
+    "from": {
+     "at": 0
+    }
+   },
+   "hud": {
+    "track": "at",
+    "abs": true,
+    "pill": "DEPTH",
+    "unit": "feet"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Past the last of *the sunlight.*",
+   "p": {
+    "at": -3400,
+    "move": 1.6
+   },
+   "props": [
+    {
+     "shape": "whale",
+     "y": 880,
+     "x": 560,
+     "size": 430,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "Deeper than the *Grand Canyon.*",
+   "p": {
+    "at": -6300,
+    "move": 1.6
+   },
+   "props": [
+    {
+     "shape": "whale",
+     "y": 880,
+     "x": 560,
+     "size": 430,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "Close to *two miles* down.",
+   "p": {
+    "at": -9800,
+    "move": 1.5
+   },
+   "props": [
+    {
+     "shape": "whale",
+     "y": 880,
+     "x": 560,
+     "size": 430,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "1.9 MILES",
+    "when": 0.6,
+    "y": 600,
+    "color": "red"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "And the *longest* dive|ever timed?",
+   "p": {
+    "at": 0,
+    "width": 4,
+    "look": "water"
+   },
+   "hud": {
+    "num": [
+     0,
+     0.01
+    ],
+    "unit": "minutes underwater",
+    "pill": "ONE BREATH"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "*One* hour. *Two* hours.|*Three.*",
+   "p": {
+    "at": 3,
+    "move": 2.2
+   },
+   "hud": {
+    "num": [
+     0,
+     180
+    ],
+    "unit": "minutes underwater",
+    "pill": "ONE BREATH"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "*Three hours,*|*forty-two minutes.*",
+   "p": {
+    "at": 3.7
+   },
+   "hud": {
+    "num": [
+     180,
+     222
+    ],
+    "unit": "minutes underwater",
+    "pill": "ONE BREATH",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "You could watch *Titanic*|and still have time left.",
+   "p": {},
+   "big": {
+    "text": "LONGER THAN TITANIC",
+    "when": 0.3,
+    "y": 560,
+    "size": 100
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "No mammal on record|has *ever* gone longer.",
+   "p": {}
+  },
+  {
+   "scene": "plunge",
+   "say": "So picture it. *One gulp of air:*",
+   "p": {
+    "env": "sea",
+    "at": -6,
+    "view": 40,
+    "mid": 960,
+    "marks": [
+     {
+      "name": "CUVIER'S BEAKED WHALE",
+      "shape": "whale",
+      "feet": 20,
+      "at": -6,
+      "x": 540,
+      "top": true
+     }
+    ]
+   },
+   "hud": {
+    "track": "at",
+    "abs": true,
+    "pill": "DEPTH",
+    "unit": "feet"
+   },
+   "gap": 0.05
+  }
+ ]
+}

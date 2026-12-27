@@ -1,0 +1,243 @@
+{
+ "id": "sitting-still-450000-mph",
+ "category": "space",
+ "mood": "space",
+ "live": true,
+ "title": "You Just Moved 125 Miles Sitting Still",
+ "description": "The Sun is dragging you around the galaxy at about 450,000 miles an hour. Watch your own odometer run.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#MilkyWay"
+ ],
+ "hook": [
+  "YOU ARE",
+  "NOT STILL"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "YOU:",
+   "450,000",
+   "MPH"
+  ],
+  "scene": "galaxy",
+  "p": {
+   "ago": 0,
+   "zoom": 1.5,
+   "y": 1240
+  },
+  "y": 300,
+  "gold": 1,
+  "shade": 0.2
+ },
+ "sources": [
+  "https://science.nasa.gov/sun/facts",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "You just moved|*125 miles.*",
+   "p": {
+    "r": 310,
+    "y": 1030,
+    "lon": 0.236,
+    "lat": 0.62,
+    "spin": 0.004
+   },
+   "hud": {
+    "pill": "REAL TIME",
+    "rate": 125,
+    "unit": "miles since you pressed play"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Sitting still.*",
+   "p": {
+    "r": 360,
+    "y": 960
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "The Sun is dragging you|*around the galaxy*",
+   "p": {
+    "zoom": 1.0,
+    "from": {
+     "zoom": 2.4
+    },
+    "ago": 0
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "at about *450,000*|*miles an hour.*",
+   "p": {
+    "zoom": 0.95
+   },
+   "big": {
+    "text": "450,000 MPH",
+    "when": 0.2,
+    "y": 560,
+    "size": 116
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*New York to Los Angeles?*",
+   "cut": true,
+   "p": {
+    "r": 820,
+    "y": 1010,
+    "lon": 0.232,
+    "lat": 0.66,
+    "spin": 0,
+    "path": [
+     [
+      40.7,
+      -74.0
+     ],
+     [
+      34.05,
+      -118.2
+     ]
+    ],
+    "bow": 3.5,
+    "along": 0,
+    "pins": [
+     {
+      "name": "NEW YORK",
+      "at": [
+       40.7,
+       -74.0
+      ],
+      "side": "t"
+     },
+     {
+      "name": "L.A.",
+      "at": [
+       34.05,
+       -118.2
+      ],
+      "side": "b"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Twenty seconds.*",
+   "p": {
+    "along": 1,
+    "move": 1.1,
+    "path": [
+     [
+      40.7,
+      -74.0
+     ],
+     [
+      34.05,
+      -118.2
+     ]
+    ],
+    "bow": 3.5,
+    "pins": [
+     {
+      "name": "NEW YORK",
+      "at": [
+       40.7,
+       -74.0
+      ],
+      "side": "t"
+     },
+     {
+      "name": "L.A.",
+      "at": [
+       34.05,
+       -118.2
+      ],
+      "side": "b"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "And you don't *feel a thing,*",
+   "p": {
+    "r": 420,
+    "y": 930,
+    "lat": 0.5
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "because everything around you|is moving *with you.*",
+   "p": {
+    "r": 330
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Oh, and Earth is *also*|racing around the Sun.",
+   "cut": true,
+   "p": {
+    "lo": -6000000,
+    "width": 110000000,
+    "bodies": [
+     {
+      "name": "SUN",
+      "kind": "sun",
+      "at": 0,
+      "r": 432300,
+      "min": 95,
+      "color": "gold",
+      "size": 60
+     },
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 92955807,
+      "r": 3959,
+      "min": 44,
+      "color": "blue",
+      "size": 60
+     }
+    ]
+   }
+  },
+  {
+   "scene": "span",
+   "say": "At *67,000* miles an hour.",
+   "p": {},
+   "big": {
+    "text": "67,000 MPH",
+    "when": 0.2,
+    "y": 880
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "By the end of this video,|you're *{sum:125:100} miles*|from where you started.",
+   "p": {
+    "zoom": 1.15,
+    "ago": 0
+   },
+   "hud": {
+    "pill": "REAL TIME",
+    "rate": 125,
+    "unit": "miles since you pressed play"
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "And it just|*happened again.*",
+   "p": {
+    "zoom": 2.0
+   },
+   "gap": 0.05
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "id": "more-trees-than-stars",
+ "category": "earth",
+ "mood": "earth",
+ "title": "Earth Has More Trees Than the Galaxy Has Stars",
+ "description": "About 3 trillion trees against 100 to 400 billion stars in the Milky Way. Even at the highest count, trees win easily.",
+ "hashtags": [
+  "#Shorts",
+  "#Nature",
+  "#Space"
+ ],
+ "hook": [
+  "TREES",
+  "BEAT STARS"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "TREES",
+   "BEAT STARS"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 3600,
+   "hi": 420,
+   "color": "green",
+   "color2": "gold"
+  },
+  "y": 310,
+  "gold": 0,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://environment.yale.edu/news/article/Yale-study-reveals-there-are-3-trillion-trees-on-earth",
+  "https://www.snopes.com/fact-check/trees-vs-stars/"
+ ],
+ "shots": [
+  {
+   "scene": "galaxy",
+   "say": "There are *more trees on Earth*",
+   "p": {
+    "zoom": 1.25,
+    "ago": 0,
+    "y": 960,
+    "from": {
+     "zoom": 1.6
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "TREES vs STARS",
+    "unit": "which is bigger?",
+    "pill": "WHO WINS"
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "than *stars in our galaxy.*",
+   "p": {
+    "zoom": 1
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "The *Milky Way* has|100 to 400 *billion* stars.",
+   "p": {
+    "zoom": 0.9
+   },
+   "hud": {
+    "kind": "text",
+    "text": "100-400 BILLION",
+    "unit": "stars in the Milky Way",
+    "pill": "STARS",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Let's take the *highest* count.",
+   "p": {
+    "n": 116000,
+    "hi": 116000,
+    "color": "green",
+    "color2": "gold",
+    "from": {
+     "n": 40,
+     "hi": 116000
+    }
+   },
+   "hud": {
+    "num": [
+     1000000.0,
+     400000000000.0
+    ],
+    "log": true,
+    "pill": "STARS",
+    "unit": "each dot is 3.5 million",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Now *add the trees.*",
+   "p": {
+    "n": 116000,
+    "hi": 116000
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And *keep* adding.",
+   "p": {
+    "n": 1000000,
+    "move": 1.6
+   },
+   "hud": {
+    "num": [
+     1000000000.0,
+     3040000000000.0
+    ],
+    "log": true,
+    "pill": "TREES",
+    "unit": "each dot is 3.5 million",
+    "color": "green"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "*Three trillion* trees.",
+   "p": {},
+   "hud": {
+    "kind": "text",
+    "text": "3 TRILLION",
+    "unit": "trees on Earth, about",
+    "pill": "TREES",
+    "color": "green"
+   },
+   "big": {
+    "text": "3,000,000,000,000",
+    "when": 0.2,
+    "y": 560,
+    "color": "green",
+    "size": 110
+   }
+  },
+  {
+   "scene": "field",
+   "say": "That's *seven trees*|for *every star.*",
+   "p": {
+    "near": 0.8
+   },
+   "big": {
+    "text": "7 TO 1",
+    "when": 0.4,
+    "y": 580,
+    "color": "green",
+    "size": 150
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And that golden patch|in the middle?",
+   "p": {
+    "near": 0.45
+   }
+  },
+  {
+   "scene": "field",
+   "say": "That is *every star*|in the galaxy.",
+   "p": {}
+  },
+  {
+   "scene": "field",
+   "say": "We cut down about|*15 billion* trees a year.",
+   "p": {
+    "near": 1
+   },
+   "hud": {
+    "rate": 475.32131721043424,
+    "unit": "trees cut since you pressed play",
+    "pill": "REAL TIME",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "Still, tonight,|when you *look up:*",
+   "p": {
+    "zoom": 1.6,
+    "ago": 0
+   },
+   "gap": 0.05
+  }
+ ]
+}

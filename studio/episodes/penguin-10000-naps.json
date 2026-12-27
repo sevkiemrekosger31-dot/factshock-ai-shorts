@@ -1,0 +1,246 @@
+{
+ "id": "penguin-10000-naps",
+ "category": "animals",
+ "mood": "earth",
+ "live": true,
+ "title": "This Penguin Falls Asleep 10,000 Times a Day",
+ "description": "Nesting chinstrap penguins nod off more than 10,000 times a day for about four seconds at a time. It adds up to a full night.",
+ "hashtags": [
+  "#Shorts",
+  "#Penguin",
+  "#Animals"
+ ],
+ "hook": [
+  "10,000 NAPS",
+  "EVERY DAY"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "10,000 NAPS",
+   "A DAY"
+  ],
+  "scene": "void",
+  "p": {},
+  "props": [
+   {
+    "shape": "penguin",
+    "x": 540,
+    "y": 1800,
+    "size": 1050
+   }
+  ],
+  "at_time": 1.0,
+  "y": 300,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.mpg.de/21169426/1127-orni-penguins-nesting-in-a-dangerous-environment-obtain-large-quantities-of-sleep-via-seconds-long-microsleeps-154562-x",
+  "https://www.npr.org/2023/12/01/1198908746/these-penguins-take-10-000-little-naps-a-day-seconds-at-a-time"
+ ],
+ "shots": [
+  {
+   "scene": "void",
+   "say": "This *penguin* falls asleep|*10,000 times a day.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1290,
+     "size": 620,
+     "still": true
+    }
+   ],
+   "hud": {
+    "rate": 0.11574074074074074,
+    "unit": "naps since you pressed play",
+    "pill": "REAL TIME",
+    "places": 1
+   }
+  },
+  {
+   "scene": "void",
+   "say": "*Watch.* It just did.",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1760,
+     "size": 1250,
+     "still": true,
+     "grow": 0.05
+    }
+   ]
+  },
+  {
+   "scene": "void",
+   "say": "Each nap lasts about|*four seconds.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1290,
+     "size": 620,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "4 SECONDS",
+    "when": 0.5,
+    "y": 590
+   }
+  },
+  {
+   "scene": "void",
+   "say": "Then it *checks* the nest.|Then it is *out again.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "x": 430,
+     "y": 1290,
+     "size": 600,
+     "still": true
+    },
+    {
+     "shape": "egg",
+     "x": 790,
+     "y": 1290,
+     "size": 170,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "dial",
+   "say": "Now stretch that|over a *whole day.*",
+   "p": {
+    "at": 24,
+    "look": "earth",
+    "icon": "penguin",
+    "icon_drop": 190,
+    "icon_size": 400,
+    "move": 1.8,
+    "from": {
+     "at": 0
+    }
+   },
+   "hud": {
+    "num": [
+     0,
+     10000
+    ],
+    "pill": "ONE DAY",
+    "unit": "naps"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "*Ten thousand* tiny naps...",
+   "p": {}
+  },
+  {
+   "scene": "dial",
+   "say": "add up to more than|*eleven hours* of sleep.",
+   "p": {},
+   "big": {
+    "text": "11 HOURS",
+    "when": 0.4,
+    "y": 560
+   }
+  },
+  {
+   "scene": "void",
+   "say": "*Why* sleep like that?",
+   "cut": true,
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1290,
+     "size": 620
+    }
+   ],
+   "hud": {
+    "rate": 0.11574074074074074,
+    "unit": "naps since you pressed play",
+    "pill": "REAL TIME",
+    "places": 1
+   }
+  },
+  {
+   "scene": "void",
+   "say": "It is guarding *an egg.*|All day. All night.",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "x": 420,
+     "y": 1290,
+     "size": 600,
+     "still": true
+    },
+    {
+     "shape": "egg",
+     "x": 780,
+     "y": 1290,
+     "size": 170
+    }
+   ]
+  },
+  {
+   "scene": "void",
+   "say": "Chinstrap penguins do this|while they are *nesting.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "x": 200,
+     "y": 1180,
+     "size": 430
+    },
+    {
+     "shape": "penguin",
+     "x": 880,
+     "y": 1180,
+     "size": 430
+    },
+    {
+     "shape": "penguin",
+     "x": 540,
+     "y": 1290,
+     "size": 620,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "void",
+   "say": "It has napped *{sum:0.1157:1} times*|since you started watching.",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1620,
+     "size": 1050,
+     "still": true,
+     "grow": 0.05
+    }
+   ]
+  },
+  {
+   "scene": "void",
+   "say": "Shh. *There it goes again.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "penguin",
+     "y": 1290,
+     "size": 620,
+     "still": true
+    }
+   ],
+   "gap": 0.05
+  }
+ ]
+}

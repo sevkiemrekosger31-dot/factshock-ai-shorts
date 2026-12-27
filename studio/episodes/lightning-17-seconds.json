@@ -1,0 +1,202 @@
+{
+ "id": "lightning-17-seconds",
+ "category": "earth",
+ "mood": "deep",
+ "live": true,
+ "title": "This Lightning Flash Lasted 17 Seconds. Count Them.",
+ "description": "On June 18, 2020 a single lightning flash over Uruguay and Argentina lasted 17.1 seconds. This video runs it in real time.",
+ "hashtags": [
+  "#Shorts",
+  "#Lightning",
+  "#Weather"
+ ],
+ "hook": [
+  "1 FLASH",
+  "17 SECONDS"
+ ],
+ "hook_y": 590,
+ "cover": {
+  "lines": [
+   "1 FLASH",
+   "17 SECONDS"
+  ],
+  "scene": "globe",
+  "p": {
+   "r": 2700,
+   "y": 1300,
+   "lon": 0.339,
+   "lat": -0.585,
+   "spin": 0,
+   "night": 1,
+   "bolt": [
+    [
+     -36,
+     -62.5
+    ],
+    [
+     -31,
+     -53.5
+    ]
+   ],
+   "bolt_time": 0.01
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "This *lightning flash*|is about to last *17 seconds.*",
+   "p": {
+    "r": 2500,
+    "y": 960,
+    "lon": 0.339,
+    "lat": -0.585,
+    "spin": 0,
+    "night": 1,
+    "bolt": [
+     [
+      -36,
+      -62.5
+     ],
+     [
+      -31,
+      -53.5
+     ]
+    ],
+    "bolt_time": 0.01
+   },
+   "hud": {
+    "kind": "text",
+    "text": "0.0",
+    "unit": "seconds",
+    "pill": "ONE FLASH"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Go.*",
+   "p": {
+    "r": 2500,
+    "bolt": [
+     [
+      -36,
+      -62.5
+     ],
+     [
+      -31,
+      -53.5
+     ]
+    ],
+    "bolt_time": 17.1
+   },
+   "hud": {
+    "kind": "timer",
+    "minutes": false,
+    "from_here": true,
+    "pill": "REAL TIME",
+    "unit": "seconds, one flash",
+    "color": "gold",
+    "stop": 17.1
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "It is *June 18,* 2020,|over Uruguay and Argentina.",
+   "p": {
+    "hold": 1
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "A normal flash is gone|in *a fraction of a second.*",
+   "p": {
+    "hold": 1,
+    "r": 2300
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "This one just *keeps going.*",
+   "p": {
+    "hold": 1
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "It crawls *sideways*|through a giant storm.",
+   "p": {
+    "hold": 1,
+    "r": 2100
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The thunder from its *first spark*|is already miles away.",
+   "p": {
+    "hold": 1
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "And it is *still* going.",
+   "p": {
+    "hold": 1,
+    "r": 2600
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Seventeen point one.*|Done.",
+   "after": [
+    1,
+    17.1
+   ],
+   "sfx": [
+    "thud"
+   ],
+   "p": {
+    "r": 2300
+   },
+   "hud": {
+    "kind": "text",
+    "text": "17.1",
+    "unit": "seconds, one flash",
+    "pill": "WORLD RECORD",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The *longest-lasting* flash|ever certified.",
+   "p": {
+    "r": 420,
+    "y": 960
+   },
+   "big": {
+    "text": "17.1 SECONDS",
+    "when": 0.3,
+    "y": 590
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Satellites timed it|from *orbit.*",
+   "p": {
+    "r": 360
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "So... *want to count again?*",
+   "p": {
+    "r": 1900,
+    "y": 960
+   },
+   "gap": 0.05
+  }
+ ]
+}

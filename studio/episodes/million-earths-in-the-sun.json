@@ -1,0 +1,202 @@
+{
+ "id": "million-earths-in-the-sun",
+ "category": "space",
+ "mood": "space",
+ "title": "How Many Earths Fill the Sun? Count the Dots",
+ "description": "Each dot is one Earth. By volume it takes about 1.3 million to fill the Sun, and even one million dots is not enough.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#Sun"
+ ],
+ "hook": [
+  "EACH DOT",
+  "IS ONE EARTH"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "EVERY DOT",
+   "IS EARTH"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 2600,
+   "color": "blue"
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://science.nasa.gov/sun/facts",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "This *dot*|is *the whole Earth.*",
+   "p": {
+    "n": 2600,
+    "hi": 1,
+    "near": 0.035,
+    "move": 2.2,
+    "color": "blue",
+    "color2": "gold",
+    "from": {
+     "near": 0.3,
+     "hi": 1,
+     "n": 2600
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 DOT",
+    "unit": "the whole Earth",
+    "pill": "TO SCALE"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Let's fill *the Sun* with them.",
+   "cut": true,
+   "p": {
+    "n": 30,
+    "color": "blue",
+    "color2": "gold",
+    "from": {
+     "n": 1
+    }
+   },
+   "hud": {
+    "track": "n",
+    "pill": "EARTHS",
+    "unit": "poured into the Sun"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "A *thousand* Earths.|Not even close.",
+   "p": {
+    "n": 1000
+   }
+  },
+  {
+   "scene": "field",
+   "say": "A *hundred thousand.*|Still empty.",
+   "p": {
+    "n": 100000
+   }
+  },
+  {
+   "scene": "field",
+   "say": "*One million* Earths.",
+   "p": {
+    "n": 1000000,
+    "move": 1.6
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And the Sun|is *still not full.*",
+   "p": {
+    "near": 0.7
+   },
+   "big": {
+    "text": "NOT FULL",
+    "when": 0.4,
+    "y": 580,
+    "color": "red",
+    "size": 140
+   }
+  },
+  {
+   "scene": "field",
+   "say": "You'd need about|*1.3 million,* melted down.",
+   "p": {
+    "near": 1
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1,300,000",
+    "unit": "Earths, by volume, about",
+    "pill": "TO FILL THE SUN",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Here they are *side by side.*",
+   "p": {
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "r": 3959
+     },
+     {
+      "name": "SUN",
+      "kind": "sun",
+      "r": 432300
+     }
+    ],
+    "focus": 1,
+    "px": 330,
+    "move": 1.7,
+    "from": {
+     "focus": 0
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "109×",
+    "unit": "wider than Earth",
+    "pill": "THE SUN"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "The Sun holds *99.8 percent*|of everything out here.",
+   "p": {},
+   "big": {
+    "text": "99.8%",
+    "sub": "OF THE SOLAR SYSTEM",
+    "when": 0.3,
+    "y": 560,
+    "size": 130
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Every planet, every moon,|*and you?*",
+   "p": {
+    "px": 300
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "We share the *last 0.2.*",
+   "p": {
+    "focus": 0,
+    "px": 280,
+    "move": 1.4
+   },
+   "big": {
+    "text": "0.2%",
+    "sub": "ALL OF US",
+    "when": 0.4,
+    "y": 560,
+    "size": 130,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "So remember, next sunrise:",
+   "p": {
+    "n": 1,
+    "move": 0.01
+   },
+   "gap": 0.05
+  }
+ ]
+}

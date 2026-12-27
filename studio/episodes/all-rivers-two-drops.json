@@ -1,0 +1,172 @@
+{
+ "id": "all-rivers-two-drops",
+ "category": "earth",
+ "mood": "earth",
+ "title": "Every River on Earth Is Two Drops in a Million",
+ "description": "Turn all the water on Earth into one million drops. About 965,000 are salty ocean. Every river combined is about two.",
+ "hashtags": [
+  "#Shorts",
+  "#Water",
+  "#Earth"
+ ],
+ "hook": [
+  "ALL RIVERS",
+  "= 2 DROPS"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "ALL RIVERS",
+   "= 2 DROPS"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 8100,
+   "hi": 2,
+   "color": "blue",
+   "color2": "red",
+   "near": 0.16
+  },
+  "y": 290,
+  "shade": 0.15
+ },
+ "sources": [
+  "https://www.usgs.gov/index.php/special-topic/water-science-school/science/how-much-water-there-earth"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "*Every river* on Earth|is *two drops in a million.*",
+   "p": {
+    "n": 1000000,
+    "hi": 2,
+    "color": "blue",
+    "color2": "red",
+    "move": 1.6,
+    "from": {
+     "n": 700,
+     "hi": 2
+    }
+   },
+   "hud": {
+    "track": "n",
+    "unit": "drops, all the water on Earth",
+    "pill": "1 DROP = 1 MILLIONTH"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "This is *all the water* there is.|One million drops.",
+   "p": {
+    "near": 0.8
+   }
+  },
+  {
+   "scene": "field",
+   "say": "About *965,000* of them|are *salty ocean.*",
+   "p": {
+    "near": 0.6
+   },
+   "big": {
+    "text": "96.5% OCEAN",
+    "when": 0.4,
+    "y": 590,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Most of the rest is *ice,*|or hidden underground.",
+   "p": {
+    "near": 0.35
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Every *freshwater lake?*",
+   "p": {
+    "near": 0.15
+   }
+  },
+  {
+   "scene": "field",
+   "say": "About *seventy drops.*",
+   "p": {
+    "hi": 70,
+    "near": 0.05
+   },
+   "big": {
+    "text": "70 DROPS",
+    "when": 0.2,
+    "y": 590,
+    "color": "red"
+   },
+   "hud": {
+    "kind": "text",
+    "text": "70",
+    "unit": "drops: every freshwater lake, about",
+    "pill": "LAKES",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And the *rivers?* All of them.|The *Mississippi.* The *Amazon.*",
+   "p": {
+    "hi": 70,
+    "near": 0.03
+   }
+  },
+  {
+   "scene": "field",
+   "say": "*Two drops.*",
+   "p": {
+    "hi": 2,
+    "near": 0.0105,
+    "move": 1.0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "2",
+    "unit": "drops: every river, about",
+    "pill": "RIVERS",
+    "color": "red"
+   },
+   "big": {
+    "text": "2 DROPS",
+    "when": 0.2,
+    "y": 590,
+    "color": "red",
+    "size": 150
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Two *tiny* drops|carved the *Grand Canyon.*",
+   "p": {
+    "near": 0.02
+   }
+  },
+  {
+   "scene": "field",
+   "say": "They water cities, farms,|and *billions of people.*",
+   "p": {
+    "near": 0.1
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And then they flow|right back into *the blue.*",
+   "p": {
+    "near": 1,
+    "move": 1.5
+   }
+  },
+  {
+   "scene": "field",
+   "say": "So when you cross a bridge,|*think about it:*",
+   "p": {},
+   "gap": 0.05
+  }
+ ]
+}

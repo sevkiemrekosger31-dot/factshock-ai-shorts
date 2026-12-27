@@ -1,0 +1,169 @@
+{
+ "id": "shuffled-deck",
+ "category": "numbers",
+ "mood": "time",
+ "title": "You Just Shuffled Cards Into an Order Never Seen Before",
+ "description": "A well-shuffled deck has almost certainly never been in that order before. Here is how big that number really is.",
+ "hashtags": [
+  "#Shorts",
+  "#Math",
+  "#Cards"
+ ],
+ "hook": [
+  "NEVER SEEN",
+  "BEFORE. EVER."
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "NEVER SEEN",
+   "BEFORE"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 900
+  },
+  "props": [
+   {
+    "shape": "cards",
+    "x": 540,
+    "y": 1800,
+    "size": 900
+   }
+  ],
+  "y": 330,
+  "shade": 0.2
+ },
+ "sources": [
+  "https://www.mcgill.ca/oss/node/7151",
+  "https://math.hmc.edu/funfacts/?p=226"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "*Shuffle a deck* of cards.",
+   "p": {
+    "n": 1,
+    "near": 1
+   },
+   "props": [
+    {
+     "shape": "cards",
+     "x": 540,
+     "y": 1480,
+     "size": 760,
+     "still": true,
+     "grow": 0.07
+    }
+   ],
+   "hud": null
+  },
+  {
+   "scene": "field",
+   "say": "You just *made history.*",
+   "p": {
+    "n": 1
+   },
+   "props": [
+    {
+     "shape": "cards",
+     "x": 540,
+     "y": 1480,
+     "size": 813,
+     "still": true,
+     "grow": 0.1
+    }
+   ]
+  },
+  {
+   "scene": "field",
+   "say": "That exact order has|*almost certainly never existed.*",
+   "p": {
+    "n": 4
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Not in *Vegas.*|Not in *all of human history.*",
+   "p": {
+    "n": 60
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Let's say *every dot*|is one possible order.",
+   "p": {
+    "n": 2000
+   },
+   "hud": {
+    "track": "n",
+    "pill": "ORDERS",
+    "unit": "each dot is one way to stack a deck"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "This is a *million.*",
+   "p": {
+    "n": 1000000,
+    "move": 1.6
+   }
+  },
+  {
+   "scene": "field",
+   "say": "You'd need more dots|than there are *atoms in the Earth.*",
+   "p": {},
+   "hud": {
+    "kind": "text",
+    "text": "8 × 10⁶⁷",
+    "size": 96,
+    "pill": "ORDERS",
+    "unit": "ways to stack 52 cards"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "That's an 8,|followed by *67 zeros.*",
+   "p": {
+    "near": 0.35
+   },
+   "big": {
+    "text": "67 ZEROS",
+    "when": 0.5,
+    "y": 600
+   }
+  },
+  {
+   "scene": "field",
+   "say": "So every *good shuffle*|is brand new to the universe.",
+   "p": {
+    "near": 0.8
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And *no one*|will ever see it again.",
+   "p": {
+    "near": 1
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Go on. *Try it.*",
+   "p": {
+    "n": 1,
+    "move": 0.7
+   },
+   "props": [
+    {
+     "shape": "cards",
+     "x": 540,
+     "y": 1480,
+     "size": 760
+    }
+   ],
+   "gap": 0.05,
+   "hud": null
+  }
+ ]
+}

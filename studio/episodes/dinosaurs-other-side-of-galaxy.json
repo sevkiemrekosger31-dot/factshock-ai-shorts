@@ -1,0 +1,202 @@
+{
+ "id": "dinosaurs-other-side-of-galaxy",
+ "category": "time",
+ "mood": "time",
+ "title": "Dinosaurs Lived on the Other Side of the Galaxy",
+ "description": "The Sun carries Earth around the Milky Way about once every 230 million years. Rewind half a lap and meet the dinosaurs.",
+ "hashtags": [
+  "#Shorts",
+  "#Dinosaurs",
+  "#Space"
+ ],
+ "hook": [
+  "DINOSAURS",
+  "LIVED THERE"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "DINOSAURS",
+   "LIVED HERE"
+  ],
+  "scene": "galaxy",
+  "p": {
+   "ago": 115,
+   "zoom": 1.35,
+   "y": 1080,
+   "stops": [
+    {
+     "name": "YOU",
+     "at": 0,
+     "color": "blue",
+     "dy": 84
+    }
+   ]
+  },
+  "props": [
+   {
+    "shape": "trex",
+    "x": 600,
+    "y": 1800,
+    "size": 640
+   }
+  ],
+  "y": 290,
+  "shade": 0.2
+ },
+ "sources": [
+  "https://science.nasa.gov/sun/facts",
+  "https://www.sciencealert.com/dinosaurs-roamed-the-earth-on-the-other-side-of-the-milky-way"
+ ],
+ "shots": [
+  {
+   "scene": "galaxy",
+   "say": "*Dinosaurs* lived on the|*other side of the galaxy.*",
+   "p": {
+    "ago": 115,
+    "zoom": 1,
+    "y": 930,
+    "move": 2.2,
+    "stops": [
+     {
+      "name": "YOU, TODAY",
+      "at": 0,
+      "color": "blue",
+      "dy": 74
+     },
+     {
+      "name": "T. REX",
+      "at": 66,
+      "color": "red",
+      "dx": -150,
+      "dy": 10
+     },
+     {
+      "name": "FIRST DINOSAURS",
+      "at": 226,
+      "color": "green",
+      "dx": 190,
+      "dy": 130
+     }
+    ],
+    "from": {
+     "zoom": 1.5,
+     "ago": 0
+    }
+   },
+   "hud": {
+    "track": "ago",
+    "pill": "REWIND",
+    "unit": "million years ago"
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "Not another planet. *This one.*",
+   "p": {
+    "ago": 0,
+    "zoom": 1.5,
+    "move": 1.0
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "The Sun drags Earth|around the *Milky Way,*",
+   "p": {
+    "zoom": 1.05,
+    "ago": 0
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "one lap every|*230 million years* or so.",
+   "p": {},
+   "big": {
+    "text": "1 LAP",
+    "sub": "230 MILLION YEARS",
+    "when": 0.3,
+    "y": 560
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "Rewind *half a lap,*|and we are way over here.",
+   "p": {
+    "ago": 115,
+    "move": 1.8
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "*Dinosaurs* ran the place.",
+   "p": {
+    "zoom": 0.86,
+    "y": 800
+   },
+   "props": [
+    {
+     "shape": "trex",
+     "x": 560,
+     "y": 1330,
+     "size": 330
+    }
+   ]
+  },
+  {
+   "scene": "galaxy",
+   "say": "*One full lap* ago?",
+   "p": {
+    "ago": 229,
+    "zoom": 1.05,
+    "y": 900,
+    "move": 1.2
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "The very *first dinosaurs*|were just showing up.",
+   "p": {
+    "zoom": 0.9
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "And all of *human history?*",
+   "p": {
+    "ago": 0.3,
+    "zoom": 2.6,
+    "y": 700,
+    "move": 1.1
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "About *one thousandth*|of a lap.",
+   "p": {},
+   "big": {
+    "text": "0.1%",
+    "sub": "OF ONE LAP",
+    "when": 0.2,
+    "y": 600,
+    "back": true
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "We've barely *left the driveway.*",
+   "p": {
+    "zoom": 3.4
+   }
+  },
+  {
+   "scene": "galaxy",
+   "say": "So when they say|*it was another world:*",
+   "p": {
+    "zoom": 1.5,
+    "y": 930,
+    "move": 1.0
+   },
+   "gap": 0.05
+  }
+ ]
+}

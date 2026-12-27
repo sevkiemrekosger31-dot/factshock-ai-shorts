@@ -1,0 +1,192 @@
+{
+ "id": "underwater-waterfall",
+ "category": "earth",
+ "mood": "deep",
+ "title": "Earth's Biggest Waterfall Is Under the Ocean",
+ "description": "Between Greenland and Iceland, cold heavy water pours down an undersea slope more than twice as tall as any waterfall on land.",
+ "hashtags": [
+  "#Shorts",
+  "#Ocean",
+  "#Earth"
+ ],
+ "hook": [
+  "THE BIGGEST",
+  "WATERFALL"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "WATERFALL",
+   "UNDERWATER"
+  ],
+  "scene": "falls",
+  "p": {
+   "zoom": 1.05
+  },
+  "cy": 930,
+  "to": 1330,
+  "y": 280,
+  "shade": 0.12
+ },
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/largest-waterfall.html"
+ ],
+ "shots": [
+  {
+   "scene": "falls",
+   "say": "Earth's *biggest waterfall*|is *under the ocean.*",
+   "p": {
+    "drop": 1,
+    "zoom": 1,
+    "from": {
+     "zoom": 1.5
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "DENMARK STRAIT",
+    "unit": "between Greenland and Iceland",
+    "pill": "LOCATION"
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "Not next to it.|*Under it.*",
+   "p": {
+    "zoom": 1.35
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Right *here,* between|Greenland and Iceland.",
+   "p": {
+    "r": 640,
+    "y": 1010,
+    "lon": 0.42,
+    "lat": 0.98,
+    "spin": 0,
+    "pins": [
+     {
+      "name": "DENMARK STRAIT",
+      "at": [
+       66,
+       -27
+      ],
+      "side": "b",
+      "color": "red"
+     },
+     {
+      "name": "GREENLAND",
+      "at": [
+       72,
+       -40
+      ],
+      "side": "t",
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "Cold water is *heavy.*|So it *sinks.*",
+   "cut": true,
+   "p": {
+    "zoom": 1.15,
+    "labels": 1
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "And it pours down|a *giant slope* on the seafloor.",
+   "p": {
+    "zoom": 1
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "The tallest waterfall *on land*|drops 3,212 feet.",
+   "p": {
+    "compare": 1
+   },
+   "hud": {
+    "num": [
+     0,
+     3212
+    ],
+    "unit": "feet, Angel Falls, Venezuela",
+    "pill": "ON LAND"
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "This one? More than|*twice as tall.*",
+   "p": {
+    "compare": 1
+   },
+   "hud": {
+    "num": [
+     3212,
+     8000
+    ],
+    "unit": "feet, at least",
+    "pill": "UNDER THE SEA",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "Every *second,* it moves|123 million cubic feet.",
+   "p": {
+    "zoom": 1.2,
+    "compare": 0,
+    "move": 0.5
+   },
+   "hud": {
+    "rate": 1400,
+    "unit": "Olympic pools since this scene began",
+    "pill": "REAL TIME",
+    "from_here": true
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "That's *1,400 Olympic pools.*|Per second.",
+   "p": {},
+   "big": {
+    "text": "1,400 POOLS",
+    "sub": "EVERY SECOND",
+    "when": 0.2,
+    "y": 590
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "And from a boat on top?",
+   "p": {
+    "zoom": 1.7,
+    "look": 1
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "You would see|*absolutely nothing.*",
+   "p": {},
+   "big": {
+    "text": "FLAT CALM",
+    "when": 0.4,
+    "y": 590,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "falls",
+   "say": "So the next time you|see Niagara, *remember:*",
+   "p": {
+    "zoom": 1.2,
+    "look": 0
+   },
+   "gap": 0.05
+  }
+ ]
+}

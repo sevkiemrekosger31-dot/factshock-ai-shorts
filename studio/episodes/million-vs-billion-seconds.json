@@ -1,0 +1,205 @@
+{
+ "id": "million-vs-billion-seconds",
+ "category": "numbers",
+ "mood": "time",
+ "title": "A Million Seconds Is 11 Days. A Billion Is 32 Years.",
+ "description": "Million, billion, trillion. They sound alike. In seconds, they are eleven days, thirty-two years and the Ice Age.",
+ "hashtags": [
+  "#Shorts",
+  "#Math",
+  "#MindBlown"
+ ],
+ "hook": [
+  "MILLION",
+  "VS BILLION"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "1 BILLION",
+   "SECONDS?"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 250000,
+   "near": 0.7
+  },
+  "y": 310,
+  "gold": 0,
+  "shade": 0.15
+ },
+ "sources": [
+  "Arithmetic: 60 x 60 x 24 = 86,400 seconds in a day"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "A *million* seconds|is *11 days.*",
+   "p": {
+    "n": 1000000,
+    "move": 2.0,
+    "from": {
+     "n": 500
+    }
+   },
+   "hud": {
+    "track": "n",
+    "pill": "EACH DOT",
+    "unit": "is one second"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "How long is *a billion?*",
+   "p": {}
+  },
+  {
+   "scene": "field",
+   "say": "Take a guess. *A year?* Two?",
+   "p": {
+    "near": 0.6
+   }
+  },
+  {
+   "scene": "field",
+   "say": "You just saw *one million* dots.",
+   "p": {
+    "near": 1
+   },
+   "big": {
+    "text": "11.6 DAYS",
+    "when": 0.3,
+    "y": 580
+   }
+  },
+  {
+   "scene": "field",
+   "say": "For a billion, you need|a *thousand* fields like this.",
+   "p": {
+    "near": 0.35
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "*Thirty-two years.*",
+   "p": {
+    "at": 24,
+    "lo": 0,
+    "width": 24,
+    "look": "earth",
+    "move": 1.2,
+    "from": {
+     "at": 0
+    }
+   },
+   "hud": {
+    "num": [
+     1,
+     31.7
+    ],
+    "pill": "1 BILLION SECONDS",
+    "unit": "years",
+    "places": 1
+   },
+   "big": {
+    "text": "32 YEARS",
+    "when": 0.1,
+    "y": 560
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "If you're under 32, you *haven't*|lived a billion seconds yet.",
+   "p": {}
+  },
+  {
+   "scene": "span",
+   "say": "And a *trillion?*",
+   "cut": true,
+   "p": {
+    "lo": 0,
+    "width": 60,
+    "y1": 560,
+    "bodies": [
+     {
+      "name": "TODAY",
+      "at": 0,
+      "color": "blue",
+      "size": 56
+     },
+     {
+      "name": "A BILLION SECONDS",
+      "note": "32 years ago",
+      "at": 31.7,
+      "color": "gold",
+      "size": 46
+     },
+     {
+      "name": "THE ICE AGE",
+      "at": 31688,
+      "color": "blue",
+      "size": 60,
+      "from_shot": 1
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "?",
+    "unit": "years",
+    "pill": "1 TRILLION SECONDS"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Thirty-one thousand* years.",
+   "p": {
+    "width": 33500,
+    "move": 1.8,
+    "bracket": {
+     "a": 0,
+     "b": 31688,
+     "text": "31,700",
+     "sub": "YEARS",
+     "size": 110,
+     "delay": 1.0
+    }
+   },
+   "hud": {
+    "num": [
+     32,
+     31700
+    ],
+    "log": true,
+    "pill": "1 TRILLION SECONDS",
+    "unit": "years ago"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "No cities. No writing.|*The Ice Age.*",
+   "p": {},
+   "big": {
+    "text": "ICE AGE",
+    "when": 0.5,
+    "y": 900,
+    "color": "blue",
+    "size": 170
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So when somebody says|*million, billion, trillion*",
+   "p": {}
+  },
+  {
+   "scene": "field",
+   "say": "like they're the same thing...",
+   "p": {
+    "n": 1000000,
+    "move": 0.8
+   },
+   "gap": 0.05
+  }
+ ]
+}

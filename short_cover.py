@@ -2,20 +2,18 @@
 import os
 from pathlib import Path
 import re
-import subprocess
+import shutil
 import time
 
-RENDERER = Path(__file__).with_name("short_cover.cjs")
+POSTER = Path("output/cover.jpg")
 
 
 def render(profile, movie, title, dest):
+    """The poster was designed and drawn together with the video. Only copy it."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.unlink(missing_ok=True)
-    # The local renderer needs only the executable search path, never provider keys.
-    subprocess.run(["node", str(RENDERER), profile, str(Path(movie).resolve()), title, str(dest)],
-                   env={"PATH": os.environ["PATH"], "LANG": "C.UTF-8"},
-                   timeout=50, check=True, capture_output=True)
-    if not 4 <= dest.stat().st_size < 10_000_000 or dest.read_bytes()[:3] != b'\xff\xd8\xff':
+    shutil.copyfile(POSTER, dest)
+    # 2 MB is the limit YouTube documents for thumbnails.
+    if not 4 <= dest.stat().st_size < 2_000_000 or dest.read_bytes()[:3] != b'\xff\xd8\xff':
         raise ValueError("Unexpected cover payload")
 
 

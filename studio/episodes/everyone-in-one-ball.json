@@ -1,0 +1,343 @@
+{
+ "id": "everyone-in-one-ball",
+ "category": "body",
+ "mood": "body",
+ "title": "All 8 Billion People Would Fit in This Ball",
+ "description": "By volume, with no gaps, all of humanity makes a ball just over half a mile wide. Every wild land mammal makes a much smaller one.",
+ "hashtags": [
+  "#Shorts",
+  "#Humans",
+  "#Science"
+ ],
+ "hook": [
+  "ALL OF US",
+  "IN ONE BALL"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "8 BILLION",
+   "PEOPLE"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "rock",
+   "at": 1100,
+   "view": 3000,
+   "mid": 1240,
+   "marks": [
+    {
+     "name": "",
+     "shape": "ball",
+     "feet": 2974,
+     "at": 0,
+     "x": 500,
+     "top": true
+    },
+    {
+     "name": "",
+     "shape": "tower",
+     "feet": 1300,
+     "at": 0,
+     "x": 960,
+     "top": true
+    }
+   ]
+  },
+  "y": 290,
+  "shade": 0.05
+ },
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013851/",
+  "https://www.esbnyc.com/about/facts-figures"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "*Everyone on Earth*|would fit in *this ball.*",
+   "p": {
+    "env": "rock",
+    "at": 1000,
+    "view": 3600,
+    "mid": 1010,
+    "marks": [
+     {
+      "name": "ALL 8 BILLION OF US",
+      "shape": "ball",
+      "feet": 2974,
+      "at": 0,
+      "x": 470,
+      "top": true,
+      "color": "gold"
+     },
+     {
+      "name": "EMPIRE STATE",
+      "note": "building",
+      "shape": "tower",
+      "feet": 1300,
+      "at": 0,
+      "x": 945,
+      "top": true
+     }
+    ],
+    "from": {
+     "view": 2300
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "8 BILLION",
+    "unit": "people, by volume, no gaps",
+    "pill": "TO SCALE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*All eight billion* of us.",
+   "p": {
+    "view": 3700
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "That's the *Empire State Building*|next to it.",
+   "p": {
+    "at": 640,
+    "view": 1750,
+    "mid": 940,
+    "move": 1.0
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "The ball is about|*3,000 feet* wide.",
+   "p": {
+    "at": 1000,
+    "view": 3700,
+    "mid": 1010,
+    "move": 1.1
+   },
+   "hud": {
+    "kind": "text",
+    "text": "3,000 FEET",
+    "unit": "wide, about",
+    "pill": "TO SCALE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Just over *half a mile.*|You could walk past it",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "at": 8,
+    "view": 26,
+    "mid": 1010,
+    "move": 2.6,
+    "marks": [
+     {
+      "name": "",
+      "shape": "ball",
+      "feet": 2974,
+      "at": 0,
+      "x": 470,
+      "top": true
+     },
+     {
+      "name": "YOU",
+      "shape": "person",
+      "feet": 5.7,
+      "at": 0,
+      "x": 540,
+      "top": true,
+      "color": "blue"
+     }
+    ],
+    "from": {
+     "view": 17
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "0.56 MILES",
+    "unit": "wide, about",
+    "pill": "TO SCALE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "in *eleven minutes.*",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "at": 1000,
+    "view": 4300,
+    "mid": 1010,
+    "move": 1.6,
+    "marks": [
+     {
+      "name": "ALL 8 BILLION OF US",
+      "shape": "ball",
+      "feet": 2974,
+      "at": 0,
+      "x": 470,
+      "top": true,
+      "color": "gold"
+     },
+     {
+      "name": "EMPIRE STATE",
+      "note": "building",
+      "shape": "tower",
+      "feet": 1300,
+      "at": 0,
+      "x": 945,
+      "top": true
+     }
+    ],
+    "from": {
+     "view": 3300
+    }
+   },
+   "big": {
+    "text": "11 MINUTES",
+    "sub": "ON FOOT",
+    "when": 0.2,
+    "y": 590
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Now take every *wild*|land mammal on the planet.",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "at": 1000,
+    "view": 3600,
+    "mid": 1010,
+    "marks": [
+     {
+      "name": "EVERY WILD LAND MAMMAL",
+      "shape": "smallball",
+      "feet": 1105,
+      "at": 0,
+      "x": 390,
+      "top": true,
+      "color": "green"
+     },
+     {
+      "name": "EMPIRE STATE",
+      "note": "building",
+      "shape": "tower",
+      "feet": 1300,
+      "at": 0,
+      "x": 900,
+      "top": true
+     }
+    ],
+    "from": {
+     "view": 1700
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "ALL OF THEM",
+    "unit": "every wild land mammal",
+    "pill": "TO SCALE",
+    "color": "green"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Every *elephant.* Every *lion.*|Every *mouse.*",
+   "p": {
+    "view": 2400
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*That’s it.* That little one.",
+   "p": {
+    "view": 3300
+   },
+   "big": {
+    "text": "1,100 FEET",
+    "when": 0.3,
+    "y": 590,
+    "color": "green"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "We *outweigh* them|almost *twenty to one.*",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "at": 1000,
+    "view": 4400,
+    "mid": 1010,
+    "move": 1.8,
+    "marks": [
+     {
+      "name": "US",
+      "shape": "ball",
+      "feet": 2974,
+      "at": 0,
+      "x": 400,
+      "top": true,
+      "color": "gold"
+     },
+     {
+      "name": "THEM",
+      "shape": "smallball",
+      "feet": 1105,
+      "at": 0,
+      "x": 890,
+      "top": true,
+      "color": "green"
+     }
+    ],
+    "from": {
+     "view": 3900
+    }
+   },
+   "big": {
+    "text": "ABOUT 18 TO 1",
+    "when": 0.4,
+    "y": 590
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "So next time the world|feels *way too crowded:*",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "at": 1000,
+    "view": 2300,
+    "mid": 1010,
+    "marks": [
+     {
+      "name": "ALL 8 BILLION OF US",
+      "shape": "ball",
+      "feet": 2974,
+      "at": 0,
+      "x": 470,
+      "top": true,
+      "color": "gold"
+     },
+     {
+      "name": "EMPIRE STATE",
+      "note": "building",
+      "shape": "tower",
+      "feet": 1300,
+      "at": 0,
+      "x": 945,
+      "top": true
+     }
+    ],
+    "move": 1.4
+   },
+   "gap": 0.05
+  }
+ ]
+}

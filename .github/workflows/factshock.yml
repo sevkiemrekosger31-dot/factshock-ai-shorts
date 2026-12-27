@@ -4,7 +4,7 @@ on:
   # Explicit opt-in for a preflight render. Never publish from a push.
   push:
     branches: [main]
-    paths: ['episodes.py', 'topics.json', 'generate_short.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', '.github/workflows/factshock.yml']
+    paths: ['episodes.py', 'generate_short.py', 'studio/**', '.github/workflows/factshock.yml']
   workflow_dispatch:
     inputs:
       recover_slot:
@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: release_clock.py
           sparse-checkout-cone-mode: false
-      - name: Select the release before any production calls
+      - name: Select the release before any work starts
         id: when
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +65,7 @@ jobs:
     needs: window
     if: needs.window.outputs.proceed == 'true' && github.ref == 'refs/heads/main' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[preview]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -79,40 +79,28 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg and fonts
+      - name: Install FFmpeg and the drawing library
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg libcairo2 fontconfig gcc
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Keep the voice models between runs
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
-          node-version: '22'
-          package-manager-cache: false
-      - name: Install pinned canvas renderer
-        run: npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund @napi-rs/canvas@0.1.100
-
-      - name: Validate Fish Audio configuration
-        env:
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          FISH_VOICE_ID: ${{ vars.FISH_VOICE_ID }}
-        run: |
-          test -n "$FISH_API_KEY" || { echo "Missing FISH_API_KEY"; exit 1; }
-          test -n "$FISH_VOICE_ID" || { echo "Missing FISH_VOICE_ID"; exit 1; }
-          echo "Fish Audio configuration ready"
+          path: ~/.cache/factshock-models
+          key: factshock-models-${{ hashFiles('studio/voice.py') }}
 
       - name: Validate scripts and production rules
         run: |
-          python -m py_compile generate_short.py upload_youtube.py episodes.py captions.py soundtrack.py visual_check.py bell_cut.py release_clock.py publication.py
-          node --check motion.cjs
-          node --check explain.cjs
-          python -m unittest -v test_factshock test_motion test_publication test_fish_retry test_clock
+          python -m compileall -q .
+          python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover
 
-      - name: Check for existing uploads before paid generation
+      - name: Check for existing uploads before drawing
         if: github.event_name == 'schedule' || inputs.publish == true
         env:
           RELEASE_SLOT: ${{ needs.window.outputs.slot }}
@@ -124,70 +112,45 @@ jobs:
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: output
-          key: factshock-v3-${{ hashFiles('fact_history.json', 'fish_retry.py', 'topics.json', 'episodes.py', 'captions.py', 'soundtrack.py', 'visual_check.py', 'bell_cut.py', 'firefall.py', 'motion.cjs', 'explain.cjs', 'generate_short.py', '.github/workflows/factshock.yml') }}
+          key: factshock-v4-${{ hashFiles('fact_history.json', 'episodes.py', 'generate_short.py', 'studio/**', '.github/workflows/factshock.yml') }}
 
       - name: Generate video
         if: steps.render.outputs.cache-hit != 'true'
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4.1-mini
-          IMAGE_MODEL: gpt-image-2.6-flare
-          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
-          FISH_VOICE_ID: ${{ vars.FISH_VOICE_ID }}
-          FISH_MODEL: s3-pro-free
         run: python generate_short.py
 
       - name: Validate video and metadata
         run: |
           set -euo pipefail
-          test -s output/short.mp4
-          test -s output/script.txt
-          test -s output/youtube_metadata.json
-          test -s output/fact_check.json
-          test -s output/next_fact_history.json
-          test -s output/quality_report.json
-          test -s output/scene_plan.json
-          test -s output/subtitles.ass
-          test -s output/caption_qc.json
-          test -s output/image_report.json
+          for file in short.mp4 cover.jpg script.txt youtube_metadata.json fact_check.json next_fact_history.json quality_report.json scene_plan.json subtitles.srt; do
+            test -s "output/$file" || { echo "Missing $file"; exit 1; }
+          done
 
           python - <<'PY'
-          import json, subprocess
+          import json
           from pathlib import Path
-          d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1','output/short.mp4'],text=True))
-          assert 30 <= d <= 40, f'Bad duration: {d:.2f}s'
-          m=json.loads(Path('output/youtube_metadata.json').read_text())
-          assert m['title'] and m['description']
-          q=json.loads(Path('output/quality_report.json').read_text())
-          assert q['passed'] and q['audio_present']
-          from episodes import choose_fact
-          from generate_short import load_history, quality_check
-          quality_check(d)
+          from episodes import KEEP, choose_fact, load, youtube_description
+          from generate_short import decoded, load_history, quality_check
+          read = lambda name: json.loads(Path('output', name).read_text(encoding='utf-8'))
+          seconds, size, frames, errors, streams = decoded('output/short.mp4')
+          quality_check(seconds)
+          assert size == (1080, 1920) and streams == 2 and not errors, (size, streams, errors[:300])
+          assert abs(frames - seconds * 60) < 3, f'{frames} frames in {seconds:.2f}s'
+          report = read('quality_report.json')
+          assert report['passed'] and report['audio_present'] and not report['problems']
           history = load_history()
-          expected = choose_fact(history)['id']
-          assert json.loads(Path('output/next_fact_history.json').read_text()) == (history + [expected])[-200:]
-          assert json.loads(Path('output/fact_check.json').read_text())['id'] == expected
-          from captions import validate
-          script = Path('output/script.txt').read_text()
-          validate(Path('output/subtitles.ass'), script)
-          captions = json.loads(Path('output/caption_qc.json').read_text())
-          assert captions['script_complete'] and captions['words'] == len(script.split())
-          plan = json.loads(Path('output/scene_plan.json').read_text())
-          assert plan['topic_id'] == expected and plan['script'] == script
-          assert abs(sum(plan['scene_lengths']) - d) < .15
-          images = json.loads(Path('output/image_report.json').read_text())
-          assert images['reviewed'] and images['distinct'] >= 3
-          assert set(images['edit_map'].values()) <= set(images['approved_scenes'])
-          print(f'Validated: {d:.2f}s')
+          fact = choose_fact(history)
+          assert read('fact_check.json') == fact
+          assert read('next_fact_history.json') == (history + [fact['id']])[-KEEP:]
+          item, meta = read('scene_plan.json'), read('youtube_metadata.json')
+          assert item['topic_id'] == fact['id'] and item['script'] == Path('output/script.txt').read_text(encoding='utf-8')
+          assert len(item['scenes']) == len(load(fact['id'])['shots'])
+          assert meta['title'] == item['title'] and meta['description'] == youtube_description(item, fact)
+          print(f"Validated {fact['id']}: {seconds:.2f}s")
           PY
 
       - name: Keep only deliverables for the next scheduled run
         if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
-        run: |
-          mkdir -p ready
-          cp output/{short.mp4,voice.mp3,script.txt,youtube_metadata.json,fact_check.json,next_fact_history.json,subtitles.ass,caption_qc.json,quality_report.json,image_report.json,motion.json,scene_plan.json} ready/
-          mv output scratch-render
-          mv ready output
+        run: rm -rf output/work output/voice
 
       - name: Reuse this preview when its topic is due
         if: steps.render.outputs.cache-hit != 'true' && github.event_name != 'schedule' && inputs.publish != true
@@ -201,17 +164,9 @@ jobs:
         with:
           name: factshock-preview-${{ github.run_id }}
           path: |
-            output/short.mp4
-            output/voice.mp3
-            output/script.txt
-            output/youtube_metadata.json
-            output/fact_check.json
-            output/subtitles.ass
-            output/caption_qc.json
-            output/quality_report.json
-            output/image_report.json
-            output/scene_plan.json
-            output/motion.json
+            output/*
+            !output/work
+            !output/voice
           retention-days: 7
 
       - name: Reserve the topic before contacting YouTube

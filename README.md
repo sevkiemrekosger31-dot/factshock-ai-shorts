@@ -1,44 +1,60 @@
 # FactShock AI Shorts
 
-Bilgi videolarını mevcut konu döngüsünden seçer. Senaryo, ses, görseller, hareket ve altyazı kontrolleri tamamlanınca konu ve yayın penceresi önce Git’e kaydedilir. Yalnızca başarılı bir kayıt YouTube yüklemesine izin verir.
+Günde iki İngilizce Shorts üretip YouTube’a yükler. Her video tek bir şaşırtıcı bilgiyi **gerçek ölçekte çizilmiş** bir simülasyonla anlatır. Görseller, müzik ve seslendirme GitHub’ın kendi makinesinde yapılır. Bu yüzden video başına API ücreti yoktur.
 
 ## Otomatik yayın
 
-Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Zamanlar kontrol ve başlangıç hedefleridir. GitHub gecikmesi ve işleme süresi yayını geciktirebilir.
+Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Yayın saatleri değişmedi.
 
 | Hedef (UTC) | Yayın hedefi (Türkiye) | Hazırlık ve yedek kontrol (Türkiye) |
 | --- | --- | --- |
 | 15:00 | 18:00 | 12:13, 15:43, 18:13 |
 | 23:00 | 02:00 +1 | 20:49, 23:44, 02:13 +1 |
 
-+1 ertesi gündür. Erken biten video gizli yüklenir. YouTube hedef saati doğrularsa kayıt `scheduled` olur. İş hedef saatten sonra başlarsa yalnızca kendi yayın aralığı içinde paylaşabilir. Yedek kontroller, önceki kontrollerde üretim başlamamışsa devreye girer. Geçmiş bir yayın saati bir sonraki aralığa taşınmaz.
++1 ertesi gündür. Erken biten video gizli yüklenir, YouTube hedef saatte açar. Konu ve yayın penceresi yüklemeden önce Git’e kaydedilir. Geçmiş bir saat sonraki aralığa taşınmaz.
 
-## Anlatım ve hareket
+## Bir video nasıl oluşuyor
 
-İlk karedeki kısa soruyu ikinci sahnede somut bir ayrıntıyla yanıtlayın. Üçüncü ve yedinci sahneler iki görüntüyü karşılaştırır. Beşinci sahnenin çizimi ve senaryo talimatı aynı konunun `topics.json` içindeki `cue` alanını kullanır. Son sahne açılıştaki görüntüye döner.
+1. `episodes.py` sıradaki bölümü seçer. Yayınlanmış bir bölüm bir daha seçilmez.
+2. `studio/voice.py` metni seslendirir ve her satırı bir konuşma tanıma modeliyle dinleyip kontrol eder. Bozuk satır varsa video durur.
+3. `studio/film.py` kareleri konuşmanın ölçülen süresine göre çizer. `studio/sound.py` müziği ve efektleri görüntüye göre üretir.
+4. `generate_short.py` süreyi, ses düzeyini, boş veya donmuş görüntüyü ve izleyiciyi tutma kurallarını denetler. Biri bozuksa yükleme olmaz.
+5. Kapak, videoyla aynı sahneden ayrıca tasarlanır. YouTube kabul ederse yüklemeden sonra eklenir.
 
-Titan, mürekkep balığı, Washington Anıtı, gazoz, tüylerin diken diken olması ve Ölüm Vadisi’ndeki taşlar için özel çizimler vardır. `captions.py` ilgili kelimenin zamanını bulduğunda `motion.cjs` çizimin hızını o anda istenen hareketi gösterecek şekilde ayarlar. Kelime yoksa hareket sahnenin süresine göre ilerler. Konuşmanın hızı değişmez.
+## Yeni bölümler
 
-## Kurulum
+Her bölüm `studio/episodes` içinde bir JSON dosyasıdır. Bekleyen bölüm sayısı 14’ün altına düşünce [`new-episodes.yml`](.github/workflows/new-episodes.yml) günde en çok iki yeni bölüm yazar. Bir model yazar, **başka bir model** her sayıyı internette arayıp doğrular ve çizilen sahnelere bakar. Onaylanmayan bölüm kaydedilmez. Bir çalışmanın harcama sınırı 0,50 dolardır.
 
-Python 3.11, Git, Node.js 22, `@napi-rs/canvas@0.1.100`, FFmpeg ve DejaVu yazı tipleri gerekir. Ayrıntılı kurulum adımları iş akışında bulunur. GitHub’da **Settings → Secrets and variables → Actions** altında aşağıdaki adları kullanın.
+6 veya daha az bölüm kalırsa iş akışı kırmızı olur ve GitHub e-posta gönderir. Hiç bölüm kalmazsa eski video tekrar yüklenmez, yayın durur.
 
-- Secrets — `FISH_API_KEY`, `OPENAI_API_KEY`, `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`
-- Variables — `FISH_VOICE_ID`
+## Ayarlar
 
-`fact_history.json` ve `.github/factshock_uploads.json` aynı commit ile kaydedilir. Durum önce `pending` olur, doğrulama tamamlanınca `video_id` ile birlikte herkese açık yüklemede `uploaded`, planlanan yayında `scheduled` ve `publish_at` saklanır. Yükleme sentetik medya olarak işaretlenir. Her seslendirme için yalnızca mevcut ücretsiz modelle en fazla üç istek gönderilir. Fish Audio 400 veya 422 döndürürse bu sınır içinde aynı ses ve metinle bir kez vurgu etiketleri ve isteğe bağlı ayarlar olmadan denenir. İçerik, hesap veya ses erişimiyle ilgili engel saptanırsa işlem durur. Ses düzeltmesi senaryoyu yeniden üretmez.
+GitHub’da **Settings → Secrets and variables → Actions**:
+
+- Secrets — `OPENAI_API_KEY` (yalnızca yeni bölüm yazmak için), `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`
+- İsteğe bağlı Variables — `WRITER_MODEL`, `CHECKER_MODEL`, `WRITER_BUDGET_USD`
+
+`FISH_API_KEY` ve `FISH_VOICE_ID` artık kullanılmıyor.
 
 ## Yerel kontrol
 
-Ayrı bir Python ortamında proje kökünden çalıştırın. Testler yayın yapmaz. Canlı iş akışını deneme amacıyla başlatmayın.
+Python 3.11, FFmpeg, gcc, fontconfig ve libcairo2 gerekir. Testler ve deneme üretimi hiçbir şey yayınlamaz.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest -v test_factshock test_motion test_publication test_fish_retry test_clock
+python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover
+python generate_short.py                      # sıradaki bölüm
+python generate_short.py planets-in-the-gap   # belirli bir bölüm
 ```
 
 ## Hata durumunda
 
-Önce Actions özetini ve YouTube Studio’daki son videoları kontrol edin. İlk kayıt reddedildiyse yükleme başlamaz. Son kayıt eksikse `pending` satırını, çalışma numarasını ve varsa `factshock-receipt` çıktısını Studio ile karşılaştırın. Yayımlanmış videonun kimliğini aynı kayda işleyin. Geçmişi silmeyin.
+Önce Actions özetini ve YouTube Studio’daki son videoları kontrol edin. Son kayıt eksikse `.github/factshock_uploads.json` içindeki `pending` satırını ve varsa `factshock-receipt` çıktısını Studio ile karşılaştırın. Yayımlanmış videonun kimliğini aynı kayda işleyin. Geçmişi silmeyin.
 
-Sürüm geri alınacaksa ilgili kod değişikliğini ayrı bir PR ile geri alın. Yayın geçmişini ve sonradan eklenen kayıtları koruyun.
+## Kaynaklar ve lisanslar
+
+- Seslendirme: Supertonic 3 (OpenRAIL-M). Lisans, sesin yapay zekâ ile üretildiğinin belirtilmesini ister. Açıklamadaki not bu yüzden kalmalıdır.
+- Konuşma kontrolü: Whisper base.en (MIT), sherpa-onnx (Apache-2.0).
+- Dünya ve Ay dokuları: NASA görüntüleri, three-globe ve globe.gl paketlerinden.
+- Yazı tipleri: Anton ve Fira Sans (SIL Open Font License, `studio/fonts`).
+- Müzik ve efektler kodla üretilir.

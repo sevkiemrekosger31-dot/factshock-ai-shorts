@@ -1,0 +1,191 @@
+{
+ "id": "all-water-in-one-ball",
+ "category": "earth",
+ "mood": "earth",
+ "title": "All of Earth's Water Fits in This Ball",
+ "description": "Oceans, ice, lakes and clouds rolled into one ball would be only about 860 miles wide.",
+ "hashtags": [
+  "#Shorts",
+  "#Water",
+  "#Earth"
+ ],
+ "hook": [
+  "ALL OF EARTH'S",
+  "WATER"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "ALL THE",
+   "WATER"
+  ],
+  "scene": "orbs",
+  "p": {
+   "bodies": [
+    {
+     "name": "THIS BALL",
+     "kind": "water",
+     "r": 430
+    },
+    {
+     "kind": "earth",
+     "r": 3959
+    }
+   ],
+   "focus": 1,
+   "px": 400,
+   "drop": 330,
+   "shift": 110
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.usgs.gov/index.php/special-topic/water-science-school/science/how-much-water-there-earth"
+ ],
+ "shots": [
+  {
+   "scene": "orbs",
+   "say": "*This little ball*|is *all the water* on Earth.",
+   "p": {
+    "bodies": [
+     {
+      "name": "ALL THE WATER",
+      "kind": "water",
+      "r": 430
+     },
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "r": 3959
+     }
+    ],
+    "focus": 1,
+    "px": 330,
+    "shift": 0,
+    "move": 1.8,
+    "from": {
+     "focus": 0
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "860 MILES",
+    "unit": "wide, about",
+    "pill": "ALL THE WATER",
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Every *ocean.* Every *lake.*|Every *cloud.*",
+   "p": {
+    "focus": 0,
+    "px": 240,
+    "move": 1.4
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Even the *ice*|at the poles.",
+   "p": {
+    "px": 290
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "It would reach from *New York*|almost to *St. Louis.*",
+   "p": {
+    "px": 250
+   },
+   "big": {
+    "text": "860 MILES",
+    "when": 0.4,
+    "y": 560,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "That's *it.*",
+   "p": {
+    "focus": 1,
+    "px": 330,
+    "move": 1.5
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "But Earth looks *so blue.*|How?",
+   "p": {
+    "r": 350,
+    "y": 960,
+    "lon": 0.05,
+    "lat": 0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "71%",
+    "unit": "of the surface is water",
+    "pill": "EARTH"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Because the ocean is *wide,*|but *incredibly thin.*",
+   "p": {
+    "r": 420
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Shrink Earth to|a *basketball...*",
+   "p": {
+    "r": 300
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "By volume, water is about|*an eighth of one percent.*",
+   "p": {
+    "r": 280
+   },
+   "big": {
+    "text": "0.13%",
+    "sub": "OF THE PLANET",
+    "when": 0.5,
+    "y": 560,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "A *damp* rock.|That is home.",
+   "cut": true,
+   "p": {
+    "bodies": [
+     {
+      "name": "ALL THE WATER",
+      "kind": "water",
+      "r": 430
+     },
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "r": 3959
+     }
+    ],
+    "focus": 1,
+    "px": 330
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "So next time you|*leave the tap running:*",
+   "p": {
+    "px": 300
+   },
+   "gap": 0.05
+  }
+ ]
+}

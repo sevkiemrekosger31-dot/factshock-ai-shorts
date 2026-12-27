@@ -1,0 +1,262 @@
+{
+ "id": "deepest-hole-on-earth",
+ "category": "earth",
+ "mood": "deep",
+ "title": "The Deepest Hole on Earth Is Only 9 Inches Wide",
+ "description": "Russian drillers spent almost 20 years going 40,230 feet down. On the way to the center of the Earth, they barely started.",
+ "hashtags": [
+  "#Shorts",
+  "#Earth",
+  "#Science"
+ ],
+ "hook": [
+  "7 MILES DEEP",
+  "9 INCHES WIDE"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "7 MILES",
+   "DOWN"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "rock",
+   "shaft": 40230,
+   "at": -16000,
+   "view": 26000,
+   "mid": 1150
+  },
+  "y": 300,
+  "shade": 0.12
+ },
+ "sources": [
+  "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-whats-deepest-hole-ever-dug-180954349/"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "The *deepest hole* on Earth|is *nine inches wide.*",
+   "p": {
+    "env": "rock",
+    "shaft": 40230,
+    "at": -17500,
+    "view": 26000,
+    "mid": 1080,
+    "move": 2.4,
+    "from": {
+     "at": -14500
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "9 INCHES",
+    "unit": "wide, all the way down",
+    "pill": "KOLA BOREHOLE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "A *dinner plate*|would cover it.",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "shaft": 40230,
+    "at": -1200,
+    "view": 1500,
+    "mid": 900,
+    "move": 1.4,
+    "marks": [
+     {
+      "name": "EIFFEL TOWER",
+      "note": "1,083 feet",
+      "at": -1083
+     },
+     {
+      "name": "GRAND CANYON",
+      "note": "6,000 feet",
+      "at": -6000,
+      "color": "gold"
+     },
+     {
+      "name": "EVEREST, UPSIDE DOWN",
+      "note": "29,032 feet",
+      "at": -29032,
+      "color": "blue"
+     },
+     {
+      "name": "CHALLENGER DEEP",
+      "note": "about 36,000 feet",
+      "at": -36000,
+      "color": "blue"
+     },
+     {
+      "name": "THE BOTTOM",
+      "note": "40,230 feet",
+      "at": -40230,
+      "color": "red"
+     }
+    ],
+    "from": {
+     "at": 0,
+     "view": 900
+    }
+   },
+   "hud": {
+    "track": "at",
+    "abs": true,
+    "unit": "feet down",
+    "pill": "KOLA BOREHOLE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "But look how far|it goes *down.*",
+   "p": {
+    "at": -6500,
+    "view": 6000,
+    "move": 1.6
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Past the *Grand Canyon.*|Past *Mount Everest,* upside down.",
+   "p": {
+    "at": -30000,
+    "view": 9000,
+    "move": 2.6
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Forty thousand feet.*|Seven and a half miles.",
+   "p": {
+    "at": -40230,
+    "view": 8000,
+    "move": 1.8
+   },
+   "big": {
+    "text": "40,230 FEET",
+    "when": 0.5,
+    "y": 600
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "It took Russian drillers|almost *twenty years.*",
+   "p": {
+    "view": 5000
+   },
+   "hud": {
+    "num": [
+     0,
+     20
+    ],
+    "unit": "years of drilling, almost",
+    "pill": "KOLA BOREHOLE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "At the bottom it was|*356 degrees.*",
+   "p": {
+    "view": 3500
+   },
+   "hud": {
+    "kind": "text",
+    "text": "356°F",
+    "unit": "at the bottom",
+    "pill": "KOLA BOREHOLE",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So how close did they get|to the *center of the Earth?*",
+   "p": {
+    "lo": 0,
+    "width": 105,
+    "y1": 560,
+    "bodies": [
+     {
+      "name": "THE CENTER",
+      "at": 100,
+      "color": "red",
+      "size": 60
+     },
+     {
+      "name": "MIDFIELD",
+      "at": 50,
+      "color": "white",
+      "size": 44
+     },
+     {
+      "name": "YOU START HERE",
+      "at": 0,
+      "color": "blue",
+      "size": 52
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 FOOTBALL FIELD",
+    "unit": "if that were the whole trip",
+    "pill": "IMAGINE"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Picture the trip|as a *football field.*",
+   "p": {
+    "lo": -7,
+    "width": 119,
+    "move": 1.8
+   }
+  },
+  {
+   "scene": "span",
+   "say": "They made it|*seven inches.*",
+   "p": {
+    "go": {
+     "a": 0,
+     "b": 0.19,
+     "speed": 0.3
+    }
+   },
+   "big": {
+    "text": "7 INCHES",
+    "when": 0.3,
+    "y": 900,
+    "size": 150
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "The other *99.8 percent?*",
+   "p": {
+    "open": 0.8,
+    "r": 390,
+    "y": 990,
+    "move": 0.8,
+    "from": {
+     "open": 0.02
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "99.8%",
+    "unit": "still to go",
+    "pill": "THE CENTER"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "*Nobody* has ever been close.|Because...",
+   "p": {
+    "r": 360
+   },
+   "gap": 0.05
+  }
+ ]
+}

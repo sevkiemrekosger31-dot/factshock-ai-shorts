@@ -1,0 +1,332 @@
+{
+ "id": "betelgeuse-instead-of-the-sun",
+ "category": "space",
+ "mood": "deep",
+ "title": "Swap the Sun for This Star and Earth Is Inside It",
+ "description": "Betelgeuse is about 700 times wider than the Sun. In its place, it would swallow Mercury, Venus, Earth and Mars.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#Stars"
+ ],
+ "hook": [
+  "EARTH IS",
+  "INSIDE IT"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "EARTH",
+   "IS INSIDE"
+  ],
+  "scene": "orbs",
+  "p": {
+   "bodies": [
+    {
+     "kind": "red",
+     "r": 302600000.0
+    }
+   ],
+   "focus": 0,
+   "px": 760,
+   "drop": 880,
+   "orbits": [
+    {
+     "of": 0,
+     "r": 93000000.0,
+     "name": "EARTH GOES HERE",
+     "color": "blue",
+     "size": 62
+    }
+   ]
+  },
+  "y": 290,
+  "shade": 0.15
+ },
+ "sources": [
+  "https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "orbs",
+   "say": "Swap our *Sun*|for *this star,*",
+   "p": {
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "r": 3959
+     },
+     {
+      "name": "SUN",
+      "kind": "sun",
+      "r": 432300
+     },
+     {
+      "name": "BETELGEUSE",
+      "kind": "red",
+      "r": 302600000.0
+     }
+    ],
+    "focus": 2,
+    "px": 700,
+    "drop": 600,
+    "from": {
+     "focus": 2
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "700×",
+    "unit": "wider than the Sun, about",
+    "pill": "WIDTH"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "and *Earth*|would be *inside it.*",
+   "p": {
+    "px": 760,
+    "drop": 600,
+    "orbits": [
+     {
+      "of": 2,
+      "r": 93000000.0,
+      "name": "EARTH GOES HERE",
+      "color": "blue",
+      "size": 62
+     }
+    ]
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Start small. *This is Earth.*",
+   "cut": true,
+   "p": {
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "r": 3959
+     },
+     {
+      "name": "SUN",
+      "kind": "sun",
+      "r": 432300
+     },
+     {
+      "name": "BETELGEUSE",
+      "kind": "red",
+      "r": 302600000.0
+     }
+    ],
+    "focus": 0,
+    "px": 300,
+    "drop": 0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7,918",
+    "unit": "miles wide",
+    "pill": "WIDTH"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "This is *the Sun.*|109 Earths wide.",
+   "p": {
+    "focus": 1,
+    "px": 310
+   },
+   "hud": {
+    "num": [
+     7918,
+     864600
+    ],
+    "log": true,
+    "pill": "WIDTH",
+    "unit": "miles wide"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "And this is *Betelgeuse.*",
+   "p": {
+    "focus": 2,
+    "px": 340,
+    "move": 1.7
+   },
+   "hud": {
+    "num": [
+     864600,
+     605000000.0
+    ],
+    "log": true,
+    "pill": "WIDTH",
+    "unit": "miles wide, about"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "The Sun is now|*too small to see.*",
+   "p": {}
+  },
+  {
+   "scene": "orbs",
+   "say": "Put it where the Sun is.|*Goodbye, Mercury.*",
+   "p": {
+    "px": 900,
+    "drop": 570,
+    "move": 1.3,
+    "orbits": [
+     {
+      "of": 2,
+      "r": 36000000.0,
+      "name": "MERCURY",
+      "delay": 1.2
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SWALLOWED: 1",
+    "unit": "planets inside the star",
+    "pill": "WHAT IF"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "*Venus.*",
+   "p": {
+    "orbits": [
+     {
+      "of": 2,
+      "r": 36000000.0,
+      "name": "MERCURY",
+      "delay": -1
+     },
+     {
+      "of": 2,
+      "r": 67200000.0,
+      "name": "VENUS"
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SWALLOWED: 2",
+    "unit": "planets inside the star",
+    "pill": "WHAT IF"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "*You.*",
+   "p": {
+    "orbits": [
+     {
+      "of": 2,
+      "r": 36000000.0,
+      "name": "MERCURY",
+      "delay": -1
+     },
+     {
+      "of": 2,
+      "r": 67200000.0,
+      "name": "VENUS",
+      "delay": -1
+     },
+     {
+      "of": 2,
+      "r": 93000000.0,
+      "name": "EARTH",
+      "color": "blue",
+      "size": 46
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SWALLOWED: 3",
+    "unit": "planets inside the star",
+    "pill": "WHAT IF",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Even *Mars.*",
+   "p": {
+    "orbits": [
+     {
+      "of": 2,
+      "r": 67200000.0,
+      "name": "VENUS",
+      "delay": -1
+     },
+     {
+      "of": 2,
+      "r": 93000000.0,
+      "name": "EARTH",
+      "color": "blue",
+      "size": 46,
+      "delay": -1
+     },
+     {
+      "of": 2,
+      "r": 141600000.0,
+      "name": "MARS",
+      "color": "red",
+      "size": 46
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SWALLOWED: 4",
+    "unit": "planets inside the star",
+    "pill": "WHAT IF",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "You can see it *yourself.*|It is *Orion’s* red shoulder.",
+   "p": {
+    "px": 300,
+    "drop": 0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "ORION",
+    "unit": "on winter evenings, no telescope needed",
+    "pill": "LOOK UP"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "That light left the star|about *700 years ago.*",
+   "p": {
+    "px": 200
+   },
+   "hud": {
+    "kind": "text",
+    "text": "700 YEARS",
+    "unit": "old, the light you see",
+    "pill": "LOOK UP"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "So look up, find it,|and *imagine:*",
+   "p": {
+    "focus": 1,
+    "px": 300,
+    "move": 1.4
+   },
+   "gap": 0.05
+  }
+ ]
+}

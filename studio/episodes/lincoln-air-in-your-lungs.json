@@ -1,0 +1,206 @@
+{
+ "id": "lincoln-air-in-your-lungs",
+ "category": "body",
+ "mood": "time",
+ "title": "You Just Breathed Lincoln's Air",
+ "description": "Do the math on one breath and the whole atmosphere, and argon atoms Abraham Lincoln once breathed are almost certainly in your lungs.",
+ "hashtags": [
+  "#Shorts",
+  "#Science",
+  "#History"
+ ],
+ "hook": [
+  "LINCOLN'S AIR",
+  "IN YOUR LUNGS"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "YOU JUST",
+   "BREATHED",
+   "LINCOLN"
+  ],
+  "scene": "globe",
+  "p": {
+   "r": 420,
+   "y": 1500,
+   "lon": 0.236,
+   "lat": 0.5
+  },
+  "y": 280,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "You just *inhaled*|some of *Lincoln’s air.*",
+   "p": {
+    "r": 300,
+    "y": 1000,
+    "lon": 0.236,
+    "lat": 0.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 BREATH",
+    "unit": "about a pint of air",
+    "pill": "YOU"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Abraham* Lincoln.",
+   "p": {
+    "r": 760,
+    "y": 1080,
+    "spin": 0,
+    "lat": 0.68,
+    "pins": [
+     {
+      "name": "WASHINGTON, 1863",
+      "at": [
+       38.9,
+       -77.0
+      ],
+      "side": "t",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Air is about 1 percent *argon.*|It just drifts, *forever.*",
+   "p": {
+    "r": 560,
+    "pins": [
+     {
+      "name": "WASHINGTON, 1863",
+      "at": [
+       38.9,
+       -77.0
+      ],
+      "side": "t",
+      "color": "gold"
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "ARGON",
+    "unit": "a gas that almost never reacts",
+    "pill": "THE AIR"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "What he breathed out|spread around *the whole planet.*",
+   "p": {
+    "r": 300,
+    "wraps": 5,
+    "move": 2.2
+   },
+   "hud": {
+    "kind": "text",
+    "text": "160 YEARS",
+    "unit": "of mixing",
+    "pill": "THE AIR"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "So how much is *left*|for you?",
+   "p": {
+    "r": 330
+   }
+  },
+  {
+   "scene": "field",
+   "say": "One *deep breath* holds|more *molecules*",
+   "p": {
+    "n": 1000000,
+    "hi": 0,
+    "color": "blue",
+    "color2": "gold",
+    "move": 1.6,
+    "from": {
+     "n": 1
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SEXTILLIONS",
+    "unit": "of molecules",
+    "pill": "1 DEEP BREATH"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "than there are breaths|in the *entire sky.*",
+   "p": {}
+  },
+  {
+   "scene": "field",
+   "say": "Take all the argon Lincoln|breathed in *a single day.*",
+   "p": {
+    "near": 0.5
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 DAY",
+    "unit": "of Lincoln breathing",
+    "pill": "ARGON"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "About *200* of those atoms|are in you *right now.*",
+   "p": {
+    "hi": 200,
+    "near": 0.085,
+    "move": 1.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "200 ATOMS",
+    "unit": "our estimate, almost certainly",
+    "pill": "IN YOUR LUNGS",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And the *next* breath|brings a fresh set.",
+   "p": {
+    "near": 0.2
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "So breathe *in...*",
+   "p": {
+    "r": 330,
+    "y": 1000,
+    "lon": 0.236,
+    "lat": 0.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 BREATH",
+    "unit": "about a pint of air",
+    "pill": "YOU"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "and *out.*",
+   "p": {
+    "r": 300
+   },
+   "gap": 0.05
+  }
+ ]
+}

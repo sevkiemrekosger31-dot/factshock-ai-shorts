@@ -1,0 +1,271 @@
+{
+ "id": "neutron-star-sugar-cube",
+ "category": "space",
+ "mood": "deep",
+ "title": "This Sugar Cube Weighs a Billion Tons",
+ "description": "A sugar cube of neutron star would weigh about as much as a mountain. The star it comes from is the size of a city.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#NeutronStar"
+ ],
+ "hook": [
+  "1 CUBE",
+  "1 BILLION TONS"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "1 CUBE",
+   "1 BILLION",
+   "TONS"
+  ],
+  "scene": "void",
+  "p": {},
+  "props": [
+   {
+    "shape": "cube",
+    "x": 540,
+    "y": 1400,
+    "size": 560
+   }
+  ],
+  "y": 290,
+  "gold": 1,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/"
+ ],
+ "shots": [
+  {
+   "scene": "void",
+   "say": "This *sugar cube*|weighs *a billion tons.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "cube",
+     "y": 1020,
+     "size": 420,
+     "still": true
+    }
+   ],
+   "hud": {
+    "num": [
+     1,
+     1000000000.0
+    ],
+    "log": true,
+    "pill": "WEIGHT ON EARTH",
+    "unit": "tons, about"
+   }
+  },
+  {
+   "scene": "void",
+   "say": "About as much|as a *mountain.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "cube",
+     "x": 300,
+     "y": 1130,
+     "size": 90,
+     "still": true
+    },
+    {
+     "shape": "everest",
+     "x": 690,
+     "y": 1230,
+     "size": 420
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "1,000,000,000",
+    "unit": "tons, about",
+    "pill": "WEIGHT ON EARTH"
+   }
+  },
+  {
+   "scene": "void",
+   "say": "So what is it *made of?*",
+   "p": {},
+   "props": [
+    {
+     "shape": "cube",
+     "y": 960,
+     "size": 560
+    }
+   ]
+  },
+  {
+   "scene": "globe",
+   "say": "A *dead star.*",
+   "cut": true,
+   "p": {
+    "kind": "neutron",
+    "r": 170,
+    "y": 900,
+    "from": {
+     "r": 20
+    }
+   },
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 420
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "NEUTRON STAR",
+    "unit": "what is left after a giant star explodes",
+    "pill": "INSIDE"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Up to *twice the mass*|of our Sun...",
+   "p": {
+    "r": 230
+   },
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 520,
+     "still": true
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "2 SUNS",
+    "unit": "of mass, at most",
+    "pill": "INSIDE"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*crushed* into something|the size of *a city.*",
+   "p": {
+    "r": 120
+   },
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 360,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "CITY-SIZED",
+    "when": 0.5,
+    "y": 1290,
+    "size": 96
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "And it *spins.*",
+   "p": {
+    "r": 170
+   },
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 420,
+     "still": true
+    }
+   ],
+   "hud": {
+    "rate": 716.6666666666666,
+    "unit": "spins since this scene began",
+    "pill": "REAL TIME",
+    "from_here": true
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The fastest one known turns|*43,000 times a minute.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 460,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "globe",
+   "say": "Twice as fast|as your *kitchen blender.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 460,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "2× A BLENDER",
+    "when": 0.4,
+    "y": 1290,
+    "size": 96
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "A star. *Spinning like that.*",
+   "p": {
+    "r": 260
+   },
+   "props": [
+    {
+     "shape": "pulsar",
+     "y": 900,
+     "size": 600,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "void",
+   "say": "And you could not *lift*|one crumb of it.",
+   "cut": true,
+   "p": {},
+   "props": [
+    {
+     "shape": "cube",
+     "y": 1020,
+     "size": 160
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "1,000,000,000",
+    "unit": "tons, about",
+    "pill": "WEIGHT ON EARTH"
+   }
+  },
+  {
+   "scene": "void",
+   "say": "Not even *close.* Because...",
+   "p": {},
+   "props": [
+    {
+     "shape": "cube",
+     "y": 1020,
+     "size": 420,
+     "still": true
+    }
+   ],
+   "gap": 0.05
+  }
+ ]
+}

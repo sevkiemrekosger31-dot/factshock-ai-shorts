@@ -1,0 +1,360 @@
+{
+ "id": "whale-heartbeat-real-time",
+ "category": "animals",
+ "mood": "deep",
+ "live": true,
+ "title": "Wait for This Whale's Next Heartbeat",
+ "description": "On a deep dive a blue whale heart was recorded slowing to two beats a minute. This video runs in real time. Wait for it.",
+ "hashtags": [
+  "#Shorts",
+  "#Whale",
+  "#Ocean"
+ ],
+ "hook": [
+  "1 HEARTBEAT",
+  "30 SECONDS"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "WAIT FOR",
+   "THE NEXT BEAT"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "sea",
+   "at": -500,
+   "view": 700,
+   "mid": 1200
+  },
+  "props": [
+   {
+    "shape": "whaleheart",
+    "x": 560,
+    "y": 1230,
+    "size": 950
+   }
+  ],
+  "at_time": 30.05,
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6911174",
+  "https://repository.library.noaa.gov/view/noaa/29090"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "This *heart*|just *beat.*",
+   "p": {
+    "env": "sea",
+    "at": -560,
+    "view": 700,
+    "mid": 940
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 760,
+     "still": true
+    }
+   ],
+   "hud": {
+    "kind": "timer",
+    "seconds": 30,
+    "down": true,
+    "pill": "NEXT HEARTBEAT IN",
+    "unit": "seconds, in real time",
+    "color": "gold"
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "The *next one*|is *thirty seconds* away.",
+   "p": {
+    "at": -590
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 700,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "This is a *blue whale,*|the biggest animal alive.",
+   "p": {
+    "at": -560
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 920,
+     "size": 980,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "And it is on a *dive.*",
+   "p": {
+    "at": -760,
+    "move": 1.4
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 840,
+     "size": 560,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "Up at the *surface,*|its heart *races.*",
+   "p": {
+    "at": -60,
+    "move": 1.1
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 760,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "*Thirty-seven* beats|a minute.",
+   "p": {
+    "at": -40
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 800,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "37 A MINUTE",
+    "when": 0.2,
+    "y": 600
+   },
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "But *down here,*|it slams the brakes.",
+   "p": {
+    "at": -700,
+    "move": 1.4
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 700,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "Scientists stuck a *sensor*|on one with suction cups.",
+   "p": {
+    "at": -720
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 920,
+     "size": 1000,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "The lowest they recorded?|*Two beats a minute.*",
+   "p": {
+    "at": -690
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 760,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "2 A MINUTE",
+    "when": 0.5,
+    "y": 600
+   },
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "Its *deepest* dive?|*600 feet.*",
+   "p": {
+    "at": -604,
+    "view": 620,
+    "move": 1.4
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 640,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "Its *longest?*|More than *sixteen minutes.*",
+   "p": {
+    "at": -660,
+    "view": 700
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 860,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "Still waiting?|*So is its heart.*",
+   "p": {
+    "at": -700
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 700,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "*Get ready.*",
+   "p": {
+    "at": -660
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 900,
+     "still": true
+    }
+   ],
+   "hush": true
+  },
+  {
+   "scene": "plunge",
+   "say": "*Three. Two. One.*",
+   "p": {
+    "at": -640
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 920,
+     "size": 1040,
+     "still": true
+    }
+   ],
+   "hush": true,
+   "sync": 27.9
+  },
+  {
+   "scene": "plunge",
+   "say": "*There it is.*",
+   "p": {
+    "at": -600
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 920,
+     "size": 1000,
+     "still": true
+    }
+   ],
+   "sfx": [
+    "heart"
+   ],
+   "sync": 30.0,
+   "lead": 0.35,
+   "big": {
+    "text": "BEAT",
+    "when": 0.0,
+    "y": 600,
+    "size": 170,
+    "color": "red"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "And now we *wait* again.",
+   "p": {
+    "at": -560
+   },
+   "props": [
+    {
+     "shape": "whaleheart",
+     "x": 560,
+     "y": 900,
+     "size": 760,
+     "still": true
+    }
+   ],
+   "gap": 0.05
+  }
+ ]
+}

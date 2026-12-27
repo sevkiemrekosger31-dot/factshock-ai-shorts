@@ -1,0 +1,179 @@
+{
+ "id": "cells-replaced-every-second",
+ "category": "body",
+ "mood": "body",
+ "live": true,
+ "title": "You Replace 3.8 Million Cells Every Second",
+ "description": "Your body swaps out about 330 billion cells a day. Watch the real-time count climb while you watch this video.",
+ "hashtags": [
+  "#Shorts",
+  "#HumanBody",
+  "#Biology"
+ ],
+ "hook": [
+  "3.8 MILLION",
+  "PER SECOND"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "3.8 MILLION",
+   "EVERY SECOND"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 5200,
+   "color": "red"
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.nature.com/articles/s41591-020-01182-9",
+  "https://www.scientificamerican.com/article/our-bodies-replace-billions-of-cells-every-day/",
+  "https://wis-wander.weizmann.ac.il/node/11205"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "In *one second,*|you replaced *3.8 million cells.*",
+   "p": {
+    "n": 1000000,
+    "color": "red",
+    "move": 1.4,
+    "from": {
+     "n": 700
+    }
+   },
+   "hud": {
+    "rate": 3819444,
+    "unit": "cells replaced since you pressed play",
+    "pill": "REAL TIME",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "There goes *another* batch.",
+   "p": {
+    "near": 0.7
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Your body is *not* a statue.",
+   "p": {
+    "bodies": [
+     {
+      "name": "RED BLOOD CELL",
+      "kind": "cell",
+      "r": 1
+     }
+    ],
+    "focus": 0,
+    "px": 240
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "It's a *construction site.*",
+   "p": {
+    "px": 300
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Every day, about *330 billion*|cells get swapped out.",
+   "cut": true,
+   "p": {
+    "n": 1000000,
+    "near": 0.5
+   },
+   "big": {
+    "text": "330 BILLION",
+    "sub": "EVERY DAY",
+    "when": 0.4,
+    "y": 590
+   }
+  },
+  {
+   "scene": "field",
+   "say": "That's *forty* new cells|for every *person on Earth.*",
+   "p": {
+    "near": 0.3
+   },
+   "big": {
+    "text": "40 PER HUMAN",
+    "when": 0.4,
+    "y": 590
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Almost *nine in ten*|are *blood cells.*",
+   "p": {
+    "hi": 0,
+    "near": 0.12
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "So how much does|a *whole day* weigh?",
+   "cut": true,
+   "p": {
+    "bodies": [
+     {
+      "name": "",
+      "kind": "cell",
+      "r": 1
+     }
+    ],
+    "focus": 0,
+    "px": 260
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "*Less than three ounces.*",
+   "p": {
+    "px": 200
+   },
+   "big": {
+    "text": "2.8 OUNCES",
+    "when": 0.2,
+    "y": 600
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Lighter than|a *deck of cards.*",
+   "p": {
+    "px": 220
+   },
+   "props": [
+    {
+     "shape": "cards",
+     "y": 1420,
+     "size": 330
+    }
+   ]
+  },
+  {
+   "scene": "field",
+   "say": "Since you started watching:|*{sum:3.819:10} million.*",
+   "cut": true,
+   "p": {
+    "n": 1000000,
+    "near": 1
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And it *never* stops.",
+   "p": {
+    "near": 0.8
+   },
+   "gap": 0.05
+  }
+ ]
+}

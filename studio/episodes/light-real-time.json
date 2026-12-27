@@ -1,0 +1,285 @@
+{
+ "id": "light-real-time",
+ "category": "space",
+ "mood": "space",
+ "live": true,
+ "title": "Light Speed in Real Time Is Shockingly Slow",
+ "description": "A beam of light leaves the Sun the moment you press play. Watch how far it really gets before this video ends.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#SpeedOfLight"
+ ],
+ "hook": [
+  "LIGHT SPEED",
+  "IN REAL TIME"
+ ],
+ "cover": {
+  "lines": [
+   "LIGHT",
+   "IS SLOW"
+  ],
+  "scene": "sun",
+  "p": {
+   "r": 760,
+   "top": 1080,
+   "launch": true
+  },
+  "at_time": 1.05,
+  "y": 400,
+  "shade": 0.2
+ },
+ "sources": [
+  "https://science.nasa.gov/sun/facts",
+  "https://science.nasa.gov/moon/facts"
+ ],
+ "shots": [
+  {
+   "scene": "sun",
+   "say": "A *beam of light*|just left the *Sun.*",
+   "p": {
+    "launch": true,
+    "r": 900,
+    "top": 1040,
+    "earth": true,
+    "from": {
+     "r": 950,
+     "top": 1040
+    }
+   },
+   "hud": {
+    "pill": "REAL TIME",
+    "rate": 186282.397,
+    "unit": "miles from the Sun",
+    "bar": {
+     "rate": 186282.397,
+     "of": 92955807,
+     "a": "SUN",
+     "b": "YOU"
+    }
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "Nothing in the universe|is *faster.*",
+   "p": {
+    "r": 800,
+    "top": 1160,
+    "earth": true
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "It could *circle the Earth*|seven and a half times|in *one second.*",
+   "p": {
+    "orbit": true,
+    "speed_kms": 299792.458,
+    "r": 300,
+    "y": 990,
+    "lon": 0.27
+   },
+   "big": {
+    "text": "7.5 LAPS",
+    "sub": "PER SECOND",
+    "when": 0.45,
+    "y": 590
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Earth to the *Moon?*",
+   "p": {
+    "lo": 0,
+    "width": 16000,
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 16,
+      "color": "blue"
+     },
+     {
+      "name": "MOON",
+      "kind": "moon",
+      "at": 238855,
+      "r": 1079,
+      "min": 9
+     }
+    ],
+    "y1": 560,
+    "from": {
+     "lo": -9000,
+     "width": 17000
+    },
+    "move": 0.01
+   },
+   "lead": 0.02,
+   "gap": 0.05
+  },
+  {
+   "scene": "span",
+   "say": "*1.3 seconds.*",
+   "p": {
+    "lo": 0,
+    "width": 238855,
+    "move": 0.45,
+    "go": {
+     "a": 0,
+     "b": 238855,
+     "speed": 186282.397,
+     "delay": 0.5,
+     "watch": true
+    }
+   },
+   "lead": 0.7,
+   "gap": 0.35
+  },
+  {
+   "scene": "span",
+   "say": "But *this beam*|is *coming for you.*",
+   "cut": true,
+   "p": {
+    "lo": 0,
+    "width": 2600000,
+    "y1": 560,
+    "bodies": [
+     {
+      "name": "SUN",
+      "kind": "sun",
+      "at": 0,
+      "r": 432300,
+      "min": 11,
+      "color": "gold",
+      "size": 54
+     },
+     {
+      "name": "MERCURY",
+      "at": 36000000,
+      "kind": "mercury",
+      "r": 1516,
+      "min": 15,
+      "size": 40
+     },
+     {
+      "name": "VENUS",
+      "at": 67200000,
+      "kind": "venus",
+      "r": 3760,
+      "min": 20,
+      "size": 40
+     },
+     {
+      "name": "YOU",
+      "at": 92955807,
+      "kind": "earth",
+      "r": 3959,
+      "min": 24,
+      "color": "blue",
+      "size": 66
+     }
+    ],
+    "go": {
+     "a": 0,
+     "b": 92955807,
+     "speed": 186282.397,
+     "from_start": true
+    }
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Zoom out. This is|the *real scale.*",
+   "p": {
+    "width": 92955807,
+    "move": 2.4
+   }
+  },
+  {
+   "scene": "span",
+   "say": "After twenty seconds,|it has *barely left home.*",
+   "p": {
+    "go": {
+     "a": 0,
+     "b": 92955807,
+     "speed": 186282.397,
+     "from_start": true,
+     "label": "LIGHT IS HERE"
+    }
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It hasn't even|reached *Mercury.*",
+   "p": {}
+  },
+  {
+   "scene": "span",
+   "say": "The full trip takes|*8 minutes 20 seconds.*",
+   "p": {
+    "bracket": {
+     "a": 0,
+     "b": 92955807,
+     "text": "8:20",
+     "size": 150
+    }
+   },
+   "say_as": "The full trip takes eight minutes and twenty seconds."
+  },
+  {
+   "scene": "globe",
+   "say": "So if the Sun|*vanished right now,*",
+   "p": {
+    "r": 285,
+    "y": 860,
+    "dark": 0,
+    "lon": 0.262,
+    "lat": 0.5
+   },
+   "hud": {
+    "kind": "timer",
+    "seconds": 499,
+    "down": true,
+    "pill": "SUNLIGHT LEFT",
+    "unit": "before anyone on Earth would know",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "you could watch this video|*{fit:499} times*",
+   "p": {
+    "r": 300
+   },
+   "big": {
+    "text": "{fit:499}×",
+    "sub": "THIS WHOLE VIDEO",
+    "when": 0.55,
+    "y": 1240,
+    "size": 110
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "before the sky|*went dark.*",
+   "p": {
+    "dark": 1,
+    "move": 1.1
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "Look. There goes|*another one.*",
+   "cut": true,
+   "p": {
+    "launch": true,
+    "r": 950,
+    "top": 1040,
+    "earth": true
+   },
+   "gap": 0.1,
+   "hud": null
+  }
+ ]
+}

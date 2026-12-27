@@ -1,0 +1,179 @@
+{
+ "id": "fall-through-the-earth",
+ "category": "earth",
+ "mood": "space",
+ "title": "Fall Through the Earth in 38 Minutes",
+ "description": "Jump into a tunnel through the center of the Earth and you come out the other side in about 38 minutes.",
+ "hashtags": [
+  "#Shorts",
+  "#Earth",
+  "#Physics"
+ ],
+ "hook": [
+  "FALL THROUGH",
+  "THE EARTH"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "JUMP IN.",
+   "38 MINUTES."
+  ],
+  "scene": "cutaway",
+  "p": {
+   "open": 0.8,
+   "r": 470,
+   "y": 1330,
+   "tunnel": 1
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://arxiv.org/abs/1308.1342"
+ ],
+ "shots": [
+  {
+   "scene": "cutaway",
+   "say": "*Jump into a hole*|through *the whole Earth.*",
+   "p": {
+    "open": 0.8,
+    "r": 390,
+    "y": 990,
+    "tunnel": 1,
+    "move": 1.0,
+    "from": {
+     "open": 0.02
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7,918 MILES",
+    "unit": "straight through",
+    "pill": "THE FALL"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "How long|to the *other side?*",
+   "p": {
+    "r": 360
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "First, *forget* the heat,|the air and the lava.",
+   "p": {
+    "r": 420
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "You *drop.* Faster.|And *faster.*",
+   "p": {
+    "r": 390,
+    "fall": 6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "FASTER",
+    "unit": "every single second",
+    "pill": "YOUR SPEED"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "At the *center,*|gravity pulls *nowhere.*",
+   "p": {
+    "r": 440,
+    "layer": 0,
+    "layer_name": "ZERO PULL"
+   },
+   "hud": {
+    "kind": "text",
+    "text": "WEIGHTLESS",
+    "unit": "dead center",
+    "pill": "YOU"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "But you are going *way* too fast|to stop.",
+   "p": {
+    "r": 400
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "So you *coast* up|the other side,",
+   "p": {},
+   "hud": {
+    "num": [
+     0,
+     38
+    ],
+    "unit": "minutes, about",
+    "pill": "THE FALL",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "slower... and slower...",
+   "p": {}
+  },
+  {
+   "scene": "cutaway",
+   "say": "and *step out.*|Thirty-eight minutes.",
+   "p": {
+    "r": 370
+   },
+   "big": {
+    "text": "38 MINUTES",
+    "when": 0.5,
+    "y": 560
+   },
+   "hud": {
+    "kind": "text",
+    "text": "38 MINUTES",
+    "unit": "pole to pole, about",
+    "pill": "THE FALL",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "That's an average of|*12,500 miles an hour.*",
+   "p": {
+    "r": 390
+   },
+   "big": {
+    "text": "12,500 MPH",
+    "when": 0.4,
+    "y": 560
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "But *miss* the edge...|and you fall right back.",
+   "p": {
+    "fall": 1
+   },
+   "hud": {
+    "kind": "text",
+    "text": "AGAIN",
+    "unit": "and again, forever",
+    "pill": "OOPS",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "So, *one more time:*",
+   "p": {
+    "r": 390
+   },
+   "gap": 0.05
+  }
+ ]
+}

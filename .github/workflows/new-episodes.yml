@@ -1,0 +1,72 @@
+name: FactShock - New Episodes
+
+# Fills the shelf when fewer than two weeks of episodes are left. Never touches YouTube.
+on:
+  workflow_dispatch:
+  schedule:
+    # Early morning UTC, hours away from every check of the daily videos.
+    - cron: '27 4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with the video workflow, so both never write to main at the same time.
+  group: factshock-video-production
+  cancel-in-progress: false
+
+jobs:
+  write:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Count the waiting episodes
+        id: shelf
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          from pathlib import Path
+          from episodes import unaired
+          wanted = int(re.search(r'^SHELF = (\d+)', Path('write_episode.py').read_text(), re.M)[1])
+          waiting = len(unaired(json.loads(Path('fact_history.json').read_text())))
+          print(f'waiting={waiting}')
+          print(f'needed={str(waiting < wanted).lower()}')
+          PY
+
+      - name: Install the drawing tools
+        if: steps.shelf.outputs.needed == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2 fontconfig gcc
+          python -m pip install -r requirements.txt
+
+      - name: Write and check new episodes
+        id: write
+        if: steps.shelf.outputs.needed == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          WRITER_MODEL: ${{ vars.WRITER_MODEL }}
+          CHECKER_MODEL: ${{ vars.CHECKER_MODEL }}
+          WRITER_BUDGET_USD: ${{ vars.WRITER_BUDGET_USD }}
+        run: python write_episode.py
+
+      - name: Save them
+        if: always() && steps.shelf.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          git add studio/episodes
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          python -m unittest test_factshock
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "FactShock new episodes"
+          git push origin HEAD:refs/heads/main

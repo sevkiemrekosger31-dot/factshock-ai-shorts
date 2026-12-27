@@ -1,0 +1,200 @@
+{
+ "id": "half-of-you-is-not-human",
+ "category": "body",
+ "mood": "body",
+ "title": "Only About Half of Your Cells Are Human",
+ "description": "You carry roughly 38 trillion bacteria next to about 30 trillion human cells. Together those bacteria weigh only about 7 ounces.",
+ "hashtags": [
+  "#Shorts",
+  "#HumanBody",
+  "#Science"
+ ],
+ "hook": [
+  "HALF OF YOU",
+  "IS NOT HUMAN"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "HALF OF YOU",
+   "ISN'T HUMAN"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 4900,
+   "hi": 2160,
+   "color": "green",
+   "color2": "red"
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "Only about *half*|of your cells are *human.*",
+   "p": {
+    "n": 1000000,
+    "share": 0.441,
+    "color": "green",
+    "color2": "red",
+    "move": 1.5,
+    "from": {
+     "n": 900
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "RED = HUMAN",
+    "unit": "green = everything else",
+    "pill": "YOUR BODY"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "The *rest?*|Bacteria. *Passengers.*",
+   "p": {
+    "near": 0.75
+   }
+  },
+  {
+   "scene": "field",
+   "say": "About *30 trillion*|human cells...",
+   "p": {
+    "near": 0.45
+   },
+   "hud": {
+    "num": [
+     1000000000.0,
+     30000000000000.0
+    ],
+    "log": true,
+    "unit": "human cells, about",
+    "pill": "YOU",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "and *38 trillion* bacteria,|along for the ride.",
+   "p": {
+    "near": 1
+   },
+   "hud": {
+    "num": [
+     1000000000.0,
+     38000000000000.0
+    ],
+    "log": true,
+    "unit": "bacteria, about",
+    "pill": "PASSENGERS",
+    "color": "green"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "By the numbers,|you're a *minority* in yourself.",
+   "p": {
+    "near": 0.85
+   },
+   "big": {
+    "text": "44% YOU",
+    "when": 0.5,
+    "y": 590,
+    "color": "red"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "So why do you still|*look* like you?",
+   "cut": true,
+   "p": {
+    "bodies": [
+     {
+      "name": "BACTERIUM",
+      "kind": "virus",
+      "r": 1
+     },
+     {
+      "name": "HUMAN CELL",
+      "kind": "cell",
+      "r": 9
+     }
+    ],
+    "focus": 0,
+    "px": 230
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SIZE",
+    "unit": "is everything",
+    "pill": "WHY"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Because *this* is a bacterium...",
+   "p": {
+    "px": 280
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "and *this* is one human cell.",
+   "p": {
+    "focus": 1,
+    "px": 330,
+    "move": 1.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "~10×",
+    "unit": "wider, roughly",
+    "pill": "A HUMAN CELL",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "All 38 trillion together|weigh about *seven ounces.*",
+   "p": {
+    "px": 300
+   },
+   "big": {
+    "text": "7 OUNCES",
+    "when": 0.6,
+    "y": 512,
+    "size": 96,
+    "color": "green"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "That is less than|*a cup of water.*",
+   "p": {
+    "px": 280
+   }
+  },
+  {
+   "scene": "field",
+   "say": "So next time you feel *alone,*",
+   "cut": true,
+   "p": {
+    "n": 1000000,
+    "share": 0.441,
+    "near": 0.6
+   }
+  },
+  {
+   "scene": "field",
+   "say": "remember:",
+   "p": {
+    "near": 1
+   },
+   "gap": 0.05
+  }
+ ]
+}

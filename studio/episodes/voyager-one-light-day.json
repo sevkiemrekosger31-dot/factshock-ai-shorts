@@ -1,0 +1,256 @@
+{
+ "id": "voyager-one-light-day",
+ "category": "space",
+ "mood": "space",
+ "title": "49 Years of Flying. Light Does It in One Day.",
+ "description": "Voyager 1 left Earth in 1977. In November 2026 it finally got one light-day away. Here is what that looks like to scale.",
+ "hashtags": [
+  "#Shorts",
+  "#Voyager",
+  "#NASA"
+ ],
+ "hook": [
+  "49 YEARS",
+  "VS 1 DAY"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "49 YEARS",
+   "VS 1 DAY"
+  ],
+  "scene": "void",
+  "p": {},
+  "props": [
+   {
+    "shape": "probe",
+    "x": 540,
+    "y": 1330,
+    "size": 820
+   }
+  ],
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
+ ],
+ "shots": [
+  {
+   "scene": "void",
+   "say": "This machine has been *flying*|for *49 years.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "probe",
+     "y": 1040,
+     "size": 640,
+     "still": true
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "1977",
+    "unit": "the year Voyager 1 left Earth",
+    "pill": "LAUNCHED"
+   }
+  },
+  {
+   "scene": "void",
+   "say": "*Light* covers the same trip|in *one day.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "probe",
+     "y": 1040,
+     "size": 640,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "span",
+   "say": "Start at *Earth.*",
+   "p": {
+    "lo": 0,
+    "width": 16100000000.0,
+    "y1": 560,
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 40,
+      "color": "blue",
+      "size": 58
+     },
+     {
+      "name": "NEPTUNE'S ORBIT",
+      "kind": "neptune",
+      "at": 2790000000.0,
+      "r": 15388,
+      "min": 18,
+      "size": 38
+     },
+     {
+      "name": "VOYAGER 1",
+      "at": 16100000000.0,
+      "color": "red",
+      "size": 58
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     0,
+     16100000000.0
+    ],
+    "unit": "miles away",
+    "pill": "VOYAGER 1"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Neptune,* the last planet?|Voyager passed it *long ago.*",
+   "p": {
+    "lo": -900000000.0,
+    "width": 17800000000.0,
+    "move": 2.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "16.1 BILLION",
+    "unit": "miles away",
+    "pill": "VOYAGER 1"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It flies at|*38,000 miles an hour.*",
+   "p": {
+    "lo": -300000000.0,
+    "width": 16700000000.0,
+    "move": 2.2
+   },
+   "big": {
+    "text": "38,000 MPH",
+    "when": 0.3,
+    "y": 900
+   }
+  },
+  {
+   "scene": "span",
+   "say": "And it took *49 years*|to get this far.",
+   "p": {
+    "lo": 0,
+    "width": 16100000000.0,
+    "bracket": {
+     "a": 0,
+     "b": 16100000000.0,
+     "text": "49",
+     "sub": "YEARS",
+     "size": 170
+    }
+   },
+   "hud": {
+    "num": [
+     0,
+     49
+    ],
+    "unit": "years of flying",
+    "pill": "VOYAGER 1"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Now watch *a beam of light.*",
+   "p": {
+    "go": {
+     "a": 0,
+     "b": 16100000000.0,
+     "speed": 6192307692.307693,
+     "delay": 0.5
+    }
+   },
+   "hud": {
+    "num": [
+     0,
+     24
+    ],
+    "unit": "hours",
+    "pill": "LIGHT",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Twenty-four hours.* Done.",
+   "p": {},
+   "hud": {
+    "kind": "text",
+    "text": "24 HOURS",
+    "unit": "same distance",
+    "pill": "LIGHT",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So say *hello* to it|on *Monday* morning,",
+   "p": {},
+   "hud": {
+    "kind": "text",
+    "text": "MONDAY",
+    "unit": "you say hello",
+    "pill": "RADIO CALL"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "and even at light speed,|the answer comes *Wednesday.*",
+   "p": {
+    "go": {
+     "a": 16100000000.0,
+     "b": 0,
+     "speed": 8944444444.444445
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "WEDNESDAY",
+    "unit": "you hear back",
+    "pill": "RADIO CALL",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "That is the farthest thing|*humans have ever sent.*",
+   "p": {
+    "lo": 5000000000.0,
+    "width": 11600000000.0,
+    "move": 2.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "16.1 BILLION",
+    "unit": "miles away",
+    "pill": "VOYAGER 1"
+   }
+  },
+  {
+   "scene": "void",
+   "say": "And it's *still going.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "probe",
+     "y": 1040,
+     "size": 640
+    }
+   ],
+   "gap": 0.05
+  }
+ ]
+}

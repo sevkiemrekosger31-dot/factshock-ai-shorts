@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from episodes import choose_fact
+from episodes import KEEP, choose_fact
 from release_clock import delivery, parse, target
 from generate_short import HISTORY, load_history
 
@@ -54,7 +54,7 @@ def available(records, run, slot):
 
 def reserve(records, run, slot):
     history, topic = available(records, run, slot)
-    expected = (history + [topic])[-200:]
+    expected = (history + [topic])[-KEEP:]
     if (json.loads((OUTPUT / 'fact_check.json').read_text())['id'] != topic or
             json.loads((OUTPUT / 'next_fact_history.json').read_text()) != expected):
         raise RuntimeError('Topic or history changed since rendering')

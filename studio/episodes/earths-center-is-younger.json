@@ -1,0 +1,188 @@
+{
+ "id": "earths-center-is-younger",
+ "category": "earth",
+ "mood": "time",
+ "title": "Earth's Center Is Younger Than Its Surface",
+ "description": "Gravity slows time. Einstein's equations say Earth's center has aged about two and a half years less than the ground you stand on.",
+ "hashtags": [
+  "#Shorts",
+  "#Earth",
+  "#Physics"
+ ],
+ "hook": [
+  "EARTH'S CENTER",
+  "IS YOUNGER"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "THIS PART",
+   "IS YOUNGER"
+  ],
+  "scene": "cutaway",
+  "p": {
+   "open": 0.8,
+   "r": 470,
+   "y": 1330
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://arxiv.org/abs/1604.05507"
+ ],
+ "shots": [
+  {
+   "scene": "cutaway",
+   "say": "*Earth's center*|is *younger* than its surface.",
+   "p": {
+    "open": 0.8,
+    "r": 390,
+    "y": 990,
+    "from": {
+     "open": 0.02
+    },
+    "move": 1.2
+   },
+   "hud": {
+    "kind": "text",
+    "text": "2.5 YEARS",
+    "unit": "younger, about",
+    "pill": "THE CORE"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "Same planet. Same *birthday.*",
+   "p": {
+    "r": 360
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "But *time* down there|runs *slower.*",
+   "p": {
+    "r": 430,
+    "layer": 0,
+    "layer_name": "SLOWER TIME"
+   },
+   "hud": {
+    "kind": "text",
+    "text": "TIME",
+    "unit": "is not the same everywhere",
+    "pill": "EINSTEIN"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "*Gravity* bends time.|That is Einstein, 1915.",
+   "p": {
+    "r": 400
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "The deeper you go,|the slower clocks *tick.*",
+   "p": {
+    "fall": 1,
+    "fall_part": 0.5
+   },
+   "hud": {
+    "kind": "text",
+    "text": "SLOWER",
+    "unit": "and slower",
+    "pill": "CLOCKS"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "The difference is *tiny.*|Under a *billionth* of a second",
+   "p": {
+    "r": 380
+   },
+   "hud": {
+    "kind": "text",
+    "text": "0.0000000006 s",
+    "unit": "lost every second, about",
+    "pill": "THE CORE"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "every second. But Earth|is *4.5 billion years* old.",
+   "p": {
+    "at": 24,
+    "look": "earth",
+    "move": 2.2,
+    "from": {
+     "at": 0
+    }
+   },
+   "hud": {
+    "num": [
+     1,
+     4540000000.0
+    ],
+    "log": true,
+    "unit": "years",
+    "pill": "AGE OF EARTH"
+   }
+  },
+  {
+   "scene": "dial",
+   "say": "So it *adds up...*",
+   "p": {}
+  },
+  {
+   "scene": "cutaway",
+   "say": "to about *two and a half years.*",
+   "cut": true,
+   "p": {
+    "open": 0.8,
+    "r": 400,
+    "y": 990
+   },
+   "big": {
+    "text": "2.5 YEARS",
+    "when": 0.4,
+    "y": 560
+   },
+   "hud": {
+    "kind": "text",
+    "text": "2.5 YEARS",
+    "unit": "younger, about",
+    "pill": "THE CORE",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "For decades, physicists|quoted *a day or two.*",
+   "p": {
+    "r": 370
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "In *2016,* three of them|redid the math. *Years.*",
+   "p": {
+    "r": 420
+   },
+   "hud": {
+    "kind": "text",
+    "text": "DAYS → YEARS",
+    "unit": "corrected in 2016",
+    "pill": "OOPS",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "cutaway",
+   "say": "So right under your feet,|*it is still the past.*",
+   "p": {
+    "r": 390
+   },
+   "gap": 0.05
+  }
+ ]
+}
