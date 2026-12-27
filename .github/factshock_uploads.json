@@ -75,8 +75,10 @@
     "video_id": "yuHxLibfVD4"
   },
   "52175102924": {
+    "publish_at": "2026-12-27T23:00:00Z",
     "slot": "2026-12-27-23",
-    "status": "pending",
-    "topic": "shark-older-than-the-usa"
+    "status": "scheduled",
+    "topic": "shark-older-than-the-usa",
+    "video_id": "rrnpE-fYy2o"
   }
 }
