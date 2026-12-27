@@ -1,0 +1,367 @@
+{
+ "id": "point-nemo-nearest-human",
+ "category": "earth",
+ "mood": "deep",
+ "title": "Here, Your Nearest Neighbor Is in Space",
+ "description": "Point Nemo is about 1,670 miles from the nearest land. When the Space Station flies over, its crew can be the closest humans.",
+ "hashtags": [
+  "#Shorts",
+  "#Ocean",
+  "#Space"
+ ],
+ "hook": [
+  "THE LONELIEST",
+  "PLACE ON EARTH"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "NOBODY",
+   "LIVES HERE"
+  ],
+  "scene": "globe",
+  "p": {
+   "r": 430,
+   "y": 1330,
+   "lon": 0.157,
+   "lat": -0.75,
+   "spin": 0,
+   "pins": [
+    {
+     "name": "POINT NEMO",
+     "at": [
+      -48.88,
+      -123.39
+     ],
+     "side": "b",
+     "color": "red",
+     "size": 64
+    }
+   ]
+  },
+  "y": 300,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/nemo.html"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "Out *here,* your nearest neighbor|can be an *astronaut.*",
+   "p": {
+    "r": 430,
+    "y": 1010,
+    "lon": 0.157,
+    "lat": -0.75,
+    "spin": 0,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "POINT NEMO",
+    "unit": "South Pacific Ocean",
+    "pill": "YOU ARE HERE"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "This is *Point Nemo.*",
+   "p": {
+    "r": 620,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58,
+      "delay": -1
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "No place in the ocean|is *farther from land.*",
+   "p": {
+    "r": 560,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58,
+      "delay": -1
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The nearest island?|*1,670 miles* away.",
+   "p": {
+    "r": 500,
+    "along": 1,
+    "path": [
+     [
+      -48.88,
+      -123.39
+     ],
+     [
+      -24.68,
+      -124.79
+     ]
+    ],
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 52,
+      "delay": -1
+     },
+     {
+      "name": "DUCIE ISLAND",
+      "at": [
+       -24.68,
+       -124.79
+      ],
+      "side": "t",
+      "delay": 0.8
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     0,
+     1670
+    ],
+    "unit": "miles to the nearest land",
+    "pill": "POINT NEMO"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "That's like standing in *Denver,*|and the next person|is in *New York.*",
+   "p": {
+    "r": 780,
+    "y": 1010,
+    "lon": 0.235,
+    "lat": 0.68,
+    "along": 1,
+    "path": [
+     [
+      39.74,
+      -104.99
+     ],
+     [
+      40.71,
+      -74.01
+     ]
+    ],
+    "bow": 2.5,
+    "pins": [
+     {
+      "name": "DENVER",
+      "at": [
+       39.74,
+       -104.99
+      ],
+      "side": "b"
+     },
+     {
+      "name": "NEW YORK",
+      "at": [
+       40.71,
+       -74.01
+      ],
+      "side": "t"
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1,630 MILES",
+    "unit": "Denver to New York",
+    "pill": "COMPARE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Now look *up.*",
+   "p": {
+    "env": "sea",
+    "at": 700000,
+    "view": 900000,
+    "mid": 1000,
+    "move": 2.0,
+    "from": {
+     "at": 10,
+     "view": 900
+    }
+   },
+   "hud": {
+    "track": "at",
+    "times": 0.0001893939393939394,
+    "unit": "miles up",
+    "pill": "POINT NEMO"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "The *Space Station* flies|only 250 miles overhead.",
+   "p": {
+    "at": 1100000
+   },
+   "props": [
+    {
+     "shape": "station",
+     "y": 760,
+     "x": 540,
+     "size": 620,
+     "name": "SPACE STATION",
+     "dy": 190
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "So when it passes over...",
+   "p": {
+    "at": 1200000,
+    "move": 1.6
+   },
+   "props": [
+    {
+     "shape": "station",
+     "y": 760,
+     "x": 540,
+     "size": 620,
+     "still": true,
+     "grow": 0.12,
+     "name": "SPACE STATION",
+     "dy": 190
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "the *closest humans* to you|are the ones *in orbit.*",
+   "p": {
+    "at": 1300000,
+    "move": 2.2
+   },
+   "props": [
+    {
+     "shape": "station",
+     "y": 760,
+     "x": 540,
+     "size": 694,
+     "still": true,
+     "name": "SPACE STATION",
+     "dy": 190
+    }
+   ],
+   "big": {
+    "text": "6× CLOSER",
+    "when": 0.4,
+    "y": 1290,
+    "size": 110
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Six times* closer|than anyone on land.",
+   "cut": true,
+   "p": {
+    "r": 470,
+    "y": 1010,
+    "lon": 0.157,
+    "lat": -0.75,
+    "spin": 0,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "POINT NEMO",
+    "unit": "South Pacific Ocean",
+    "pill": "YOU ARE HERE"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Want to be *left alone?*",
+   "p": {
+    "r": 560,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58,
+      "delay": -1
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Good news.",
+   "p": {
+    "r": 430,
+    "pins": [
+     {
+      "name": "POINT NEMO",
+      "at": [
+       -48.88,
+       -123.39
+      ],
+      "side": "b",
+      "color": "red",
+      "size": 58,
+      "delay": -1
+     }
+    ]
+   },
+   "gap": 0.05
+  }
+ ]
+}

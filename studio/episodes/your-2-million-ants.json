@@ -1,0 +1,198 @@
+{
+ "id": "your-2-million-ants",
+ "category": "animals",
+ "mood": "earth",
+ "title": "Your Personal Share of Ants Is Over 2 Million",
+ "description": "Scientists estimate 20 quadrillion ants on Earth. That is more than 2 million for every person alive.",
+ "hashtags": [
+  "#Shorts",
+  "#Ants",
+  "#Nature"
+ ],
+ "hook": [
+  "2 MILLION ANTS",
+  "ARE YOURS"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "2 MILLION",
+   "ANTS EACH"
+  ],
+  "scene": "field",
+  "p": {
+   "n": 6400,
+   "color": "red",
+   "hi": 1,
+   "color2": "blue"
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://phys.org/news/2022-09-earth-harbours-ants-wild-birds.pdf",
+  "https://phys.org/news/2022-09-ants-earth-quadrillion.html",
+  "https://www.cbsnews.com/news/ants-earth-20-quadrillion-science-study"
+ ],
+ "shots": [
+  {
+   "scene": "field",
+   "say": "*Two million ants.*|That is *your share.*",
+   "p": {
+    "n": 1000000,
+    "color": "red",
+    "color2": "blue",
+    "hi": 1,
+    "move": 1.6,
+    "from": {
+     "n": 700,
+     "hi": 1
+    }
+   },
+   "hud": {
+    "track": "n",
+    "unit": "ants on screen",
+    "pill": "YOUR SHARE"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "You're the *blue* dot.|Hi.",
+   "p": {
+    "near": 0.013,
+    "move": 1.3
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And this field?|Only *a million.*",
+   "p": {
+    "near": 1,
+    "move": 1.3
+   }
+  },
+  {
+   "scene": "field",
+   "say": "That's not even *half*|of what you're owed.",
+   "p": {},
+   "big": {
+    "text": "×2 AND MORE",
+    "when": 0.4,
+    "y": 590
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Scientists added up *hundreds*|of ant counts worldwide.",
+   "cut": true,
+   "p": {
+    "r": 310,
+    "y": 960
+   },
+   "hud": {
+    "kind": "text",
+    "text": "489 STUDIES",
+    "unit": "combined into one estimate",
+    "pill": "THE COUNT"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Their best estimate?|*Twenty quadrillion.*",
+   "p": {
+    "r": 340
+   },
+   "hud": {
+    "num": [
+     1000000000.0,
+     2e+16
+    ],
+    "log": true,
+    "unit": "ants on Earth, estimated",
+    "pill": "THE COUNT",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "That is a 20|with *fifteen zeros.*",
+   "p": {
+    "r": 300
+   },
+   "hud": {
+    "kind": "text",
+    "text": "20,000,000,000,000,000",
+    "unit": "ants on Earth, estimated",
+    "pill": "THE COUNT",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Put them all on a *scale...*",
+   "p": {
+    "r": 280
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "and they *outweigh* every|wild bird and wild mammal.",
+   "cut": true,
+   "p": {
+    "bodies": [
+     {
+      "name": "WILD BIRDS + MAMMALS",
+      "kind": "animals",
+      "r": 1.0
+     },
+     {
+      "name": "ANTS",
+      "kind": "ants",
+      "r": 1.1
+     }
+    ],
+    "focus": 0,
+    "px": 195,
+    "shift": 205
+   },
+   "hud": {
+    "kind": "text",
+    "text": "12 vs 9",
+    "unit": "million tons of dry carbon, estimated",
+    "pill": "BY WEIGHT"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "*Combined.*",
+   "p": {
+    "shift": 215
+   },
+   "big": {
+    "text": "ANTS WIN",
+    "when": 0.1,
+    "y": 590,
+    "color": "red"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "So be nice out there.|You are *outnumbered.*",
+   "cut": true,
+   "p": {
+    "n": 1000000,
+    "near": 0.05,
+    "hi": 1
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Oh, and *don't forget:*",
+   "p": {
+    "near": 0.9,
+    "move": 1.0
+   },
+   "gap": 0.05
+  }
+ ]
+}

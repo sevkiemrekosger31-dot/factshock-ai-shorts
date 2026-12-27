@@ -1,0 +1,247 @@
+{
+ "id": "shark-older-than-the-usa",
+ "category": "animals",
+ "mood": "deep",
+ "title": "This Shark Is Older Than the United States",
+ "description": "Scientists dated a Greenland shark at 272 years old at the very least. The United States turned 250 in 2026.",
+ "hashtags": [
+  "#Shorts",
+  "#Shark",
+  "#Ocean"
+ ],
+ "hook": [
+  "OLDER THAN",
+  "THE USA"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "OLDER THAN",
+   "THE USA"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "sea",
+   "at": -1800,
+   "view": 20,
+   "mid": 1230,
+   "marks": [
+    {
+     "name": "",
+     "shape": "shark",
+     "feet": 19,
+     "at": -1800,
+     "x": 540,
+     "top": true
+    }
+   ]
+  },
+  "y": 310,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://oceanservice.noaa.gov/facts/greenland-shark.html"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "This *shark* is older|than the *United States.*",
+   "p": {
+    "env": "sea",
+    "at": -1800,
+    "view": 19,
+    "mid": 960,
+    "marks": [
+     {
+      "name": "GREENLAND SHARK",
+      "shape": "shark",
+      "feet": 16.4,
+      "at": -1800,
+      "x": 540,
+      "top": true
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "272+ YEARS",
+    "unit": "old, at the very least",
+    "pill": "AGE"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Not the *species.*|*One shark.*",
+   "p": {
+    "view": 18
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Scientists dated one|by the *lens of its eye.*",
+   "p": {
+    "view": 13
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "At *least* 272 years old.|Maybe as old as *512.*",
+   "p": {
+    "view": 22
+   },
+   "big": {
+    "text": "272 TO 512",
+    "sub": "YEARS OLD",
+    "when": 0.4,
+    "y": 590
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Now the *United States?*",
+   "p": {
+    "lo": 0,
+    "width": 290,
+    "y1": 560,
+    "x": 560,
+    "bodies": [
+     {
+      "name": "TODAY",
+      "at": 0,
+      "color": "white",
+      "size": 50
+     },
+     {
+      "name": "1776",
+      "note": "USA begins",
+      "at": 250,
+      "color": "red",
+      "size": 54
+     },
+     {
+      "name": "SHARK WAS ALIVE",
+      "note": "272 years, minimum",
+      "at": 272,
+      "color": "gold",
+      "size": 46,
+      "side": "l"
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     0,
+     250
+    ],
+    "unit": "years ago",
+    "pill": "REWIND"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It turned *250* in 2026.",
+   "p": {
+    "bracket": {
+     "a": 0,
+     "b": 250,
+     "text": "250",
+     "sub": "YEARS",
+     "size": 130,
+     "side": "l"
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "250 YEARS",
+    "unit": "the United States",
+    "pill": "AGE",
+    "color": "red"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So keep going *back.*|There it is.",
+   "p": {
+    "lo": 225,
+    "width": 60,
+    "move": 1.4
+   },
+   "hud": {
+    "kind": "text",
+    "text": "272+ YEARS",
+    "unit": "the shark",
+    "pill": "AGE",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*How* do you live that long?",
+   "cut": true,
+   "p": {
+    "env": "sea",
+    "at": -3000,
+    "view": 22,
+    "mid": 960,
+    "marks": [
+     {
+      "name": "GREENLAND SHARK",
+      "shape": "shark",
+      "feet": 16.4,
+      "at": -3000,
+      "x": 540,
+      "top": true
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "LIFE IN SLOW MOTION",
+    "unit": "cold, dark, deep water",
+    "pill": "HOW"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Slowly.* It grows less than|*half an inch* a year.",
+   "p": {
+    "view": 16
+   },
+   "big": {
+    "text": "½ INCH A YEAR",
+    "sub": "AT MOST",
+    "when": 0.5,
+    "y": 590,
+    "size": 110
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "And it may not be an *adult*|until it is *over 100.*",
+   "p": {
+    "view": 20
+   },
+   "big": {
+    "text": "ADULT AT 100+",
+    "when": 0.5,
+    "y": 590,
+    "size": 110
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "A *century*|of being a teenager.",
+   "p": {
+    "view": 17
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "So, next Fourth of July,|*remember:*",
+   "p": {
+    "view": 24
+   },
+   "gap": 0.05
+  }
+ ]
+}

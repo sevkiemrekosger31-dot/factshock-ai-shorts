@@ -1,0 +1,311 @@
+{
+ "id": "everest-in-the-trench",
+ "category": "earth",
+ "mood": "deep",
+ "title": "Drop Mount Everest in the Ocean and It Disappears",
+ "description": "Set Everest on the floor of the Challenger Deep and more than a mile of water would still cover the summit.",
+ "hashtags": [
+  "#Shorts",
+  "#Ocean",
+  "#Everest"
+ ],
+ "hook": [
+  "EVEREST",
+  "DISAPPEARS"
+ ],
+ "hook_y": 560,
+ "cover": {
+  "lines": [
+   "EVEREST",
+   "IS GONE"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "sea",
+   "floor": 36070,
+   "at": -22000,
+   "view": 33000,
+   "mid": 1180,
+   "marks": [
+    {
+     "name": "",
+     "shape": "everest",
+     "feet": 29032,
+     "at": -36070,
+     "x": 540,
+     "top": true
+    }
+   ]
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.ncei.noaa.gov/node/239"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "Drop *Mount Everest* in here|and it *disappears.*",
+   "p": {
+    "env": "sea",
+    "at": -19000,
+    "view": 40000,
+    "mid": 960,
+    "floor": 36070,
+    "marks": [
+     {
+      "name": "EVEREST",
+      "note": "29,032 feet",
+      "shape": "everest",
+      "feet": 29032,
+      "at": -36070,
+      "x": 540,
+      "top": true
+     }
+    ],
+    "from": {
+     "at": -6000,
+     "view": 36000
+    },
+    "move": 1.8
+   },
+   "hud": {
+    "kind": "text",
+    "text": "CHALLENGER DEEP",
+    "unit": "the deepest point in the ocean",
+    "pill": "LOCATION"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Completely.*",
+   "p": {
+    "view": 36000
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Follow me down.*",
+   "cut": true,
+   "p": {
+    "env": "sea",
+    "floor": 36070,
+    "at": -700,
+    "view": 1600,
+    "mid": 900,
+    "move": 1.3,
+    "marks": [
+     {
+      "name": "SUNLIGHT FADES",
+      "note": "656 feet",
+      "at": -656
+     },
+     {
+      "name": "TOTAL DARKNESS",
+      "note": "3,281 feet",
+      "at": -3281,
+      "color": "blue"
+     },
+     {
+      "name": "TITANIC",
+      "note": "about 12,500 feet",
+      "at": -12500,
+      "color": "gold",
+      "shape": "ship",
+      "feet": 883,
+      "x": 820
+     },
+     {
+      "name": "EVEREST WOULD END",
+      "note": "29,032 feet",
+      "at": -29032,
+      "color": "red"
+     },
+     {
+      "name": "THE BOTTOM",
+      "note": "about 36,000 feet",
+      "at": -36000,
+      "color": "red"
+     }
+    ],
+    "from": {
+     "at": 0
+    }
+   },
+   "hud": {
+    "track": "at",
+    "abs": true,
+    "unit": "feet down",
+    "pill": "DEPTH"
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "*Darkness.*",
+   "p": {
+    "at": -3600,
+    "view": 2600,
+    "move": 1.1
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "The *Titanic* is here.|Keep going.",
+   "p": {
+    "at": -12700,
+    "view": 3600,
+    "move": 1.5
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "Here is where|*Everest* would run out.",
+   "p": {
+    "at": -29100,
+    "view": 5000,
+    "move": 1.8
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "And there is *still*|more than *a mile* to go.",
+   "p": {
+    "at": -33000,
+    "view": 5000,
+    "move": 1.6
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "*Bottom.*|About 36,000 feet.",
+   "p": {
+    "at": -36000,
+    "view": 4000,
+    "move": 1.4
+   },
+   "big": {
+    "text": "36,000 FEET",
+    "when": 0.4,
+    "y": 600,
+    "color": "red"
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "*Seven miles* of ocean|right above your head.",
+   "p": {
+    "view": 3400
+   },
+   "props": [
+    {
+     "shape": "sub",
+     "y": 700,
+     "x": 700,
+     "size": 300,
+     "still": true
+    }
+   ],
+   "big": {
+    "text": "ALMOST 7 MILES",
+    "when": 0.2,
+    "y": 600
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "The tallest thing we have...",
+   "cut": true,
+   "p": {
+    "env": "sea",
+    "floor": 36070,
+    "at": -19000,
+    "view": 40000,
+    "mid": 960,
+    "marks": [
+     {
+      "name": "EVEREST",
+      "note": "29,032 feet",
+      "shape": "everest",
+      "feet": 29032,
+      "at": -36070,
+      "x": 540,
+      "top": true
+     }
+    ],
+    "from": {
+     "view": 70000
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1.3 MILES",
+    "unit": "of water above the summit",
+    "pill": "CHALLENGER DEEP",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "would not even make *a ripple.*|So go ahead:",
+   "p": {
+    "view": 36000
+   },
+   "gap": 0.05
+  }
+ ]
+}

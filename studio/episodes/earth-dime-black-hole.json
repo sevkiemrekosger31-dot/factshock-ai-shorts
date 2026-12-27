@@ -1,0 +1,232 @@
+{
+ "id": "earth-dime-black-hole",
+ "category": "space",
+ "mood": "space",
+ "title": "Crush Earth to a Dime and Light Can’t Escape",
+ "description": "Squeeze the whole Earth to the width of a dime and it becomes a black hole. The Moon would not even notice.",
+ "hashtags": [
+  "#Shorts",
+  "#BlackHole",
+  "#Space"
+ ],
+ "hook": [
+  "EARTH",
+  "→ 1 DIME"
+ ],
+ "hook_for": 1.7,
+ "cover": {
+  "lines": [
+   "EARTH",
+   "= 1 DIME"
+  ],
+  "scene": "orbs",
+  "p": {
+   "bodies": [
+    {
+     "kind": "hole",
+     "r": 8.87
+    },
+    {
+     "kind": "dime",
+     "r": 8.955
+    }
+   ],
+   "focus": 0,
+   "px": 235,
+   "shift": -265
+  },
+  "cy": 1027,
+  "to": 1290,
+  "y": 360,
+  "shade": 0.15
+ },
+ "sources": [
+  "https://imagine.gsfc.nasa.gov/science/activities/try_l2/black_holes.html",
+  "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/coin-specifications",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "*Crush the Earth*|to the width of a *dime,*",
+   "p": {
+    "r": 330,
+    "y": 930,
+    "lon": 0.26
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7,918 miles",
+    "pill": "WIDTH",
+    "unit": "Earth, right now"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "and even *light*|can't get out.",
+   "p": {
+    "r": 318
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Same oceans. Same mountains.|*Same you.*",
+   "p": {
+    "r": 90,
+    "move": 2.4
+   },
+   "hud": {
+    "num": [
+     7918,
+     2
+    ],
+    "log": true,
+    "suffix": " miles",
+    "pill": "WIDTH",
+    "unit": "and shrinking"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Squeezed.* And squeezed.",
+   "p": {
+    "r": 5,
+    "move": 1.4
+   },
+   "hud": {
+    "num": [
+     126720,
+     0.7
+    ],
+    "log": true,
+    "suffix": " in",
+    "pill": "WIDTH",
+    "unit": "and shrinking",
+    "places": 1
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "That's it.|A *black hole.*",
+   "p": {
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "hole",
+      "r": 8.87
+     },
+     {
+      "name": "A DIME",
+      "kind": "dime",
+      "r": 8.955
+     }
+    ],
+    "focus": 0,
+    "px": 185,
+    "shift": 0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "0.7 inches",
+    "pill": "WIDTH",
+    "unit": "the whole planet"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "About as *wide as a dime.*",
+   "p": {
+    "shift": -212,
+    "move": 0.8
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Here's the *strange part.*",
+   "cut": true,
+   "p": {
+    "lo": -20000,
+    "width": 262000,
+    "x": 540,
+    "bodies": [
+     {
+      "name": "EARTH, 0.7 INCHES",
+      "kind": "hole",
+      "at": 0,
+      "r": 0.0001,
+      "min": 13,
+      "color": "gold",
+      "size": 42
+     },
+     {
+      "name": "MOON",
+      "kind": "moon",
+      "at": 238855,
+      "r": 1079,
+      "min": 12
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "238,855",
+    "pill": "TO SCALE",
+    "unit": "miles apart, exactly as before"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "The *Moon*|would *never notice.*",
+   "p": {},
+   "big": {
+    "text": "NO CHANGE",
+    "when": 0.5,
+    "y": 880,
+    "color": "green",
+    "size": 110
+   }
+  },
+  {
+   "scene": "span",
+   "say": "Same mass. *Same pull.*",
+   "p": {
+    "lo": -9000,
+    "width": 251000,
+    "move": 1.8
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It would keep circling|that dime *like nothing happened.*",
+   "p": {
+    "lo": -20000,
+    "width": 262000,
+    "move": 2.6
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Relax. *Nothing in nature*|can do this to us.",
+   "cut": true,
+   "p": {
+    "r": 300,
+    "y": 930,
+    "lon": 0.25
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7,918 miles",
+    "pill": "WIDTH",
+    "unit": "Earth, right now"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "But if something *could...*",
+   "p": {
+    "r": 330
+   },
+   "gap": 0.05
+  }
+ ]
+}

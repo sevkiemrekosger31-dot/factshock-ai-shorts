@@ -1,0 +1,285 @@
+{
+ "id": "your-dna-to-the-sun",
+ "category": "body",
+ "mood": "body",
+ "title": "Your DNA Would Reach the Sun and Back 20 Times",
+ "description": "Uncoiled, the DNA in one cell is over six and a half feet long. All of yours, end to end, is about 3.9 billion miles.",
+ "hashtags": [
+  "#Shorts",
+  "#DNA",
+  "#HumanBody"
+ ],
+ "hook": [
+  "YOUR DNA",
+  "→ THE SUN"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "YOUR DNA",
+   "IS THIS LONG"
+  ],
+  "scene": "span",
+  "p": {
+   "lo": -6000000.0,
+   "width": 118000000.0,
+   "y0": 1650,
+   "y1": 860,
+   "bodies": [
+    {
+     "kind": "earth",
+     "at": 0,
+     "r": 3959,
+     "min": 80
+    },
+    {
+     "kind": "sun",
+     "at": 92955807,
+     "r": 432300,
+     "min": 150
+    }
+   ],
+   "bracket": {
+    "a": 0,
+    "b": 92955807,
+    "text": "",
+    "gap": 0,
+    "delay": -3,
+    "keep": true
+   }
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://bmcresnotes.biomedcentral.com/articles/10.1186/s13104-019-4137-z",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/"
+ ],
+ "shots": [
+  {
+   "scene": "span",
+   "say": "*Your DNA* could reach|*the Sun.*",
+   "p": {
+    "lo": -3000000.0,
+    "width": 104000000.0,
+    "x": 520,
+    "y0": 1310,
+    "y1": 820,
+    "bracket": {
+     "a": 0,
+     "b": 92955807,
+     "text": "",
+     "gap": 0,
+     "delay": -3,
+     "keep": true
+    },
+    "bodies": [
+     {
+      "name": "YOU",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 60,
+      "color": "blue",
+      "size": 60
+     },
+     {
+      "name": "THE SUN",
+      "kind": "sun",
+      "at": 92955807,
+      "r": 432300,
+      "min": 125,
+      "color": "gold",
+      "size": 60
+     }
+    ],
+    "go": {
+     "a": 0,
+     "b": 92955807,
+     "speed": 60000000.0,
+     "who": "beam"
+    }
+   },
+   "hud": {
+    "num": [
+     0,
+     92955807
+    ],
+    "unit": "miles",
+    "pill": "YOUR DNA"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "And *come back.*",
+   "p": {
+    "go": {
+     "a": 92955807,
+     "b": 0,
+     "speed": 100000000.0
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 ROUND TRIP",
+    "unit": "to the Sun",
+    "pill": "YOUR DNA"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "And do it *nineteen* more times.",
+   "p": {},
+   "hud": {
+    "num": [
+     1,
+     20
+    ],
+    "unit": "round trips to the Sun, about",
+    "pill": "YOUR DNA",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Here is *one* of your cells.",
+   "p": {
+    "bodies": [
+     {
+      "name": "ONE CELL",
+      "kind": "cell",
+      "r": 1
+     }
+    ],
+    "focus": 0,
+    "px": 250
+   },
+   "hud": {
+    "kind": "text",
+    "text": "0.0004 INCHES",
+    "unit": "typical width",
+    "pill": "ONE CELL"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "The DNA *packed inside it*|is taller than you are.",
+   "p": {
+    "px": 320
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "*Six and a half feet* of it.",
+   "p": {
+    "px": 290
+   },
+   "big": {
+    "text": "6.5 FEET",
+    "sub": "IN ONE CELL",
+    "when": 0.2,
+    "y": 600
+   },
+   "hud": {
+    "kind": "text",
+    "text": "6.8 FEET",
+    "unit": "of DNA, on average",
+    "pill": "ONE CELL"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And you have about|*three trillion* cells with DNA.",
+   "p": {
+    "n": 1000000,
+    "color": "red",
+    "move": 1.7,
+    "from": {
+     "n": 1
+    }
+   },
+   "hud": {
+    "num": [
+     1,
+     3000000000000.0
+    ],
+    "log": true,
+    "pill": "CELLS WITH DNA",
+    "unit": "each dot is 3 million"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "Line it all up...",
+   "p": {
+    "near": 0.7
+   }
+  },
+  {
+   "scene": "span",
+   "say": "and you get|*3.9 billion miles.*",
+   "p": {
+    "lo": -3000000.0,
+    "width": 104000000.0,
+    "x": 520,
+    "bodies": [
+     {
+      "name": "YOU",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 46,
+      "color": "blue",
+      "size": 60
+     },
+     {
+      "name": "THE SUN",
+      "kind": "sun",
+      "at": 92955807,
+      "r": 432300,
+      "min": 80,
+      "color": "gold",
+      "size": 60
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     1000000.0,
+     3850000000.0
+    ],
+    "log": true,
+    "unit": "miles of DNA, about",
+    "pill": "ALL OF YOU"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "That would take *light*|almost *six hours* to cross.",
+   "p": {
+    "go": {
+     "a": 0,
+     "b": 92955807,
+     "speed": 80000000.0
+    }
+   },
+   "big": {
+    "text": "6 HOURS",
+    "sub": "AT LIGHT SPEED",
+    "when": 0.5,
+    "y": 900
+   }
+  },
+  {
+   "scene": "span",
+   "say": "All of it, folded up|*inside your body.*",
+   "p": {}
+  },
+  {
+   "scene": "span",
+   "say": "So never say|you are *small,* because...",
+   "p": {},
+   "gap": 0.05
+  }
+ ]
+}

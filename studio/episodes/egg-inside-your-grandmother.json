@@ -1,0 +1,242 @@
+{
+ "id": "egg-inside-your-grandmother",
+ "category": "body",
+ "mood": "body",
+ "title": "Part of You Began Inside Your Grandmother",
+ "description": "The egg that became you formed before your mother was even born. Here is what the odds looked like.",
+ "hashtags": [
+  "#Shorts",
+  "#Biology",
+  "#Family"
+ ],
+ "hook": [
+  "BEFORE MOM",
+  "WAS BORN"
+ ],
+ "hook_y": 600,
+ "cover": {
+  "lines": [
+   "YOU, INSIDE",
+   "GRANDMA"
+  ],
+  "scene": "orbs",
+  "p": {
+   "bodies": [
+    {
+     "kind": "cell",
+     "r": 1
+    }
+   ],
+   "focus": 0,
+   "px": 430,
+   "drop": 330
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://www.merckmanuals.com/home/multimedia/table/how-many-eggs"
+ ],
+ "shots": [
+  {
+   "scene": "orbs",
+   "say": "*Part of you* began|inside your *grandmother.*",
+   "p": {
+    "bodies": [
+     {
+      "name": "",
+      "kind": "cell",
+      "r": 1
+     }
+    ],
+    "focus": 0,
+    "px": 260,
+    "from": {
+     "focus": 0
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1 CELL",
+    "unit": "half of the start of you",
+    "pill": "YOU"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "It's *not* a figure|of speech.",
+   "p": {
+    "px": 330
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "The *egg* that became you|formed before Mom was *born.*",
+   "p": {
+    "px": 280
+   },
+   "big": {
+    "text": "BEFORE BIRTH",
+    "when": 0.6,
+    "y": 600
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So picture *three* generations.",
+   "p": {
+    "lo": 0,
+    "width": 60,
+    "y1": 600,
+    "bodies": [
+     {
+      "name": "GRANDMA",
+      "at": 2,
+      "color": "gold",
+      "size": 66
+     },
+     {
+      "name": "MOM",
+      "at": 29,
+      "color": "white",
+      "size": 66
+     },
+     {
+      "name": "YOU",
+      "at": 56,
+      "color": "blue",
+      "size": 66
+     }
+    ]
+   },
+   "hud": {
+    "kind": "text",
+    "text": "3 GENERATIONS",
+    "unit": "on your mother's side",
+    "pill": "FAMILY LINE"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Mom* was still in the womb.|Your cell was *already there.*",
+   "p": {
+    "go": {
+     "a": 56,
+     "b": 3,
+     "speed": 24
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "ALREADY THERE",
+    "unit": "inside Mom, inside Grandma",
+    "pill": "YOUR CELL"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And it was *not alone.*",
+   "p": {
+    "n": 2000,
+    "hi": 0,
+    "color": "red",
+    "color2": "blue",
+    "from": {
+     "n": 1
+    }
+   },
+   "hud": {
+    "num": [
+     1,
+     7000000.0
+    ],
+    "log": true,
+    "pill": "EGG CELLS",
+    "unit": "before Mom was born, about"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "About *seven million* others|were right next to it.",
+   "p": {
+    "n": 1000000,
+    "move": 1.8
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7 MILLION",
+    "unit": "before Mom was born, about",
+    "pill": "EGG CELLS"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "In a whole lifetime,|only around *400* get released.",
+   "p": {
+    "hi": 57,
+    "near": 0.1,
+    "move": 1.6
+   },
+   "hud": {
+    "kind": "text",
+    "text": "400",
+    "unit": "released in a lifetime, about",
+    "pill": "EGG CELLS",
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "field",
+   "say": "And *one* of them...",
+   "p": {
+    "hi": 1,
+    "near": 0.012,
+    "move": 1.2
+   },
+   "hud": {
+    "kind": "text",
+    "text": "1",
+    "unit": "out of about 7 million",
+    "pill": "YOU",
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "was *you.*",
+   "p": {
+    "bodies": [
+     {
+      "name": "YOU",
+      "kind": "cell",
+      "r": 1
+     }
+    ],
+    "focus": 0,
+    "px": 300
+   },
+   "big": {
+    "text": "YOU",
+    "when": 0.2,
+    "y": 600,
+    "size": 170,
+    "color": "blue"
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "So call your *grandma* today.",
+   "p": {
+    "px": 280
+   }
+  },
+  {
+   "scene": "orbs",
+   "say": "Tell her:",
+   "p": {
+    "px": 260
+   },
+   "gap": 0.05
+  }
+ ]
+}

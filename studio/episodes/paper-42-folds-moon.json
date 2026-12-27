@@ -1,0 +1,267 @@
+{
+ "id": "paper-42-folds-moon",
+ "category": "numbers",
+ "mood": "space",
+ "title": "Fold Paper 42 Times and It Reaches the Moon",
+ "description": "Every fold doubles the thickness. Watch an ordinary sheet of paper grow past the Statue of Liberty, past space, to the Moon.",
+ "hashtags": [
+  "#Shorts",
+  "#Math",
+  "#Moon"
+ ],
+ "hook": [
+  "42 FOLDS",
+  "= THE MOON"
+ ],
+ "hook_y": 620,
+ "cover": {
+  "lines": [
+   "42 FOLDS",
+   "= THE MOON"
+  ],
+  "scene": "plunge",
+  "p": {
+   "env": "rock",
+   "stack": true,
+   "at": 205000,
+   "view": 60000,
+   "mid": 1180
+  },
+  "props": [
+   {
+    "shape": "world:moon",
+    "x": 540,
+    "y": 1160,
+    "size": 330
+   }
+  ],
+  "y": 330,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "plunge",
+   "say": "*Fold a sheet of paper*|*42 times,*",
+   "p": {
+    "env": "rock",
+    "stack": true,
+    "at": 205000,
+    "view": 60000,
+    "mid": 1180,
+    "move": 2.4,
+    "from": {
+     "at": 196000
+    }
+   },
+   "props": [
+    {
+     "shape": "world:moon",
+     "x": 540,
+     "y": 1160,
+     "size": 330,
+     "still": true
+    }
+   ],
+   "hud": {
+    "kind": "text",
+    "text": "42 FOLDS",
+    "unit": "and it reaches the Moon",
+    "pill": "THICKNESS"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "and you'll hit *the Moon.*",
+   "p": {},
+   "props": [
+    {
+     "shape": "world:moon",
+     "x": 540,
+     "y": 1160,
+     "size": 330,
+     "still": true
+    }
+   ]
+  },
+  {
+   "scene": "plunge",
+   "say": "*Ten folds:*|as thick as *a fist.*",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "stack": true,
+    "at": 0.336,
+    "view": 1.5,
+    "mid": 1000,
+    "move": 1.3,
+    "marks": [
+     {
+      "name": "STATUE OF LIBERTY",
+      "note": "305 feet",
+      "at": 0,
+      "shape": "liberty",
+      "feet": 305,
+      "x": 850,
+      "top": true
+     }
+    ],
+    "from": {
+     "at": 0.00033
+    }
+   },
+   "hud": {
+    "kind": "folds",
+    "pill": "THICKNESS",
+    "unit": "every fold doubles it"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Twenty folds:* taller than|the *Statue of Liberty.*",
+   "p": {
+    "at": 344,
+    "view": 560,
+    "mid": 860,
+    "move": 1.7
+   },
+   "hud": {
+    "kind": "folds",
+    "pill": "THICKNESS",
+    "unit": "344 feet"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "*Thirty folds:*|you're *in space.*",
+   "p": {
+    "at": 352273,
+    "view": 90000,
+    "move": 1.6
+   },
+   "hud": {
+    "kind": "folds",
+    "pill": "THICKNESS",
+    "unit": "66 miles up"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Forty-one folds?*|Just past *halfway to the Moon.*",
+   "p": {
+    "lo": 0,
+    "width": 246000,
+    "x": 480,
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 52,
+      "color": "blue",
+      "size": 60
+     },
+     {
+      "name": "MOON",
+      "kind": "moon",
+      "at": 238855,
+      "r": 1079,
+      "min": 30,
+      "size": 60
+     }
+    ],
+    "go": {
+     "a": 0,
+     "b": 136641,
+     "speed": 110000,
+     "who": "beam"
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "41 folds",
+    "pill": "THICKNESS",
+    "unit": "136,641 miles"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "And the *very last* fold?",
+   "p": {
+    "lo": 70000,
+    "width": 176000,
+    "move": 1.3
+   }
+  },
+  {
+   "scene": "span",
+   "say": "That *one fold*|covers *all the rest.*",
+   "p": {
+    "go": {
+     "a": 136641,
+     "b": 238855,
+     "speed": 90000
+    }
+   },
+   "hud": {
+    "kind": "text",
+    "text": "42 folds",
+    "color": "gold",
+    "pill": "THICKNESS",
+    "unit": "273,282 miles. Past the Moon."
+   }
+  },
+  {
+   "scene": "span",
+   "say": "A hundred and thirty-six|*thousand miles.* One fold.",
+   "p": {
+    "bracket": {
+     "a": 136641,
+     "b": 238855,
+     "text": "+1 FOLD",
+     "size": 100,
+     "color": "gold",
+     "gap": 80
+    }
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Of course, *nobody can.*",
+   "cut": true,
+   "p": {
+    "env": "rock",
+    "stack": true,
+    "at": 0.042,
+    "view": 0.5,
+    "mid": 1000
+   },
+   "hud": {
+    "kind": "text",
+    "text": "about 7 folds",
+    "pill": "IN REAL LIFE",
+    "unit": "before an ordinary sheet gives up"
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "Real paper quits|after a *handful* of folds.",
+   "p": {
+    "view": 0.3
+   }
+  },
+  {
+   "scene": "plunge",
+   "say": "But the math *doesn't care.*|So, in theory:",
+   "p": {
+    "at": 0.00033,
+    "view": 1.2,
+    "move": 1.2
+   },
+   "gap": 0.05
+  }
+ ]
+}

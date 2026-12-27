@@ -1,0 +1,350 @@
+{
+ "id": "lightning-515-miles",
+ "category": "earth",
+ "mood": "deep",
+ "title": "One Lightning Flash Stretched From Texas to Kansas City",
+ "description": "In October 2017 a single lightning flash ran 515 miles, from eastern Texas to near Kansas City. It is the longest ever certified.",
+ "hashtags": [
+  "#Shorts",
+  "#Lightning",
+  "#Weather"
+ ],
+ "hook": [
+  "ONE FLASH",
+  "515 MILES"
+ ],
+ "hook_y": 590,
+ "cover": {
+  "lines": [
+   "1 FLASH",
+   "515 MILES"
+  ],
+  "scene": "globe",
+  "p": {
+   "r": 3000,
+   "y": 1290,
+   "lon": 0.236,
+   "lat": 0.617,
+   "spin": 0,
+   "night": 1,
+   "bolt": [
+    [
+     31.6,
+     -95.4
+    ],
+    [
+     39.1,
+     -94.7
+    ]
+   ],
+   "bolt_time": 0.01
+  },
+  "y": 290,
+  "shade": 0.1
+ },
+ "sources": [
+  "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+ ],
+ "shots": [
+  {
+   "scene": "globe",
+   "say": "*One lightning flash*|was *515 miles long.*",
+   "p": {
+    "r": 2500,
+    "y": 960,
+    "lon": 0.236,
+    "lat": 0.617,
+    "spin": 0,
+    "night": 1,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 0.01
+   },
+   "hud": {
+    "kind": "text",
+    "text": "515 MILES",
+    "unit": "one single flash",
+    "pill": "WORLD RECORD",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Not a storm. *One flash.*",
+   "p": {
+    "r": 2900,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 0.01
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "One end was in *eastern Texas.*",
+   "p": {
+    "r": 3300,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 6,
+    "pins": [
+     {
+      "name": "EAST TEXAS",
+      "at": [
+       31.6,
+       -95.4
+      ],
+      "side": "b",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The other, near *Kansas City.*",
+   "p": {
+    "r": 3000,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 0.9,
+    "pins": [
+     {
+      "name": "EAST TEXAS",
+      "at": [
+       31.6,
+       -95.4
+      ],
+      "side": "b",
+      "color": "gold",
+      "delay": -1
+     },
+     {
+      "name": "KANSAS CITY",
+      "at": [
+       39.1,
+       -94.7
+      ],
+      "side": "t",
+      "color": "gold",
+      "delay": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Drive* that distance?",
+   "p": {
+    "r": 2700,
+    "along": 1,
+    "path": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bow": 0,
+    "pins": [
+     {
+      "name": "EAST TEXAS",
+      "at": [
+       31.6,
+       -95.4
+      ],
+      "side": "b",
+      "delay": -1
+     },
+     {
+      "name": "KANSAS CITY",
+      "at": [
+       39.1,
+       -94.7
+      ],
+      "side": "t",
+      "delay": -1
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     0,
+     8.5
+    ],
+    "places": 1,
+    "unit": "hours behind the wheel",
+    "pill": "BY CAR"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "*Eight* or *nine* hours|on the highway.",
+   "p": {
+    "along": 1,
+    "path": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "pins": [
+     {
+      "name": "EAST TEXAS",
+      "at": [
+       31.6,
+       -95.4
+      ],
+      "side": "b",
+      "delay": -1
+     },
+     {
+      "name": "KANSAS CITY",
+      "at": [
+       39.1,
+       -94.7
+      ],
+      "side": "t",
+      "delay": -1
+     }
+    ]
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Far too big to see|from *the ground.*",
+   "p": {
+    "r": 1700,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 0.01
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "A *satellite* caught it|from space.",
+   "p": {
+    "r": 420,
+    "y": 960
+   },
+   "hud": {
+    "kind": "text",
+    "text": "OCTOBER 2017",
+    "unit": "spotted from orbit",
+    "pill": "THE CATCH"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "Scientists checked it for *years.*|It became official in *2025.*",
+   "p": {
+    "r": 380
+   },
+   "hud": {
+    "kind": "text",
+    "text": "JULY 2025",
+    "unit": "certified by the World Meteorological Organization",
+    "pill": "OFFICIAL",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "The *longest flash*|ever certified on Earth.",
+   "p": {
+    "r": 2500,
+    "y": 960,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 1.2
+   },
+   "hud": {
+    "kind": "text",
+    "text": "515 MILES",
+    "unit": "one single flash",
+    "pill": "WORLD RECORD",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "And until *satellites* looked down,|no one knew they got this big.",
+   "p": {
+    "r": 2900,
+    "bolt": [
+     [
+      31.6,
+      -95.4
+     ],
+     [
+      39.1,
+      -94.7
+     ]
+    ],
+    "bolt_time": 0.01
+   }
+  },
+  {
+   "scene": "globe",
+   "say": "So count again:",
+   "p": {
+    "r": 2500
+   },
+   "gap": 0.05
+  }
+ ]
+}

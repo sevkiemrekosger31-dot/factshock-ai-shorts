@@ -1,0 +1,155 @@
+{
+ "id": "sun-loses-4-million-tons",
+ "category": "space",
+ "mood": "deep",
+ "live": true,
+ "title": "The Sun Loses 4 Million Tons Every Second",
+ "description": "Every second the Sun turns more than 4 million tons of itself into pure energy. Watch the total climb while you watch.",
+ "hashtags": [
+  "#Shorts",
+  "#Sun",
+  "#Space"
+ ],
+ "hook": [
+  "4 MILLION TONS",
+  "EVERY SECOND"
+ ],
+ "cover": {
+  "lines": [
+   "4 MILLION",
+   "TONS. GONE."
+  ],
+  "scene": "sun",
+  "p": {
+   "r": 640,
+   "top": 1010
+  },
+  "y": 330,
+  "shade": 0.2
+ },
+ "sources": [
+  "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/calculation.html",
+  "https://science.nasa.gov/sun/facts"
+ ],
+ "shots": [
+  {
+   "scene": "sun",
+   "say": "The *Sun* just lost|*four million tons.*",
+   "p": {
+    "r": 950,
+    "top": 1000,
+    "launch": true
+   },
+   "hud": {
+    "rate": 4690000.0,
+    "unit": "tons of Sun turned into light",
+    "pill": "REAL TIME",
+    "color": "gold"
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "And *again.* And *again.*",
+   "p": {
+    "r": 760,
+    "top": 1060
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "Every second, that much *matter*|becomes *pure energy.*",
+   "p": {
+    "r": 600,
+    "top": 1000
+   },
+   "big": {
+    "text": "E = mc²",
+    "when": 0.5,
+    "y": 640,
+    "size": 130
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "That's what *sunshine* is.",
+   "p": {
+    "r": 1100,
+    "top": 1000
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "So how long|until it *runs out?*",
+   "p": {
+    "r": 420,
+    "top": 720
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "It has been doing this|for over *4 billion years.*",
+   "p": {},
+   "big": {
+    "text": "4 BILLION YEARS",
+    "when": 0.4,
+    "y": 610,
+    "size": 104
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "And in all that time|it has used up...",
+   "p": {
+    "r": 300,
+    "top": 760
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "less than *a tenth*|*of one percent.*",
+   "p": {},
+   "big": {
+    "text": "0.1%",
+    "sub": "NOT EVEN",
+    "when": 0.2,
+    "y": 610,
+    "size": 150
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "Because it *really* is|that big.",
+   "p": {
+    "r": 700,
+    "top": 1000,
+    "earth": true
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "That tiny dot?|*That is all of Earth.*",
+   "p": {
+    "r": 780,
+    "top": 1000,
+    "earth": true
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "While you were watching:|*{sum:4.69:10} million tons.*",
+   "p": {
+    "r": 620,
+    "top": 1000
+   }
+  },
+  {
+   "scene": "sun",
+   "say": "Gone. *And look:*",
+   "p": {
+    "r": 950,
+    "top": 1000
+   },
+   "gap": 0.05
+  }
+ ]
+}

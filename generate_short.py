@@ -1,276 +1,206 @@
-import requests
-import base64
+"""Make the next Short: speak it, time it, score it, draw it, check it.
+
+Costs nothing per video. The voice runs on this machine and every picture is drawn by studio/.
+"""
 import json
-import math
 import os
+from pathlib import Path
 import re
 import subprocess
-import shutil
-from pathlib import Path
-from fish_retry import request_voice
+import sys
 
-from openai import OpenAI, BadRequestError
+import cv2
+import numpy as np
 
-from captions import validate, write_captions
-from episodes import youtube_description, FEATURES, SCENES, choose_fact, feature, pilot, prepare, prompt
-from soundtrack import score
-from visual_check import review, edit_map
+from episodes import KEEP, choose_fact, fact as fact_of, load, plain, youtube_description
+from studio import voice
+from studio.film import FPS, Film, enliven, guess, render
+from studio.sound import build
 
 OUT = Path('output')
 HISTORY = Path('fact_history.json')
-MODEL = os.getenv('OPENAI_MODEL', 'gpt-4.1-mini')
-IMAGE_MODEL = os.getenv('IMAGE_MODEL', 'gpt-image-2.6-flare')
-FISH_MODEL = os.getenv('FISH_MODEL', 's3-pro-free')
-FPS = 25
-# Target for images per episode. Actual billing can differ.
-IMAGE_ALLOWANCE = .135
-CLIENT = None
-
-
-def run(args):
-    subprocess.run(args, check=True)
-
-
-def duration(path):
-    return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(path)],text=True).strip())
+SHORTEST, LONGEST = 20, 50
 
 
 def load_history():
     try:
-        data=json.loads(HISTORY.read_text(encoding='utf-8')) if HISTORY.exists() else []
+        data = json.loads(HISTORY.read_text(encoding='utf-8')) if HISTORY.exists() else []
         if isinstance(data, dict):
             data = data.get('used_topics', data.get('history', data.get('used', [])))
         if not isinstance(data, list):
             raise ValueError('Unexpected history format')
         return [str(x.get('id', x.get('topic', ''))) if isinstance(x, dict) else str(x) for x in data]
-    except (ValueError,OSError) as exc:
-        if HISTORY.exists():
-            raise RuntimeError('History unreadable; refusing to reset and repeat topics') from exc
-        return []
+    except (ValueError, OSError) as exc:
+        raise RuntimeError('History unreadable; refusing to reset and repeat topics') from exc
 
 
-def voice(item):
-    if FISH_MODEL != 's3-pro-free':
-        raise RuntimeError('Paid model disabled in this configuration')
-    # Same voice, speed and two cues. Stress the event and its decisive change.
-    lead = item['scenes'][0]['narration']
-    cues = {0: '[curious] ' if lead.endswith('?') else '[emphasis] ',
-            4: '[emphasis] '}
-    spoken = ' '.join(cues.get(i, '') + s['narration'] for i,s in enumerate(item['scenes']))
-    response = request_voice('https://api.fish.audio/v1/tts',
-        plain_text=item['script'],
-        headers={'Authorization': 'Bearer ' + os.environ['FISH_API_KEY'], 'Content-Type': 'application/json', 'model': FISH_MODEL},
-        json={'text': spoken, 'reference_id': os.environ['FISH_VOICE_ID'], 'format': 'mp3',
-              'mp3_bitrate': 192, 'normalize': True, 'prosody': {'speed': .95, 'volume': 0}},
-        timeout=120)
-    (OUT/'voice.mp3').write_bytes(response.content)
-    return duration(OUT/'voice.mp3')
+# --- numbers that depend on the running time ---------------------------------
+TOTAL = re.compile(r'\{(fit|sum):([\d.]+)(?::([\d.]+))?\}')
 
 
-def generate_story_and_voice(fact, revisit=False):
-    revision = ''
-    target = 75
-    narrations = 0
-    for attempt in range(6):
+def total_of(m, seconds):
+    if m[1] == 'fit':
+        return int(float(m[2]) / seconds)
+    return int(round(float(m[2]) * seconds / float(m[3])) * float(m[3]))
+
+
+def fill(episode, seconds):
+    """{fit:499} = how many times this video fits into 499 s. {sum:125:100} = 125 a second, rounded to 100."""
+    return json.loads(TOTAL.sub(lambda m: f'{total_of(m, seconds):,}', json.dumps(episode, ensure_ascii=False)))
+
+
+def still_true(episode, spoken, seconds):
+    """Are totals worked out for `spoken` seconds right for a video of `seconds`? Saying a number changes the length a little."""
+    for m in TOTAL.finditer(json.dumps(episode)):
+        said = total_of(m, spoken)
+        if m[1] == 'fit':
+            if not -.1 <= float(m[2]) / seconds - said < 1.1:
+                return False
+        elif abs(float(m[2]) * seconds - said) > .75 * float(m[3]):
+            return False
+    return True
+
+
+def narrate(episode, cache):
+    """Speak every line. A spoken total changes the length, so repeat until the total is stable."""
+    seconds = Film(fill(episode, 32), guess(fill(episode, 32)), strict=False).total
+    for _ in range(6):
+        ready = fill(episode, seconds)
+        takes = [voice.line(plain(s.get('say_as', s['say'])), cache) for s in ready['shots']]
+        lengths = [len(x) / voice.RATE for x in takes]
+        total = Film(ready, lengths, strict=False).total
+        if still_true(episode, seconds, total):
+            return hurry(ready, takes, lengths, cache)
+        seconds = total
+    raise RuntimeError('Running time and spoken total do not settle')
+
+
+def hurry(episode, takes, lengths, cache):
+    """An exact second (a heartbeat, the end of a flash) wins over the pace of the lines before it."""
+    speed = voice.SPEED
+    while speed < 1.40:
         try:
-            if fact['id'] in FEATURES and not revisit and not attempt:
-                data = feature(fact['id'])
-            elif fact['id'] == 'yosemite-firefall' and not revisit and not attempt:
-                from firefall import yosemite
-                data = yosemite()
-            elif fact['id'] == 'liberty-repair' and not revisit and not attempt:
-                data = pilot()
-            else:
-                result = CLIENT.responses.create(
-                    model=MODEL, input=prompt(fact, target, revision, revisit),
-                    text={'format': {'type': 'json_object'}}, max_output_tokens=2200)
-                data = json.loads(result.output_text)
-            item = prepare(data, fact, revisit)
-        except (ValueError, IndexError, KeyError, TypeError, AttributeError) as exc:
-            revision = f'Correct formatting: {str(exc)[:140]}'
-            print(revision, flush=True)
-            continue
-        length = voice(item)
-        narrations += 1
-        print(f'Single take {narrations}: {length:.2f}s', flush=True)
-        if 30.1 <= length <= 39.85:
-            return item, length
-        if length < 1 or narrations >= 3:
-            break
-        # Rewrite for the real speaker. Never time-stretch speech or cut a sentence.
-        words = len(item['script'].split())
-        target = min(96, max(56, round(words*35/length)))
-        revision = (f'Last {words} words took {length:.1f} seconds. '
-                    f'Rewrite to {target} words including the opening. Keep nine beats.')
-    raise RuntimeError('No valid 30–40 second take. Stopped before image generation.')
+            Film(episode, lengths)
+            return episode, takes, lengths
+        except ValueError as late:
+            speed += .06
+            print(f'{late}. Speaking at {speed:.2f}.', flush=True)
+        end = max(i for i, s in enumerate(episode['shots']) if 'sync' in s or 'after' in s)
+        for i in range(end):
+            s = episode['shots'][i]
+            takes[i] = voice.line(plain(s.get('say_as', s['say'])), cache, speed=speed)
+            lengths[i] = len(takes[i]) / voice.RATE
+    raise RuntimeError('Narration cannot reach the exact moment in time')
 
 
-def make_captions(item, length):
-    with (OUT/'voice.mp3').open('rb') as f:
-        transcript = CLIENT.audio.transcriptions.create(
-            model='whisper-1', language='en', file=f, response_format='verbose_json',
-            timestamp_granularities=['word'])
-    write_captions(OUT, item, transcript.words or [], length)
+# --- checks ------------------------------------------------------------------
+def quality_check(seconds):
+    if not SHORTEST <= seconds <= LONGEST:
+        raise RuntimeError(f'Running time {seconds:.1f}s is outside {SHORTEST}-{LONGEST}s')
 
 
-def make_images(prompts, fact):
-    spend = 0.
-    calls = 0
-    report = []
-    # Three comparison cuts and a diagram are animated locally.
-    first = fact['id'] == 'liberty-repair'
-    order = [1, 2, 3, 6, 7, 5, 8, 4, 9] if first else [1, 2, 4, 6, 8, 5, 7, 3, 9]
-    subject = ("Philadelphia Liberty Bell, USA. Plain historic American bronze bell, flared rim, "
-               "two narrow horizontal bands, dark timber yoke. Keep surfaces plain without figure reliefs. "
-               if first else f"Episode context only: {fact['fact'][:220]}. ")
-    style = ('Vertical documentary still. Show the event in progress, striking silhouette, '
-             'crisp texture, natural side light. One composition, main clue centered '
-             'in middle 65 percent. No panels, labels, captions, logos, borders or maps. '
-             'Peaceful, non-graphic, accurate. ')
-    if fact['id']=='bridge-stripes':
-        subject = 'Golden Gate Bridge. The real bridge is International Orange. Stripes only on an unbuilt proposal model if specifically requested. '
-    if fact['id']=='yosemite-firefall':
-        subject = 'Real California mountain landscape, Yosemite National Park in winter. Any orange is backlit WATER only, never lava, no actual fire, no volcano. '
-    available = []
-    for index in order:
-        forecast = max([r['estimate_usd'] for r in report] or [.015])
-        if len(available) >= 5 or (calls and spend + forecast > IMAGE_ALLOWANCE):
-            break
-        try:
-            calls += 1
-            result = CLIENT.images.generate(model=IMAGE_MODEL, prompt=style + subject + 'This shot: ' + prompts[index-1][:440],
-                                            size='1024x1536', quality='low', n=1)
-        except BadRequestError as exc:
-            body = getattr(exc, 'body', None) or {}
-            error = body.get('error', body) if isinstance(body, dict) else {}
-            if (error or {}).get('code') != 'moderation_blocked' and getattr(exc,'code',None) != 'moderation_blocked':
-                raise
-            print(f'Image {index} unavailable. Will use an approved shot from this episode.', flush=True)
-            continue
-        encoded = result.data[0].b64_json
-        if not encoded:
-            raise RuntimeError('Image API returned no data')
-        (OUT / f'scene_{index:02}.png').write_bytes(base64.b64decode(encoded, validate=True))
-        usage = getattr(result, 'usage', None)
-        generated = getattr(usage, 'output_tokens', None)
-        inputs = getattr(usage, 'input_tokens', None)
-        cost = (30 * (generated or 825) + 5 * (inputs or 200)) / 1_000_000
-        spend += cost
-        available.append(index)
-        report.append({'scene': index, 'estimate_usd': cost, 'output_tokens': generated, 'input_tokens': inputs})
-        print(f'Image {index} ready. Estimated image spend USD {spend:.4f}', flush=True)
-    if len(available) < 3:
-        raise RuntimeError('Insufficient distinct approved images for this episode')
-    accepted, reasons = review(CLIENT, MODEL, OUT, available, prompts, fact)
-    chosen = edit_map(accepted, SCENES, first)
-    for index in range(1, SCENES+1):
-        if index in accepted:
-            continue
-        nearest = chosen[index]
-        shutil.copyfile(OUT / f'scene_{nearest:02}.png', OUT / f'scene_{index:02}.png')
-        report.append({'scene': index, 'source_scene': nearest})
-    summary = {'model': IMAGE_MODEL, 'calls': calls, 'distinct': len(accepted), 'reviewed': True,
-               'approved_scenes': accepted, 'edit_map': chosen, 'review_notes': reasons,
-               'estimated_images_usd': round(spend, 5), 'shots': report}
-    (OUT/'image_report.json').write_text(json.dumps(summary, indent=2))
-    return summary
+def pacing(film):
+    """The rules that keep people watching. Returns every broken one."""
+    shots, wrong = film.shots, []
+    starts, ends = [s['voice'] for s in shots], [s['voice'] + s['length'] for s in shots]
+    if starts[0] > .35:
+        wrong.append('First word comes too late')
+    if ends[0] > 4.6:
+        wrong.append(f'Opening line runs {ends[0]:.1f}s')
+    for i, (end, start) in enumerate(zip(ends, starts[1:])):
+        if start - end > (2.4 if 'sync' in shots[i + 1]['spec'] or 'after' in shots[i + 1]['spec'] else 1.0):
+            wrong.append(f'{start - end:.1f}s of silence before line {i + 2}')
+    for s in shots:
+        if s['t1'] - s['t0'] > 6.2:
+            wrong.append(f"One picture for {s['t1'] - s['t0']:.1f}s: {plain(s['spec']['say'])}")
+    for a, b, text in film.captions:
+        if len(text.replace('*', '').split()) > 7:
+            wrong.append('Caption too long: ' + text)
+    if film.total - ends[-1] > .7:
+        wrong.append('Dead air at the end')
+    return wrong
 
 
-def make_video(audio_length,item):
-    elapsed=0.
-    events=[]
-    ends=[]
-    for scene,length in zip(item['scenes'],item['scene_lengths']):
-        if not math.isfinite(length) or length<=0: raise ValueError('Invalid shot duration')
-        events.append((elapsed,scene['effect']))
-        elapsed+=length
-        ends.append(round(elapsed*FPS))
-    if len(ends)!=9 or abs(elapsed-audio_length)>.12: raise ValueError('Invalid cut list')
-    ends[-1]=math.ceil(audio_length*FPS)
-    images=json.loads((OUT/'image_report.json').read_text())
-    sources=[images['edit_map'][str(n)] for n in range(1,10)]
-    if not set(sources)<=set(images['approved_scenes']): raise ValueError('Unreviewed image')
-    plan=dict(topic=item['topic_id'],ends=ends,sources=sources,fps=FPS,action=item.get('action'),
-              plates=[scene.get('motion')=='plate' for scene in item['scenes']],
-              archival=bool(item.get('shot_plan')))
-    (OUT/'motion.json').write_text(json.dumps(plan,indent=2))
-    score(OUT/'score.wav', audio_length, item, events)
-    filters = ('[0:v]ass=output/subtitles.ass[v];'
-               '[1:a]highpass=f=65,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,asplit=2[read][key];'
-               '[2:a]aresample=48000[bed];'
-               '[bed][key]sidechaincompress=threshold=0.07:ratio=3:attack=15:release=260[ducked];'
-               '[read][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92:level=0[a]')
-    command=['ffmpeg','-v','error','-y','-nostdin','-f','rawvideo','-pix_fmt','rgba',
-             '-s','1080x1920','-r',str(FPS),'-i','pipe:0','-i',str(OUT/'voice.mp3'),
-             '-i',str(OUT/'score.wav'),'-filter_complex',filters,'-map','[v]','-map','[a]',
-             '-pix_fmt','yuv420p','-c:v','libx264','-threads','4','-preset','veryfast','-crf','18',
-             '-c:a','aac','-b:a','160k','-t',f'{audio_length:.3f}','-movflags','+faststart',str(OUT/'short.mp4')]
-    with subprocess.Popen(['node','motion.cjs'],stdout=subprocess.PIPE) as video:
-        try:
-            subprocess.run(command,stdin=video.stdout,check=True)
-        finally:
-            video.stdout.close()
-        if video.wait(): raise RuntimeError('Frame generation failed')
-    n=int(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
-            '-show_entries','stream=nb_frames','-of','csv=p=0',str(OUT/'short.mp4')]))
-    if abs(n-ends[-1])>1: raise RuntimeError('Incomplete visual sequence')
+def decoded(path):
+    probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-show_entries',
+                                                'stream=codec_type,width,height,nb_read_packets:format=duration', '-of', 'json', str(path)], text=True))
+    video = next(s for s in probe['streams'] if s['codec_type'] == 'video')
+    errors = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'null', '-'], capture_output=True, text=True).stderr.strip()
+    return float(probe['format']['duration']), (video['width'], video['height']), int(video['nb_read_packets']), errors, len(probe['streams'])
 
 
-def quality_check(final_length):
-    # Hard-fail objective checks.
-    if not 30 <= final_length <= 40:
-        raise RuntimeError(f'Video length invalid: {final_length:.2f}')
-    probe = json.loads(subprocess.check_output([
-        'ffprobe', '-v', 'error', '-show_streams', '-of', 'json',
-        str(OUT/'short.mp4')], text=True))
-    video = next((x for x in probe['streams'] if x['codec_type'] == 'video'), None)
-    audio = next((x for x in probe['streams'] if x['codec_type'] == 'audio'), None)
-    if not video or (video['width'], video['height']) != (1080, 1920):
-        raise RuntimeError('Invalid Shorts video resolution')
-    if not audio:
-        raise RuntimeError('Missing audio track')
-    if (OUT/'short.mp4').stat().st_size < 100_000:
-        raise RuntimeError('Video file unexpectedly small')
-    if abs(float(video['duration']) - float(audio['duration'])) > .15:
-        raise RuntimeError('Audio and video lengths differ')
-    validate(OUT/'subtitles.ass', (OUT/'script.txt').read_text(encoding='utf-8'))
-    qc = {'passed': True, 'duration_seconds': round(final_length, 2),
-          'resolution': '1080x1920', 'audio_present': True, 'script_complete': True,
-          'visual_review_required': True}
-    (OUT/'quality_report.json').write_text(json.dumps(qc, indent=2), encoding='utf-8')
+def loudness(path):
+    report = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af', 'ebur128=framelog=quiet:peak=true', '-f', 'null', '-'],
+                            capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', report)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', report)[-1])
 
 
-def main():
-    global CLIENT
-    CLIENT = OpenAI(api_key=os.environ['OPENAI_API_KEY'], timeout=180, max_retries=1)
+def movement(path):
+    """Share of half-second steps in which the picture visibly changes."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', 'fps=2,scale=54:96', '-pix_fmt', 'gray', '-f', 'rawvideo', '-'],
+                         capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, 96, 54).astype(np.int16)
+    return float((abs(np.diff(frames, axis=0)).mean((1, 2)) > .25).mean()), float(frames.std((1, 2)).min())
+
+
+# --- the run -----------------------------------------------------------------
+def produce(episode, history):
     OUT.mkdir(exist_ok=True)
+    work = OUT / 'work'
+    work.mkdir(exist_ok=True)
+    fact = fact_of(episode)
+    ready, takes, lengths = narrate(episode, OUT / 'voice')
+    ready = enliven(ready, lengths)
+    film = Film(ready, lengths)
+    broken = pacing(film)
+    if broken:
+        raise RuntimeError('; '.join(broken))
+    quality_check(film.total)
+    print(f"{ready['id']}: {film.total:.1f}s, {len(film.shots)} lines", flush=True)
+    levels = build(film, takes, work / 'mix.m4a', sum(map(ord, ready['id'])))
+    movie = OUT / 'short.mp4'
+    render(ready, lengths, work, work / 'mix.m4a', movie)
+    film.cover(OUT / 'cover.jpg')
+
+    seconds, size, frames, errors, streams = decoded(movie)
+    lufs, peak = loudness(movie)
+    moving, contrast = movement(movie)
+    report = dict(duration=round(seconds, 2), size=size, frames=frames, loudness=lufs, peak=peak, moving=round(moving, 3),
+                  darkest_contrast=round(contrast, 1), cover_bytes=(OUT / 'cover.jpg').stat().st_size, audio_present=streams == 2, **levels)
+    problems = [name for name, bad in dict(
+        decoding=bool(errors), size=size != (1080, 1920), frames=abs(frames - film.total * FPS) > 1, length=abs(seconds - film.total) > .1,
+        loudness=not -15.5 <= lufs <= -12.5, peak=peak > -.5, voice_buried=levels['voice_db'] - levels['bed_db'] < 6,
+        frozen_picture=moving < .80, empty_picture=contrast < 3, cover=not 20_000 < report['cover_bytes'] < 2_000_000, audio=streams != 2).items() if bad]
+    report.update(passed=not problems, problems=problems)
+    (OUT / 'quality_report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    if problems:
+        raise RuntimeError('Quality check failed: ' + ', '.join(problems) + ' ' + errors[:300])
+
+    lines = [plain(s['say']) for s in ready['shots']]
+    item = dict(topic_id=ready['id'], title=ready['title'], description=ready['description'], hashtags=ready['hashtags'], script=' '.join(lines),
+                scenes=[dict(narration=line, scene=s['spec']['scene'], start=round(s['t0'], 2)) for line, s in zip(lines, film.shots)])
+    title = item['title'].replace('<', '').replace('>', '').strip()[:95]
+    write = lambda name, data: (OUT / name).write_text(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+    write('script.txt', item['script'])
+    write('scene_plan.json', item)
+    write('fact_check.json', fact)
+    write('youtube_metadata.json', dict(title=title, description=youtube_description(item, fact),
+                                        tags=[t.lstrip('#') for t in ready['hashtags']] + ['FactShock', 'Science Facts']))
+    write('next_fact_history.json', (history + [ready['id']])[-KEEP:])
+    write('subtitles.srt', '\n'.join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{text.replace('*', '')}\n" for i, (a, b, text) in enumerate(film.captions, 1)))
+    print(json.dumps(report), flush=True)
+    return film
+
+
+def stamp(t):
+    ms = max(0, round(t * 1000))
+    return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
+
+
+def main(topic=None):
     history = load_history()
-    fact = choose_fact(history)
-    print('Selected:', fact['id'], flush=True)
-    item, audio_length = generate_story_and_voice(fact, fact['id'] in history)
-    (OUT/'script.txt').write_text(item['script'],encoding='utf-8')
-    (OUT/'fact_check.json').write_text(json.dumps(fact,indent=2,ensure_ascii=False),encoding='utf-8')
-    tags=[x for x in item['hashtags'] if isinstance(x,str) and x.startswith('#')][:5]
-    clean=lambda value: re.sub(r'[<>]', '', str(value)).strip()
-    meta = {
-        'title': clean(item['title'])[:95],
-        'description': youtube_description(item, fact),
-        'tags': ['FactShock AI', 'Science Facts', fact['category'], fact['id'].replace('-', ' ')] +
-                [tag[1:] for tag in tags],
-    }
-    (OUT/'youtube_metadata.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding='utf-8')
-    make_captions(item, audio_length)
-    make_images(item['visual_prompts'], fact)
-    (OUT/'scene_plan.json').write_text(json.dumps(item,indent=2),encoding='utf-8')
-    make_video(audio_length,item)
-    final_length=duration(OUT/'short.mp4')
-    quality_check(final_length)
+    produce(load(topic or choose_fact(history)['id']), history)
 
-    # History is committed only after a successful upload, in the workflow.
-    history.append(fact['id'])
-    history = history[-200:]
-    (OUT/'next_fact_history.json').write_text(json.dumps(history,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(f'FACTSHOCK VIDEO READY: {final_length:.2f}s',flush=True)
 
-if __name__=='__main__':
-    main()
+if __name__ == '__main__':
+    main(*sys.argv[1:2])

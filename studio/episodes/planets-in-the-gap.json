@@ -1,0 +1,409 @@
+{
+ "id": "planets-in-the-gap",
+ "category": "space",
+ "mood": "space",
+ "title": "Every Planet Fits Between Earth and the Moon",
+ "description": "Seven planets, one gap. The catch: it only works when the Moon is at its farthest, once a month.",
+ "hashtags": [
+  "#Shorts",
+  "#Space",
+  "#Planets"
+ ],
+ "hook": [
+  "7 PLANETS",
+  "ONE GAP"
+ ],
+ "hook_y": 300,
+ "cover": {
+  "lines": [
+   "7 PLANETS",
+   "ONE GAP"
+  ],
+  "scene": "span",
+  "p": {
+   "x": 540,
+   "y0": 1960,
+   "y1": 960,
+   "lo": 6000,
+   "width": 205000,
+   "moon": 251966,
+   "bodies": [
+    {
+     "kind": "moon",
+     "at": "moon",
+     "r": 1079,
+     "min": 26
+    }
+   ],
+   "fill_from": 3959,
+   "fill": [
+    {
+     "name": "MERCURY",
+     "kind": "mercury",
+     "r": 1516
+    },
+    {
+     "name": "VENUS",
+     "kind": "venus",
+     "r": 3760.5
+    },
+    {
+     "name": "MARS",
+     "kind": "mars",
+     "r": 2110
+    },
+    {
+     "name": "JUPITER",
+     "kind": "jupiter",
+     "r": 44423
+    },
+    {
+     "name": "SATURN",
+     "kind": "saturn_bare",
+     "r": 37449
+    },
+    {
+     "name": "URANUS",
+     "kind": "uranus",
+     "r": 15881.5
+    },
+    {
+     "name": "NEPTUNE",
+     "kind": "neptune",
+     "r": 15388
+    }
+   ]
+  },
+  "y": 290,
+  "shade": 0.15
+ },
+ "sources": [
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+ ],
+ "shots": [
+  {
+   "scene": "span",
+   "say": "Every *other planet* fits|between *Earth and the Moon.*",
+   "p": {
+    "x": 540,
+    "y0": 1340,
+    "y1": 530,
+    "lo": -3000,
+    "width": 258000,
+    "move": 2.2,
+    "moon": 251966,
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 14,
+      "color": "blue",
+      "side": "l"
+     },
+     {
+      "name": "MOON",
+      "kind": "moon",
+      "at": "moon",
+      "r": 1079,
+      "min": 9,
+      "side": "l"
+     }
+    ],
+    "settled": true,
+    "fill_from": 3959,
+    "fill": [
+     {
+      "name": "MERCURY",
+      "kind": "mercury",
+      "r": 1516
+     },
+     {
+      "name": "VENUS",
+      "kind": "venus",
+      "r": 3760.5
+     },
+     {
+      "name": "MARS",
+      "kind": "mars",
+      "r": 2110
+     },
+     {
+      "name": "JUPITER",
+      "kind": "jupiter",
+      "r": 44423
+     },
+     {
+      "name": "SATURN",
+      "kind": "saturn_bare",
+      "r": 37449
+     },
+     {
+      "name": "URANUS",
+      "kind": "uranus",
+      "r": 15881.5
+     },
+     {
+      "name": "NEPTUNE",
+      "kind": "neptune",
+      "r": 15388
+     }
+    ],
+    "from": {
+     "lo": 20000,
+     "width": 232000
+    }
+   },
+   "hud": null
+  },
+  {
+   "scene": "span",
+   "say": "*Mercury. Venus. Mars.*",
+   "cut": true,
+   "p": {
+    "x": 560,
+    "y0": 1290,
+    "y1": 500,
+    "moon": 251966,
+    "bodies": [
+     {
+      "name": "EARTH",
+      "kind": "earth",
+      "at": 0,
+      "r": 3959,
+      "min": 14,
+      "color": "blue",
+      "side": "l"
+     },
+     {
+      "name": "MOON",
+      "kind": "moon",
+      "at": "moon",
+      "r": 1079,
+      "min": 9,
+      "side": "l"
+     }
+    ],
+    "lo": -3500,
+    "width": 26000,
+    "move": 0.55,
+    "from": {
+     "lo": -3000,
+     "width": 262000
+    },
+    "fill_from": 3959,
+    "fill": [
+     {
+      "name": "MERCURY",
+      "kind": "mercury",
+      "r": 1516
+     },
+     {
+      "name": "VENUS",
+      "kind": "venus",
+      "r": 3760.5
+     },
+     {
+      "name": "MARS",
+      "kind": "mars",
+      "r": 2110
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     246928,
+     232155.0
+    ],
+    "pill": "TO SCALE",
+    "unit": "miles of gap left"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Jupiter* takes|more than a third of it.",
+   "p": {
+    "lo": -3500,
+    "width": 125000,
+    "move": 0.7,
+    "fill_from": 18732.0,
+    "fill": [
+     {
+      "name": "JUPITER",
+      "kind": "jupiter",
+      "r": 44423
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     232155,
+     143309
+    ],
+    "pill": "TO SCALE",
+    "unit": "miles of gap left"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "*Saturn. Uranus.*",
+   "p": {
+    "lo": 50000,
+    "width": 175000,
+    "move": 0.8,
+    "fill_from": 107578.0,
+    "fill": [
+     {
+      "name": "SATURN",
+      "kind": "saturn_bare",
+      "r": 37449
+     },
+     {
+      "name": "URANUS",
+      "kind": "uranus",
+      "r": 15881.5
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     143309,
+     36648
+    ],
+    "pill": "TO SCALE",
+    "unit": "miles of gap left"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "And *Neptune.*",
+   "p": {
+    "lo": 175000,
+    "width": 80000,
+    "move": 0.6,
+    "fill_from": 214239.0,
+    "fill": [
+     {
+      "name": "NEPTUNE",
+      "kind": "neptune",
+      "r": 15388
+     }
+    ]
+   },
+   "hud": {
+    "num": [
+     36648,
+     5873
+    ],
+    "pill": "TO SCALE",
+    "unit": "miles of gap left"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It's *still not full.*|Six thousand miles to spare.",
+   "p": {
+    "lo": 240000,
+    "width": 13500,
+    "move": 0.8,
+    "bracket": {
+     "a": 245015.0,
+     "b": 250887,
+     "text": "5,873",
+     "sub": "MILES LEFT",
+     "size": 110,
+     "gap": 150
+    }
+   },
+   "say_as": "It's still not full. Almost six thousand miles to spare."
+  },
+  {
+   "scene": "span",
+   "say": "But this only works|*once a month,*",
+   "p": {
+    "lo": -3000,
+    "width": 262000,
+    "move": 1.0
+   },
+   "gap": 0.05
+  },
+  {
+   "scene": "span",
+   "say": "when the Moon|is at its *farthest.*",
+   "p": {},
+   "hud": {
+    "kind": "text",
+    "text": "251,966",
+    "pill": "TO SCALE",
+    "unit": "miles, Moon at its farthest"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "At its *average* distance?",
+   "p": {
+    "moon": 238855,
+    "move": 1.0,
+    "lo": 195000,
+    "width": 62000
+   },
+   "hud": {
+    "kind": "text",
+    "text": "238,855",
+    "pill": "TO SCALE",
+    "unit": "miles, Moon on average"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "They *jam.*",
+   "p": {},
+   "big": {
+    "text": "JAMMED",
+    "when": 0.1,
+    "color": "red",
+    "y": 640,
+    "size": 150
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7,238",
+    "color": "red",
+    "pill": "TO SCALE",
+    "unit": "miles too wide"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "So that *little light*|in the night sky?",
+   "p": {
+    "moon": 251966,
+    "lo": -3000,
+    "width": 262000,
+    "move": 1.0
+   },
+   "hud": {
+    "kind": "text",
+    "text": "7 PLANETS",
+    "pill": "TO SCALE",
+    "unit": "away from you"
+   }
+  },
+  {
+   "scene": "span",
+   "say": "It's *seven planets away.*",
+   "p": {}
+  },
+  {
+   "scene": "span",
+   "say": "Next time you see the Moon,|*remember:*",
+   "p": {
+    "lo": 180000,
+    "width": 90000,
+    "move": 1.6
+   },
+   "gap": 0.05
+  }
+ ]
+}
