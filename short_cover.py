@@ -65,16 +65,27 @@ def attach(service, profile, video_id, movie, title, *, upload_credentials=None)
             scopes = upload_credentials.granted_scopes or upload_credentials.scopes or []
             if not any(s.rsplit("/", 1)[-1] in ("youtube", "youtube.readonly", "youtube.force-ssl")
                        for s in scopes):
-                stage = "read_access"
-                reader = processing_reader(upload_credentials)
-                stage = "processing_check"
-        status = wait_for_processing(reader, video_id)
+                try:
+                    reader = processing_reader(upload_credentials)
+                except Exception:
+                    reader = None                    # upload-only login: it may not look, but it may set a cover
+        status = wait_for_processing(reader, video_id) if reader is not None else "ready"
         if status == "ready":
             stage = "thumbnail_set"
             from googleapiclient.http import MediaFileUpload
-            result = service.thumbnails().set(
-                videoId=video_id, media_body=MediaFileUpload(str(dest), mimetype="image/jpeg",
-                                                           resumable=False)).execute(num_retries=0)
+            pauses = (0,) if reader is not None else (20, 40, 60)       # without a look, give YouTube time instead
+            for n, pause in enumerate(pauses, 1):
+                if pause:
+                    time.sleep(pause)
+                try:
+                    result = service.thumbnails().set(
+                        videoId=video_id, media_body=MediaFileUpload(str(dest), mimetype="image/jpeg",
+                                                                   resumable=False)).execute(num_retries=0)
+                    break
+                except Exception as exc:
+                    refused = getattr(getattr(exc, "resp", None), "status", None) == 403     # the channel is not verified by phone
+                    if refused or n == len(pauses):
+                        raise
             status = "accepted" if result.get("items") else "unconfirmed"
     except Exception as exc:
         http_code = getattr(getattr(exc, "resp", None), "status", None)

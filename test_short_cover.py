@@ -35,16 +35,32 @@ class ShortCover(TestCase):
             self.setter.return_value.execute.assert_called_once_with(num_retries=0)
         self.service.videos.return_value.insert.assert_not_called()
 
-    def test_wrong_id_processing_and_missing_access_never_upload(self):
+    def test_wrong_id_and_failed_processing_never_upload(self):
         for result, expected in [(dict(items=[{'id':'other'}]), 'id_mismatch'),
                                  (self.response("failed"), 'processing_failed'),
                                  (self.response("processing"), 'processing_timeout')]:
             self.reader.return_value = result
             self.assertEqual(cover.attach(*self.args), expected)
-        with patch.object(cover, 'processing_reader', side_effect=RuntimeError):
-            creds = Mock(granted_scopes=['https://www.googleapis.com/auth/youtube.upload'])
-            self.assertEqual(cover.attach(*self.args, upload_credentials=creds), 'read_access_RuntimeError')
         self.setter.assert_not_called()
+        self.service.videos.return_value.insert.assert_not_called()
+
+    def test_upload_only_login_still_sets_the_cover(self):
+        """The login may upload but not read: no look at the processing state, a few patient tries, never a second video."""
+        creds = Mock(granted_scopes=['https://www.googleapis.com/auth/youtube.upload'])
+        send = self.setter.return_value.execute
+        refused = OSError()
+        refused.resp = Mock(status=403)
+        with patch.object(cover, 'processing_reader', side_effect=RuntimeError), patch('googleapiclient.http.MediaFileUpload'):
+            send.side_effect = [OSError(), dict(items=[{"default": {}}])]
+            self.assertEqual(cover.attach(*self.args, upload_credentials=creds), 'accepted')
+            self.assertEqual(send.call_count, 2)
+            send.side_effect = OSError()
+            self.assertEqual(cover.attach(*self.args, upload_credentials=creds), 'thumbnail_set_OSError')
+            self.assertEqual(send.call_count, 5)
+            send.side_effect = refused
+            self.assertEqual(cover.attach(*self.args, upload_credentials=creds), 'thumbnail_set_403')
+            self.assertEqual(send.call_count, 6)
+        self.reader.assert_not_called()
         self.service.videos.return_value.insert.assert_not_called()
 
     def test_render_or_youtube_error_does_not_retry_video(self):
