@@ -10,11 +10,24 @@ UTC = timezone.utc
 TZ = ZoneInfo('UTC')
 # Each independent check is bound to exactly one release. A delayed check cannot
 # migrate into the next slot. Only the lead checks may stage a private video.
-PROBES = {'13 9 * * *': (15, True),
+# GitHub starts scheduled runs hours late and drops some (10 hours on 2026-12-28),
+# so each release gets many checks, the first ones long before the hour.
+# The first check that arrives makes the video, all later ones skip.
+EARLY = timedelta(hours=12)
+PROBES = {'41 3 * * *': (15, True),
+ '53 5 * * *': (15, True),
+ '23 7 * * *': (15, True),
+ '13 9 * * *': (15, True),
+ '7 11 * * *': (15, True),
  '43 12 * * *': (15, True),
+ '21 14 * * *': (15, True),
  '13 15 * * *': (15, False),
+ '41 15 * * *': (23, True),
+ '37 16 * * *': (23, True),
  '49 17 * * *': (23, True),
+ '19 19 * * *': (23, True),
  '44 20 * * *': (23, True),
+ '52 21 * * *': (23, True),
  '13 23 * * *': (23, False)}
 HOURS = sorted({hour for hour, lead in PROBES.values()})
 JOB = 'create-and-upload'
@@ -56,7 +69,7 @@ def choose(cron, created, now):
         key = f'{day}-{hour:02d}'
         if target(key) <= created:
             key = f'{day + timedelta(days=1)}-{hour:02d}'
-        if target(key) - created > timedelta(hours=7):
+        if target(key) - created > EARLY:
             return None
     due = target(key)
     if now >= due and current(now) != key:
@@ -77,7 +90,7 @@ def delivery(privacy, now=None):
         if current(now) != key:
             raise RuntimeError('Expired release. No YouTube request sent.')
         return {'privacyStatus': 'public'}
-    if os.getenv('GITHUB_EVENT_NAME') != 'schedule' or due - now > timedelta(hours=7):
+    if os.getenv('GITHUB_EVENT_NAME') != 'schedule' or due - now > EARLY:
         raise RuntimeError('Early upload requires an authorized schedule')
     return {'privacyStatus': 'private', 'publishAt': due.strftime('%Y-%m-%dT%H:%M:%SZ')}
 
@@ -106,7 +119,7 @@ def previous(run, key):
     # Job names carry the intended release, even if the runner started a day
     # earlier. Also recognize pre-migration jobs by their original window.
     page = api(f"workflows/{run['workflow_id']}/runs?branch=main&per_page=100")['workflow_runs']
-    earliest = target(key) - timedelta(hours=7)
+    earliest = target(key) - EARLY
     for other in page:
         if (other['id'] == run['id'] or other['workflow_id'] != run['workflow_id']
                 or other['head_branch'] != 'main' or other['event'] not in ('schedule','workflow_dispatch')

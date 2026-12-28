@@ -42,6 +42,29 @@ class ReleaseClock(TestCase):
                         self.assertEqual(c.delivery('private',t),{'privacyStatus':'private'})
                 self.assertIsNone(c.choose(cron,start,start+timedelta(days=1)))
 
+    def test_first_checks_survive_very_late_starts(self):
+        # On 2026-12-28 GitHub started scheduled runs 9 to 11 hours late.
+        for hour in c.HOURS:
+            leads = [cron for cron,(h,lead) in c.PROBES.items() if h == hour and lead]
+            self.assertGreaterEqual(len(leads), 5)
+            first = min(leads, key=lambda v: int(v.split()[1]))
+            minute,probe = map(int, first.split()[:2])
+            start = datetime(2026,12,28,probe,minute,tzinfo=c.UTC)
+            key = '2026-12-28-%02d' % hour
+            self.assertLess(c.target(key) - start, c.EARLY)
+            for lag in (0, 240, 540, 660, 780, 900):
+                t = start + timedelta(minutes=lag)
+                self.assertEqual(c.choose(first, t, t), key, (first, lag))
+
+    def test_early_upload_stops_every_later_check(self):
+        key = '2026-12-28-%02d' % c.HOURS[0]
+        run = dict(id=51, workflow_id=12)
+        record = dict(run, id=49, head_branch='main', event='schedule',
+                      created_at=(c.target(key) - timedelta(hours=11)).isoformat())
+        job = dict(name=c.JOB + ' / ' + key, conclusion='success')
+        with patch.object(c, 'api', side_effect=[dict(workflow_runs=[record]), dict(jobs=[job])]):
+            self.assertEqual(c.previous(run, key), 49)
+
     def test_manual_and_expired(self):
         key='2026-12-24-%02d' % c.HOURS[0]
         t=c.target(key)
