@@ -101,8 +101,10 @@
     "video_id": "83_dZtqjrnI"
   },
   "52622147525": {
+    "publish_at": "2026-12-29T23:00:00Z",
     "slot": "2026-12-29-23",
-    "status": "pending",
-    "topic": "all-water-in-one-ball"
+    "status": "scheduled",
+    "topic": "all-water-in-one-ball",
+    "video_id": "hhkweRZ6g6o"
   }
 }
