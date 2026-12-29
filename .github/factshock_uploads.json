@@ -94,8 +94,10 @@
     "video_id": "pXinw3LWD8w"
   },
   "52512444707": {
+    "publish_at": "2026-12-29T15:00:00Z",
     "slot": "2026-12-29-15",
-    "status": "pending",
-    "topic": "lightning-515-miles"
+    "status": "scheduled",
+    "topic": "lightning-515-miles",
+    "video_id": "83_dZtqjrnI"
   }
 }
