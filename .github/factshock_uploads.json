@@ -108,8 +108,10 @@
     "video_id": "hhkweRZ6g6o"
   },
   "52738417761": {
+    "publish_at": "2026-12-30T15:00:00Z",
     "slot": "2026-12-30-15",
-    "status": "pending",
-    "topic": "earth-dime-black-hole"
+    "status": "scheduled",
+    "topic": "earth-dime-black-hole",
+    "video_id": "oSlUPtZ8ldk"
   }
 }
