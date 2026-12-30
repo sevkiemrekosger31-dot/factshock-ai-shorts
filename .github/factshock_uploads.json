@@ -122,8 +122,10 @@
     "video_id": "5LkNW2xeGkI"
   },
   "52845549733": {
+    "publish_at": "2026-12-31T15:00:00Z",
     "slot": "2026-12-31-15",
-    "status": "pending",
-    "topic": "paper-42-folds-moon"
+    "status": "scheduled",
+    "topic": "paper-42-folds-moon",
+    "video_id": "kWXWijF-rVY"
   }
 }
