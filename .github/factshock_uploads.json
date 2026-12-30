@@ -115,8 +115,10 @@
     "video_id": "oSlUPtZ8ldk"
   },
   "52837064029": {
+    "publish_at": "2026-12-30T23:00:00Z",
     "slot": "2026-12-30-23",
-    "status": "pending",
-    "topic": "penguin-10000-naps"
+    "status": "scheduled",
+    "topic": "penguin-10000-naps",
+    "video_id": "5LkNW2xeGkI"
   }
 }
