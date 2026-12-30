@@ -127,5 +127,10 @@
     "status": "scheduled",
     "topic": "paper-42-folds-moon",
     "video_id": "kWXWijF-rVY"
+  },
+  "52852605332": {
+    "slot": "2026-12-31-23",
+    "status": "pending",
+    "topic": "light-real-time"
   }
 }
