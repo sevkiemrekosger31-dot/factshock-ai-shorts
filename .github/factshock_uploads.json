@@ -120,5 +120,10 @@
     "status": "scheduled",
     "topic": "penguin-10000-naps",
     "video_id": "5LkNW2xeGkI"
+  },
+  "52845549733": {
+    "slot": "2026-12-31-15",
+    "status": "pending",
+    "topic": "paper-42-folds-moon"
   }
 }
