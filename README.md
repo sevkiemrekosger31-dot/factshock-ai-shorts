@@ -6,12 +6,12 @@ Günde iki İngilizce Shorts üretip YouTube’a yükler. Her video tek bir şa�
 
 Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Yayın saatleri değişmedi.
 
-| Hedef (UTC) | Yayın hedefi (Türkiye) | Hazırlık ve yedek kontrol (Türkiye) |
-| --- | --- | --- |
-| 15:00 | 18:00 | 12:13, 15:43, 18:13 |
-| 23:00 | 02:00 +1 | 20:49, 23:44, 02:13 +1 |
+| Hedef (UTC) | Yayın hedefi (Türkiye) |
+| --- | --- |
+| 15:00 | 18:00 |
+| 23:00 | 02:00 +1 |
 
-+1 ertesi gündür. Erken biten video gizli yüklenir, YouTube hedef saatte açar. Konu ve yayın penceresi yüklemeden önce Git’e kaydedilir. Geçmiş bir saat sonraki aralığa taşınmaz.
++1 ertesi gündür. Gün içindeki kontrollerin her biri, önündeki 31 saatin ilk boş yayınını hazırlar. Video gizli yüklenir, YouTube hedef saatte açar. Böylece GitHub saatlerce gecikse de yayın kaçmaz. Konu ve yayın penceresi yüklemeden önce Git’e kaydedilir. Geçmiş bir saat sonraki aralığa taşınmaz.
 
 ## Bir video nasıl oluşuyor
 

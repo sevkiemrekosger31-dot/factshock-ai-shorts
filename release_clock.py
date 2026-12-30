@@ -8,29 +8,15 @@ from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
 TZ = ZoneInfo('UTC')
-# Each independent check is bound to exactly one release. A delayed check cannot
-# migrate into the next slot. Only the lead checks may stage a private video.
-# GitHub starts scheduled runs hours late and drops some (10 hours on 2026-12-28),
-# so each release gets many checks, the first ones long before the hour.
-# The first check that arrives makes the video, all later ones skip.
-EARLY = timedelta(hours=12)
-PROBES = {'41 3 * * *': (15, True),
- '53 5 * * *': (15, True),
- '23 7 * * *': (15, True),
- '13 9 * * *': (15, True),
- '7 11 * * *': (15, True),
- '43 12 * * *': (15, True),
- '21 14 * * *': (15, True),
- '13 15 * * *': (15, False),
- '41 15 * * *': (23, True),
- '37 16 * * *': (23, True),
- '49 17 * * *': (23, True),
- '19 19 * * *': (23, True),
- '44 20 * * *': (23, True),
- '52 21 * * *': (23, True),
- '13 23 * * *': (23, False)}
-HOURS = sorted({hour for hour, lead in PROBES.values()})
-JOB = 'create-and-upload'
+# GitHub starts these checks hours late or drops them (10 hours late on 28 December 2026).
+# So no check belongs to a release any more: each one fills the first empty release from now up to LEAD ahead,
+# uploaded as private with a publish time. YouTube opens it on time even when GitHub sleeps for a day.
+PROBES = ('41 3 * * *', '53 5 * * *', '23 7 * * *', '13 9 * * *', '7 11 * * *', '43 12 * * *', '21 14 * * *',
+          '13 15 * * *', '41 15 * * *', '37 16 * * *', '49 17 * * *', '19 19 * * *', '44 20 * * *', '52 21 * * *',
+          '13 23 * * *')
+HOURS = [15, 23]
+LEAD = timedelta(hours=31)
+LEDGER = Path('.github/factshock_uploads.json')
 HISTORY = False
 
 
@@ -57,26 +43,28 @@ def current(instant):
     return f'{day}-{hour:02d}'
 
 
-def choose(cron, created, now):
-    if cron not in PROBES or created > now + timedelta(minutes=1):
+def upcoming(now):
+    """The release that is open now, then the ones that may already be staged, oldest first."""
+    keys = [current(now)]
+    day = now.astimezone(TZ).date()
+    for add in range(LEAD.days + 2):
+        for hour in HOURS:
+            key = f'{day + timedelta(days=add)}-{hour:02d}'
+            if now < target(key) <= now + LEAD:
+                keys.append(key)
+    return keys
+
+
+def taken(key):
+    """Reserved or uploaded before. A missing ledger is an error: better no video than the same one twice."""
+    return any(row['slot'] == key for row in json.loads(LEDGER.read_text(encoding='utf-8')).values())
+
+
+def choose(cron, created, now, taken=lambda key: None):
+    """First release without an upload, or None."""
+    if cron not in PROBES or created > now + timedelta(minutes=1) or now - created > timedelta(hours=7):
         return None
-    hour, lead = PROBES[cron]
-    key = current(created)
-    if int(key[-2:]) != hour:
-        if not lead:
-            return None
-        day = created.astimezone(TZ).date()
-        key = f'{day}-{hour:02d}'
-        if target(key) <= created:
-            key = f'{day + timedelta(days=1)}-{hour:02d}'
-        if target(key) - created > EARLY:
-            return None
-    due = target(key)
-    if now >= due and current(now) != key:
-        return None
-    if now < due and not lead:
-        return None
-    return key
+    return next((key for key in upcoming(now) if not taken(key)), None)
 
 
 def delivery(privacy, now=None):
@@ -90,7 +78,7 @@ def delivery(privacy, now=None):
         if current(now) != key:
             raise RuntimeError('Expired release. No YouTube request sent.')
         return {'privacyStatus': 'public'}
-    if os.getenv('GITHUB_EVENT_NAME') != 'schedule' or due - now > EARLY:
+    if os.getenv('GITHUB_EVENT_NAME') != 'schedule' or due - now > LEAD:
         raise RuntimeError('Early upload requires an authorized schedule')
     return {'privacyStatus': 'private', 'publishAt': due.strftime('%Y-%m-%dT%H:%M:%SZ')}
 
@@ -115,27 +103,6 @@ def api(path):
     return json.loads(subprocess.check_output(['gh', 'api', base + path]))
 
 
-def previous(run, key):
-    # Job names carry the intended release, even if the runner started a day
-    # earlier. Also recognize pre-migration jobs by their original window.
-    page = api(f"workflows/{run['workflow_id']}/runs?branch=main&per_page=100")['workflow_runs']
-    earliest = target(key) - EARLY
-    for other in page:
-        if (other['id'] == run['id'] or other['workflow_id'] != run['workflow_id']
-                or other['head_branch'] != 'main' or other['event'] not in ('schedule','workflow_dispatch')
-                or parse(other['created_at']) < earliest):
-            continue
-        for job in api(f"runs/{other['id']}/jobs")['jobs']:
-            if job['conclusion'] == 'skipped':
-                continue
-            if (job['name'] == JOB + ' / ' + key or
-                    (job['name'] == JOB and current(parse(other['created_at'])) == key)):
-                return other['id']
-    if len(page) == 100 and all(parse(r['created_at']) >= earliest for r in page):
-        raise RuntimeError('Incomplete release history. Stop before production.')
-    return None
-
-
 def decide(env, now):
     event = env['GITHUB_EVENT_NAME']
     requested = env.get('RECOVER', '')
@@ -144,7 +111,9 @@ def decide(env, now):
     run = api('runs/' + env['GITHUB_RUN_ID'])
     created = parse(run['created_at'])
     if event == 'schedule':
-        key = choose(env['SCHEDULE'], created, now)
+        key = choose(env['SCHEDULE'], created, now, taken)
+        if not key:
+            return False, '', 'Every release up to ' + str(LEAD) + ' ahead is ready, or this check expired'
     elif event == 'workflow_dispatch' and current(created) == current(now):
         key = current(now)
         if not HISTORY and (requested != key or env.get('CONFIRMED') != 'true'):
@@ -153,10 +122,8 @@ def decide(env, now):
         key = None
     if not key:
         return False, '', 'Expired or unconfirmed release'
-    if JOB:
-        prior = previous(run, key)
-        if prior:
-            return False, key, f'Already attempted by {prior}'
+    if taken(key):
+        return False, key, 'Already reserved or uploaded'
     return True, key, 'Target UTC ' + target(key).isoformat()
 
 
