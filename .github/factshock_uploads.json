@@ -134,5 +134,10 @@
     "status": "scheduled",
     "topic": "light-real-time",
     "video_id": "plV-MggNWww"
+  },
+  "52957147656": {
+    "slot": "2027-01-01-15",
+    "status": "pending",
+    "topic": "point-nemo-nearest-human"
   }
 }
