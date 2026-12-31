@@ -143,8 +143,10 @@
     "video_id": "hFMPKvzMwHk"
   },
   "53005552386": {
+    "publish_at": "2027-01-01T23:00:00Z",
     "slot": "2027-01-01-23",
-    "status": "pending",
-    "topic": "half-of-you-is-not-human"
+    "status": "scheduled",
+    "topic": "half-of-you-is-not-human",
+    "video_id": "TGyl8OrFk_8"
   }
 }
