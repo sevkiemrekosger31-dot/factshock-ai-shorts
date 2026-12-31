@@ -136,8 +136,10 @@
     "video_id": "plV-MggNWww"
   },
   "52957147656": {
+    "publish_at": "2027-01-01T15:00:00Z",
     "slot": "2027-01-01-15",
-    "status": "pending",
-    "topic": "point-nemo-nearest-human"
+    "status": "scheduled",
+    "topic": "point-nemo-nearest-human",
+    "video_id": "hFMPKvzMwHk"
   }
 }
