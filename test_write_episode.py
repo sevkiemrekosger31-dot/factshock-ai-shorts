@@ -72,7 +72,7 @@ class Writer(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.object(w, 'FOLDER', Path(tmp)):
             with patch.object(w, 'unaired', return_value=['x'] * w.SHELF):
                 self.assertEqual(w.main(models='never used'), 0)
-            with patch.object(w, 'unaired', return_value=['x'] * 9), patch.object(w, 'write_one', side_effect=[fresh(), None, dict(fresh(), id='test-two')]):
+            with patch.object(w, 'unaired', return_value=['x'] * (w.SHELF - 2)), patch.object(w, 'write_one', side_effect=[fresh(), None, dict(fresh(), id='test-two')]):
                 self.assertEqual(w.main(models=Script(fresh())), 0)
             self.assertEqual(sorted(p.stem for p in Path(tmp).glob('*.json')), ['test-ball', 'test-two'])
             with patch.object(w, 'unaired', return_value=['x']), patch.object(w, 'write_one', return_value=None):

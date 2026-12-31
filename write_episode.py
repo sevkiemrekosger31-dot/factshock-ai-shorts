@@ -252,7 +252,7 @@ def main(models=None):
             made += 1
             print(f"Saved {e['id']}: {e['title']}", flush=True)
     print(f"{made} new episodes, about ${getattr(models, 'cost', 0):.2f}", flush=True)
-    if len(waiting) + made <= 6:
+    if len(waiting) + made <= 4:
         print(f'::error::Only {len(waiting) + made} episodes left. Videos stop when none are left.')
         return 1
     return 0
