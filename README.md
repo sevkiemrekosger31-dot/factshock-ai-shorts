@@ -23,7 +23,7 @@ Aktif iş akışı [`factshock.yml`](.github/workflows/factshock.yml). Yayın sa
 
 ## Yeni bölümler
 
-Her bölüm `studio/episodes` içinde bir JSON dosyasıdır. Bekleyen bölüm sayısı 14’ün altına düşünce [`new-episodes.yml`](.github/workflows/new-episodes.yml) günde en çok iki yeni bölüm yazar. Bir model yazar, **başka bir model** her sayıyı internette arayıp doğrular ve çizilen sahnelere bakar. Onaylanmayan bölüm kaydedilmez. Bir çalışmanın harcama sınırı 0,50 dolardır.
+Her bölüm `studio/episodes` içinde bir JSON dosyasıdır. Stoku her gece ücretsiz bir görev dolu tutar (14 bölümün altına düşünce 6 yeni bölüm). Yalnızca o aksarsa ve bekleyen bölüm sayısı 6’nın altına düşerse [`new-episodes.yml`](.github/workflows/new-episodes.yml) günde en çok iki yeni bölüm yazar. Bir model yazar, **başka bir model** her sayıyı internette arayıp doğrular ve çizilen sahnelere bakar. Onaylanmayan bölüm kaydedilmez. Bir çalışmanın harcama sınırı 0,50 dolardır.
 
 6 veya daha az bölüm kalırsa iş akışı kırmızı olur ve GitHub e-posta gönderir. Hiç bölüm kalmazsa eski video tekrar yüklenmez, yayın durur.
 

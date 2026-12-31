@@ -19,7 +19,7 @@ from episodes import FOLDER, catalogue, load, plain, unaired
 from generate_short import SHORTEST, fill, load_history, pacing
 from studio.check import copy, likeness, pictures, structure, vocabulary
 
-SHELF = 14                       # one week of videos
+SHELF = 6                        # three days: only an emergency, a free nightly task keeps 14 and more ready
 PER_RUN, ATTEMPTS = 2, 4
 WRITER = os.getenv('WRITER_MODEL') or 'gpt-6-sol'
 CHECKER = os.getenv('CHECKER_MODEL') or 'gpt-6-luna'
