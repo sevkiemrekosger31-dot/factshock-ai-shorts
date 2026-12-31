@@ -40,7 +40,7 @@ jobs:
           key: factshock-models-${{ hashFiles('studio/voice.py') }}
 
       - name: Tests
-        run: python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover
+        run: python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover test_cover_later
 
       - name: Make the next video
         run: python generate_short.py

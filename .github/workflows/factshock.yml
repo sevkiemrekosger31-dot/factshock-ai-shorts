@@ -113,7 +113,7 @@ jobs:
       - name: Validate scripts and production rules
         run: |
           python -m compileall -q .
-          python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover
+          python -m unittest test_factshock test_write_episode test_publication test_clock test_short_cover test_cover_later
 
       - name: Check for existing uploads before drawing
         if: github.event_name == 'schedule' || inputs.publish == true
@@ -217,6 +217,16 @@ jobs:
             output/uploaded_id.txt
             output/delivery.json
           retention-days: 30
+
+      - name: Set the cover again once YouTube has finished with the video
+        if: (github.event_name == 'schedule' || inputs.publish == true) && hashFiles('cover-output/*.jpg') != ''
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python cover_later.py
 
       - name: Preserve a cover that YouTube did not confirm
         if: always() && hashFiles('cover-output/*.jpg') != '' && hashFiles('cover-output/accepted') == ''
