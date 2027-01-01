@@ -150,8 +150,10 @@
     "video_id": "TGyl8OrFk_8"
   },
   "53134353883": {
+    "publish_at": "2027-01-02T15:00:00Z",
     "slot": "2027-01-02-15",
-    "status": "pending",
-    "topic": "betelgeuse-instead-of-the-sun"
+    "status": "scheduled",
+    "topic": "betelgeuse-instead-of-the-sun",
+    "video_id": "flIeiRuU9Qs"
   }
 }
