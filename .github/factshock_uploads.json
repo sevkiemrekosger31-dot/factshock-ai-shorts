@@ -148,5 +148,10 @@
     "status": "scheduled",
     "topic": "half-of-you-is-not-human",
     "video_id": "TGyl8OrFk_8"
+  },
+  "53134353883": {
+    "slot": "2027-01-02-15",
+    "status": "pending",
+    "topic": "betelgeuse-instead-of-the-sun"
   }
 }
