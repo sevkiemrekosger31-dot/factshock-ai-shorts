@@ -157,8 +157,10 @@
     "video_id": "flIeiRuU9Qs"
   },
   "53172236478": {
+    "publish_at": "2027-01-02T23:00:00Z",
     "slot": "2027-01-02-23",
-    "status": "pending",
-    "topic": "underwater-waterfall"
+    "status": "scheduled",
+    "topic": "underwater-waterfall",
+    "video_id": "6RlbebcPjRM"
   }
 }
