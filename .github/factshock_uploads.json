@@ -155,5 +155,10 @@
     "status": "scheduled",
     "topic": "betelgeuse-instead-of-the-sun",
     "video_id": "flIeiRuU9Qs"
+  },
+  "53172236478": {
+    "slot": "2027-01-02-23",
+    "status": "pending",
+    "topic": "underwater-waterfall"
   }
 }
