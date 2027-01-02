@@ -171,8 +171,10 @@
     "video_id": "UBGphq4RYvg"
   },
   "53322880415": {
+    "publish_at": "2027-01-03T23:00:00Z",
     "slot": "2027-01-03-23",
-    "status": "pending",
-    "topic": "everyone-in-one-ball"
+    "status": "scheduled",
+    "topic": "everyone-in-one-ball",
+    "video_id": "RYot-eSgBNY"
   }
 }
